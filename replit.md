@@ -97,7 +97,7 @@ middleware.ts               # Security headers for all routes
 
 ## Environment Variables Required
 - `NEXT_PUBLIC_JIVO_WIDGET_ID`: JivoChat widget ID (defaults to `f0nthp6kIV` if unset)
-- `BASE_URL`: Canonical base URL (default: https://www.apexwhips.com)
+- `BASE_URL`: Canonical base URL (default: https://www.apexwhips.co.uk)
 - `POSTGRES_URL`: PostgreSQL connection string
 - `STRIPE_SECRET_KEY`: Stripe API secret key
 - `STRIPE_WEBHOOK_SECRET`: Stripe webhook signing secret

@@ -1,133 +1,95 @@
-# Next.js SaaS Starter
+# ApexWhips UK
 
-This is a starter template for building a SaaS application using **Next.js** with support for authentication, Stripe integration for payments, and a dashboard for logged-in users.
+Cream charger supply site for **apexwhips.co.uk** — UK only.
 
-**Demo: [https://next-saas-start.vercel.app/](https://next-saas-start.vercel.app/)**
+Food-grade nitrous oxide (N₂O) cylinders for professional kitchens and
+catering: SmartWhip, FastGas and Cream Deluxe, from single canisters to
+wholesale pallets. Orders are placed through live chat; there is no cart or
+customer account.
 
-## Features
+> Products are supplied for lawful culinary use only. The site carries an 18+
+> age gate and states the UK legal position in the footer. Misuse of nitrous
+> oxide is a criminal offence in the UK.
 
-- Marketing landing page (`/`) with animated Terminal element
-- Pricing page (`/pricing`) which connects to Stripe Checkout
-- Dashboard pages with CRUD operations on users/teams
-- Basic RBAC with Owner and Member roles
-- Subscription management with Stripe Customer Portal
-- Email/password authentication with JWTs stored to cookies
-- Global middleware to protect logged-in routes
-- Local middleware to protect Server Actions or validate Zod schemas
-- Activity logging system for any user events
+## Stack
 
-## Tech Stack
+| Concern | Choice |
+|---|---|
+| Framework | Next.js 15 (App Router, Partial Prerendering) |
+| UI | React 19, Tailwind CSS v4, Radix primitives |
+| Reviews & shipments | MongoDB |
+| Card payments | Postgres via Drizzle (`/api/pay` only) |
+| Images | `sharp` — town-name banners composited server-side |
+| Email | Nodemailer (Gmail SMTP) for shipment status |
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Database**: [Postgres](https://www.postgresql.org/)
-- **ORM**: [Drizzle](https://orm.drizzle.team/)
-- **Payments**: [Stripe](https://stripe.com/)
-- **UI Library**: [shadcn/ui](https://ui.shadcn.com/)
+## Design system
 
-## Getting Started
+The visual system is **Midnight Trade**: a warm near-black canvas, a single
+amber accent, and a tight industrial grotesque (Archivo display / Inter body).
 
-```bash
-git clone https://github.com/nextjs/saas-starter
-cd saas-starter
-pnpm install
+- `design-system/apexwhips/MASTER.md` — the source of truth.
+- `app/globals.css` — the `ink-*` and `brand-*` tokens every component uses.
+
+Build against the tokens, not raw Tailwind palette colours. `bg-ink-850`,
+`text-ink-400` and `bg-brand-500` carry the system; `bg-gray-100` and
+`text-orange-500` do not.
+
+Two rules worth knowing before editing:
+
+- **Amber fills always take `text-ink-900`.** White on amber measures ~2:1.
+- **`ink-600` is a border token, not a text token.** As body text on the dark
+  ground it fails contrast; use `ink-500` or lighter for type.
+
+## Routes
+
+```
+/                       home — hero, range, UK town grid
+/shop                   town finder
+/buy                    buying guides hub
+/buy/[guide]            smartwhip, fast-gas, cream-chargers, wholesale,
+                        pallets, compare, delivery, legality, how-to
+/towns/[town]           ~517 prerendered UK town pages (+ postcode lookup)
+/track, /track/[id]     shipment tracking
+/pay                    card payment
+/buy/reviews            customer reviews (+ /admin, /admin/shipments)
 ```
 
-## Running Locally
-
-[Install](https://docs.stripe.com/stripe-cli) and log in to your Stripe account:
+## Local development
 
 ```bash
-stripe login
+npm install
+cp .env.example .env    # then fill in the values
+npm run dev             # http://localhost:3000
 ```
 
-Use the included setup script to create your `.env` file:
+### Environment
+
+`MONGODB_URI`, `REVIEWS_ADMIN_PASSWORD`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`,
+`JIVO_CHAT_WIDGET_ID`, and `BASE_URL` (defaults to
+`https://www.apexwhips.co.uk`).
+
+Card payments additionally need one of `NEON_DATABASE_URL`, `POSTGRES_URL` or
+`DATABASE_URL`. The connection is lazy, so the rest of the site builds and runs
+without it — only `/api/pay` fails, and only when actually called.
+
+### Scripts
 
 ```bash
-pnpm db:setup
+npm run build              # production build
+npm run db:reviews:seed    # seed reviews
+npm run db:shipments:setup # set up shipment collections
 ```
 
-Run the database migrations and seed the database with a default user and team:
+## Notes for maintainers
 
-```bash
-pnpm db:migrate
-pnpm db:seed
-```
-
-This will create the following user and team:
-
-- User: `test@test.com`
-- Password: `admin123`
-
-You can also create new users through the `/sign-up` route.
-
-Finally, run the Next.js development server:
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the app in action.
-
-## Review administration
-
-The reviews page uses MongoDB Atlas. Configure the MongoDB values shown in `.env.example`, then
-add one password-only admin credential:
-
-```bash
-REVIEWS_ADMIN_PASSWORD=replace-with-a-long-random-password
-```
-
-Use at least 12 characters (20+ random characters is recommended), run `npm run db:reviews:seed`
-to apply the review collection validator and indexes, restart the app, and open
-`/buy/reviews/admin`. Paste the exact environment value into the password field. The signed admin
-session lasts eight hours and is stored in an HTTP-only, same-site cookie.
-
-You can listen for Stripe webhooks locally through their CLI to handle subscription change events:
-
-```bash
-stripe listen --forward-to localhost:3000/api/stripe/webhook
-```
-
-## Testing Payments
-
-To test Stripe payments, use the following test card details:
-
-- Card Number: `4242 4242 4242 4242`
-- Expiration: Any future date
-- CVC: Any 3-digit number
-
-## Going to Production
-
-When you're ready to deploy your SaaS application to production, follow these steps:
-
-### Set up a production Stripe webhook
-
-1. Go to the Stripe Dashboard and create a new webhook for your production environment.
-2. Set the endpoint URL to your production API route (e.g., `https://yourdomain.com/api/stripe/webhook`).
-3. Select the events you want to listen for (e.g., `checkout.session.completed`, `customer.subscription.updated`).
-
-### Deploy to Vercel
-
-1. Push your code to a GitHub repository.
-2. Connect your repository to [Vercel](https://vercel.com/) and deploy it.
-3. Follow the Vercel deployment process, which will guide you through setting up your project.
-
-### Add environment variables
-
-In your Vercel project settings (or during deployment), add all the necessary environment variables. Make sure to update the values for the production environment, including:
-
-1. `BASE_URL`: Set this to your production domain.
-2. `STRIPE_SECRET_KEY`: Use your Stripe secret key for the production environment.
-3. `STRIPE_WEBHOOK_SECRET`: Use the webhook secret from the production webhook you created in step 1.
-4. `POSTGRES_URL`: Set this to your production database URL.
-5. `AUTH_SECRET`: Set this to a random string. `openssl rand -base64 32` will generate one.
-
-## Other Templates
-
-While this template is intentionally minimal and to be used as a learning resource, there are other paid versions in the community which are more full-featured:
-
-- https://achromatic.dev
-- https://shipfa.st
-- https://makerkit.dev
-- https://zerotoshipped.com
-- https://turbostarter.dev
+- **Product photography is the weak link.** Most of the catalogue is phone
+  photography on mixed backgrounds. `.product-media` in `globals.css` applies a
+  correction and vignette so those shots sit on the dark canvas as one set;
+  `.product-media--studio` opts out for shots already lit on black. Replacing
+  the catalogue with real studio photography would lift the whole site more
+  than any further CSS.
+- `lib/photo-catalog.ts` tags every photo. `lifestyleFlag` marks shots with a
+  recreational connotation and they are **excluded by default** — keep it that
+  way.
+- Town imagery is seeded by town id, so each page keeps a stable, distinct
+  photo across rebuilds.
