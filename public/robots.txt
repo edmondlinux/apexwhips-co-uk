@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.apexwhips.co.uk/sitemap.xml
+Sitemap: https://www.apexwhips.co.uk/buy-sitemap.xml

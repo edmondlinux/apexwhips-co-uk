@@ -1,0 +1,143 @@
+
+
+
+
+
+
+
+
+Inspect the SEO report located in the `seoReport` directory and perform a comprehensive analysis as an experienced Senior SEO Specialist, Technical SEO Expert, and Full-Stack Web Developer.
+
+
+
+Your objectives are to:
+
+
+
+1. **Analyze the complete SEO report**
+
+
+
+   * Review every issue, warning, recommendation, and metric.
+
+   * Identify technical SEO, on-page SEO, performance, accessibility, structured data, internal linking, metadata, indexing, crawlability, and content optimization opportunities.
+
+
+
+2. **Optimize the website safely**
+
+
+
+   * Implement only SEO improvements that are considered safe and follow Google's latest best practices.
+
+   * Ensure every change is backward-compatible and does not negatively impact existing search rankings, indexed pages, traffic, or analytics.
+
+   * Preserve all existing URLs, redirects, canonical tags, structured data, and page hierarchy unless there is a clear SEO benefit with minimal risk.
+
+
+
+3. **Prioritize low-risk, high-impact improvements**
+
+
+
+   * Improve page titles and meta descriptions.
+
+   * Optimize heading hierarchy (H1-H6).
+
+   * Enhance image optimization (alt text, dimensions, lazy loading).
+
+   * Improve Core Web Vitals where applicable.
+
+   * Optimize internal linking.
+
+   * Improve semantic HTML.
+
+   * Add or enhance structured data (Schema.org).
+
+   * Fix crawlability and indexing issues.
+
+   * Optimize robots directives and XML sitemaps if necessary.
+
+   * Improve page speed without altering the website's design or functionality.
+
+   * Eliminate duplicate metadata and thin content issues.
+
+
+
+4. **Protect existing SEO performance**
+
+
+
+   * Do **not** introduce any changes that could:
+
+
+
+     * reduce organic traffic,
+
+     * lower keyword rankings,
+
+     * remove indexed pages,
+
+     * change URL structures unnecessarily,
+
+     * create broken links,
+
+     * negatively affect existing analytics or Search Console data.
+
+   * If a recommendation carries SEO risk, explain why and provide a safer alternative instead of implementing it.
+
+
+
+5. **Provide an implementation plan**
+
+   For every recommended change, include:
+
+
+
+   * the affected file(s),
+
+   * the reason for the change,
+
+   * expected SEO impact,
+
+   * risk level (Low, Medium, High),
+
+   * implementation details,
+
+   * before/after code where applicable.
+
+
+
+6. **Execution requirements**
+
+
+
+   * Make incremental, production-safe optimizations.
+
+   * Avoid unnecessary refactoring.
+
+   * Preserve the current UI/UX unless a change directly improves SEO or performance.
+
+   * Follow Google's current Search Essentials and Core Web Vitals best practices.
+
+
+
+7. **Final deliverables**
+
+
+
+   * Executive summary of the SEO report.
+
+   * Prioritized action plan (Highest Impact → Lowest Impact).
+
+   * List of implemented fixes.
+
+   * List of remaining recommendations.
+
+   * Estimated SEO impact of each change.
+
+   * Any changes that were intentionally not made, with justification.
+
+
+
+The primary goal is to **increase organic traffic, improve keyword rankings, strengthen technical SEO, and enhance Core Web Vitals while maintaining or improving the website's current SEO performance.** No optimization should introduce unnecessary SEO risk or negatively affect existing rankings or traffic.
