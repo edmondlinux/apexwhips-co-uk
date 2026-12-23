@@ -38,7 +38,7 @@ export default function LiveChatClient() {
           <div className="bg-secondary p-2 rounded-xl group-hover:bg-primary transition-colors duration-300">
             <ArrowLeft className="h-5 w-5 text-muted-foreground group-hover:text-foreground" />
           </div>
-          <span className="text-sm font-black text-muted-foreground uppercase tracking-widest">
+          <span className="text-sm font-semibold text-muted-foreground uppercase tracking-widest">
             Back to ApexWhips
           </span>
         </Link>

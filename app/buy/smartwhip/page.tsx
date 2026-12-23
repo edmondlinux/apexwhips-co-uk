@@ -86,7 +86,7 @@ export default async function BuySmartWhipPage() {
       'Genuine SmartWhip 640g nitrous oxide canister for professional cream whippers. TUV certified, food-grade N2O, UK-wide same-day delivery.',
     path: '/buy/smartwhip',
     price: PRICES.single.replace('£', ''),
-    sku: 'SW-640G-BUY',
+    sku: 'SW-640g-BUY',
     ...(reviewStats && reviewStats.total > 0
       ? { ratingValue: reviewStats.averageRating.toString(), reviewCount: reviewStats.total.toString() }
       : {}),
@@ -123,19 +123,19 @@ export default async function BuySmartWhipPage() {
                         }`}
                       />
                     ))}
-                    <span className="ml-1 text-xs font-black text-foreground">
+                    <span className="ml-1 text-xs font-semibold text-foreground">
                       {reviewStats.averageRating.toFixed(1)}
                     </span>
                   </div>
                 )}
-                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
+                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-eyebrow uppercase">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   TUV Certified
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
-                BUY SMARTWHIP <br />
-                <span className="text-foreground italic">640G & 2KG</span>
+              <h1 className="text-display text-foreground mb-5 sm:mb-6">
+                Buy SmartWhip <br />
+                <span className="text-foreground">640g & 2kg</span>
               </h1>
               <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
                 Genuine SmartWhip canisters for professional cream whippers, in single,
@@ -145,7 +145,7 @@ export default async function BuySmartWhipPage() {
                 href={LIVE_CHAT_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+                className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-button bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5" />
                 Order via Live Chat
@@ -160,13 +160,13 @@ export default async function BuySmartWhipPage() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-foreground/50 via-foreground/0 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-foreground/5" />
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-eyebrow uppercase shadow-lg">
                   <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                   In Stock
                 </span>
-                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-eyebrow uppercase shadow-lg">
                   From {PRICES.single}
                 </span>
               </div>
@@ -176,7 +176,7 @@ export default async function BuySmartWhipPage() {
 
         {/* ── WHAT IS SMARTWHIP ── */}
         <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
             What Is SmartWhip?
           </h2>
           <div className="space-y-4 text-muted-foreground font-medium leading-relaxed max-w-3xl">
@@ -196,7 +196,7 @@ export default async function BuySmartWhipPage() {
 
         {/* ── SIZES / PRICING ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Sizes & Pricing
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -212,11 +212,11 @@ export default async function BuySmartWhipPage() {
             ].map((tier) => (
               <div key={tier.name} className="bg-card border border-border rounded-[1.5rem] p-6 sm:p-8 shadow-sm">
                 <Package className="h-7 w-7 text-foreground mb-4" />
-                <h3 className="text-lg font-black uppercase tracking-tight text-foreground mb-1">{tier.name}</h3>
+                <h3 className="text-lg font-semibold uppercase tracking-tight text-foreground mb-1">{tier.name}</h3>
                 <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-4">{tier.desc}</p>
-                <div className="text-2xl font-black text-foreground tracking-tight mb-2">{tier.price}</div>
+                <div className="text-h2 text-foreground tracking-tight mb-2">{tier.price}</div>
                 {tier.href && (
-                  <Link href={tier.href} className="text-xs font-black text-foreground uppercase tracking-widest hover:underline">
+                  <Link href={tier.href} className="text-xs font-semibold text-foreground uppercase tracking-widest hover:underline">
                     Full pallet breakdown →
                   </Link>
                 )}
@@ -241,7 +241,7 @@ export default async function BuySmartWhipPage() {
           ].map((item, i) => (
             <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
               <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-foreground">{item.label}</div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
@@ -249,7 +249,7 @@ export default async function BuySmartWhipPage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             SmartWhip FAQs
           </h2>
           <div className="space-y-3">
@@ -259,7 +259,7 @@ export default async function BuySmartWhipPage() {
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-h3 text-foreground marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -273,26 +273,26 @@ export default async function BuySmartWhipPage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/smartwhip-pallet" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/smartwhip-pallet" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip Pallet <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/fast-gas" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/fast-gas" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               FastGas <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Cream Chargers <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/wholesale" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/wholesale" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Wholesale &amp; Bulk <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/compare" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/compare" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Compare Brands <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/is-smartwhip-legal" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/is-smartwhip-legal" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Is SmartWhip Legal? <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -301,7 +301,7 @@ export default async function BuySmartWhipPage() {
         {/* ── CTA ── */}
         <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Ready to order SmartWhip?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -312,7 +312,7 @@ export default async function BuySmartWhipPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="mx-auto inline-flex h-14 w-full max-w-xs items-center justify-center gap-3 rounded-button bg-primary px-10 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat

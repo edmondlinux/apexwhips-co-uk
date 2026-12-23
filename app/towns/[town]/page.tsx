@@ -22,7 +22,9 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { Footer } from '@/components/layout/Footer';
-import { Logo } from '@/components/layout/Logo';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { EditorialHero } from '@/components/sections/editorial-hero';
+import { FaqSection } from '@/components/sections/faq-section';
 import { getTownById, getStaticTownParams, getNearbyTownsByCoords } from '@/services/town.service';
 import { PRICES } from '@/constants';
 import { BRANDS } from '@/lib/brands';
@@ -94,7 +96,7 @@ export default async function TownPage({ params }: Props) {
   const products: Product[] = [
     {
       id: 'single',
-      name: 'Smartwhip 640g, 2kg',
+      name: 'SmartWhip 640g, 2kg',
       subtitle: 'Premium N2O Canister',
       description: `The industry leading 640g Smartwhip canister. Provides consistent pressure and high-purity N2O gas, fast delivery in ${townData.city}.`,
       price: PRICES.single,
@@ -243,20 +245,10 @@ export default async function TownPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-background selection:bg-primary/15 selection:text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
-        <div className="shell flex h-16 items-center justify-between gap-3 sm:h-20">
-          <Logo />
-          <span className="flex min-w-0 items-center gap-1.5 rounded-md border border-border bg-card py-2 pl-3 pr-3.5 text-foreground sm:pr-4">
-            <MapPin className="h-4 w-4 shrink-0 text-foreground" aria-hidden="true" />
-            <span className="truncate text-xs font-bold uppercase tracking-widest">
-              {townData.city}
-            </span>
-          </span>
-        </div>
-      </header>
+      <SiteHeader />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-
+      <main id="main">
+      <div className="container-content pt-6">
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
@@ -265,104 +257,70 @@ export default async function TownPage({ params }: Props) {
           ]}
         />
 
-        {/* ── HERO ── */}
-        <div className="relative mb-14 sm:mb-16">
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
-                {reviewStats && reviewStats.total > 0 && (
-                  <div className="flex items-center gap-1 bg-card border border-border shadow-sm rounded-full px-3 py-1.5">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`h-3.5 w-3.5 text-foreground ${
-                          i < Math.round(reviewStats.averageRating) ? 'fill-orange-500' : ''
-                        }`}
-                      />
-                    ))}
-                    <span className="ml-1 text-xs font-black text-foreground">
-                      {reviewStats.averageRating.toFixed(1)}
-                    </span>
-                  </div>
-                )}
-                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
-                  <Clock className="h-3.5 w-3.5" />
-                  25–45 min delivery
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-secondary text-muted-foreground border border-border rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  24/7 · TUV Certified
-                </span>
-              </div>
+      </div>
 
-              <h1 className="text-display mb-5 text-foreground sm:mb-6">
-                SmartWhip in
-                <br />
-                <span className="text-foreground">{townData.city}</span>
-              </h1>
-              <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-7 sm:mb-8">
-                Premium Smartwhips available for immediate delivery across {townData.city} ({townData.admin_name}).
-                {hasPopulation
-                  ? ` With a local population of ${population.toLocaleString()}, we maintain high stock levels for rapid drops.`
-                  : ' We maintain high stock levels for rapid drops across this area.'}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={orderLinks.whatsapp || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp
-                </a>
-                <a
-                  href={orderLinks.telegram || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 bg-[#0088cc] hover:bg-[#0077b5] text-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
-                >
-                  <Send className="h-5 w-5" />
-                  Telegram
-                </a>
-              </div>
-              <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-4">
-                Orders placed via WhatsApp or Telegram — no account needed
-              </p>
-            </div>
-
-            <div className="relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
-              <Image
-                src={heroPhoto}
-                alt={`Buy Smartwhip cream chargers now in ${townData.city}`}
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-foreground/50 via-foreground/0 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-                  In Stock
-                </span>
-                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
-                  From {PRICES.single}
-                </span>
-              </div>
-            </div>
+      <EditorialHero
+        id="town-hero"
+        eyebrow={`${townData.admin_name} · 25–45 minute delivery`}
+        heading={<>SmartWhip in {townData.city}</>}
+        subheading={`Premium SmartWhip cylinders available for immediate delivery across ${townData.city}.${
+          hasPopulation
+            ? ` With a local population of ${population.toLocaleString()}, we hold high stock levels for rapid drops.`
+            : ' We hold high stock levels for rapid drops across this area.'
+        }`}
+        image={heroPhoto}
+        imageAlt={`Buy SmartWhip cream chargers in ${townData.city}`}
+        imageFit="cover"
+        unoptimized
+      >
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {reviewStats && reviewStats.total > 0 && (
+              <span className="chip">
+                <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                {reviewStats.averageRating.toFixed(1)} from {reviewStats.total} reviews
+              </span>
+            )}
+            <span className="chip">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              TÜV certified · 24/7
+            </span>
           </div>
-        </div>
 
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a
+              href={orderLinks.whatsapp || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-14 items-center justify-center gap-3 rounded-button bg-[#25D366] px-8 text-base font-medium text-white transition-colors duration-200 hover:bg-[#128C7E]"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              WhatsApp
+            </a>
+            <a
+              href={orderLinks.telegram || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-14 items-center justify-center gap-3 rounded-button bg-[#0088cc] px-8 text-base font-medium text-white transition-colors duration-200 hover:bg-[#0077b5]"
+            >
+              <Send className="h-5 w-5" aria-hidden="true" />
+              Telegram
+            </a>
+          </div>
+
+          <p className="text-sm text-muted-foreground">
+            Orders go through WhatsApp or Telegram — no account needed.
+          </p>
+        </div>
+      </EditorialHero>
+
+      <div className="container-content py-section-md">
         {/* ── PRODUCTS ── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 mb-16 sm:mb-20">
           {products.map((product) => (
             <Card
               key={product.id}
-              className="overflow-hidden border-none shadow-2xl/50 bg-card rounded-lg sm:rounded-[3rem] group"
+              className="overflow-hidden border-none shadow-2xl/50 bg-card rounded-lg sm:rounded-card group"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
@@ -374,7 +332,7 @@ export default async function TownPage({ params }: Props) {
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute top-4 left-4 sm:top-5 sm:left-5">
-                  <span className="bg-primary text-primary-foreground px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-xl">
+                  <span className="bg-primary text-primary-foreground px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em] shadow-xl">
                     {product.tag}
                   </span>
                 </div>
@@ -383,14 +341,14 @@ export default async function TownPage({ params }: Props) {
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4 mb-1">
                   <div className="min-w-0">
-                    <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-foreground leading-tight">
+                    <h2 className="text-xl sm:text-h2 text-foreground leading-tight">
                       {product.name}
                     </h2>
                     <p className="text-foreground font-bold uppercase tracking-widest text-[10px] mt-1">
                       {product.subtitle}
                     </p>
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black text-foreground tracking-tight shrink-0">
+                  <div className="text-h2 text-foreground tracking-tight shrink-0">
                     {product.price}
                   </div>
                 </div>
@@ -404,7 +362,7 @@ export default async function TownPage({ params }: Props) {
                     href={orderLinks.whatsapp || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-foreground py-4 sm:py-5 rounded-md text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl"
+                    className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-foreground py-4 sm:py-5 rounded-md text-sm font-semibold uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl"
                   >
                     <MessageCircle className="h-5 w-5" />
                     WhatsApp
@@ -413,7 +371,7 @@ export default async function TownPage({ params }: Props) {
                     href={orderLinks.telegram || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 bg-[#0088cc] hover:bg-[#0077b5] text-foreground py-4 sm:py-5 rounded-md text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl"
+                    className="flex items-center justify-center gap-3 bg-[#0088cc] hover:bg-[#0077b5] text-foreground py-4 sm:py-5 rounded-md text-sm font-semibold uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl"
                   >
                     <Send className="h-5 w-5" />
                     Telegram
@@ -425,10 +383,10 @@ export default async function TownPage({ params }: Props) {
         </div>
 
         {/* ── SERVING SECTION ── */}
-        <section className="bg-card rounded-lg sm:rounded-[3rem] p-6 sm:p-12 md:p-20 mb-16 sm:mb-20 border border-border">
+        <section className="bg-card rounded-lg sm:rounded-card p-6 sm:p-12 md:p-20 mb-16 sm:mb-20 border border-border">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+              <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
                 Serving {townData.city} & {townData.admin_name}
               </h2>
               <div className="space-y-4 text-muted-foreground font-medium leading-relaxed">
@@ -457,30 +415,30 @@ export default async function TownPage({ params }: Props) {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border">
-                <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">
+                <div className="text-h2 text-foreground mb-1">
                   {hasPopulation ? population.toLocaleString() : 'UK'}
                 </div>
-                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                   {hasPopulation ? 'Local Population' : 'Coverage Area'}
                 </div>
               </div>
               <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border">
-                <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">24/7</div>
-                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                <div className="text-h2 text-foreground mb-1">24/7</div>
+                <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                   Support Hours
                 </div>
               </div>
               <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border">
-                <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">
+                <div className="text-h2 text-foreground mb-1">
                   {nearbyTowns.length > 0 ? `${nearbyTowns.length}+` : 'UK'}
                 </div>
-                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                   Nearby Towns
                 </div>
               </div>
               <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border">
-                <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">PRO</div>
-                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                <div className="text-h2 text-foreground mb-1">PRO</div>
+                <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                   Verified Tech
                 </div>
               </div>
@@ -496,10 +454,10 @@ export default async function TownPage({ params }: Props) {
                 <Building2 className="h-6 w-6 text-foreground" />
               </div>
               <div>
-                <p className="text-[10px] font-black text-foreground uppercase tracking-[0.3em] mb-3">
+                <p className="text-eyebrow uppercase mb-3">
                   About {townData.city}
                 </p>
-                <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-4">
+                <h2 className="text-h3 text-foreground mb-4">
                   {townData.city}, {townData.admin_name}
                 </h2>
                 <p className="text-muted-foreground font-medium leading-relaxed text-base sm:text-lg">{wikiText}</p>
@@ -507,7 +465,7 @@ export default async function TownPage({ params }: Props) {
                   <div className="mt-6 flex flex-wrap gap-3 sm:gap-4">
                     <div className="flex items-center gap-2 bg-card border border-border rounded-xl px-4 py-2 shadow-sm">
                       <Users className="h-4 w-4 text-foreground" />
-                      <span className="text-sm font-black text-foreground">
+                      <span className="text-sm font-semibold text-foreground">
                         {population.toLocaleString()}
                       </span>
                       <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
@@ -516,7 +474,7 @@ export default async function TownPage({ params }: Props) {
                     </div>
                     <div className="flex items-center gap-2 bg-card border border-border rounded-xl px-4 py-2 shadow-sm">
                       <Navigation className="h-4 w-4 text-foreground" />
-                      <span className="text-sm font-black text-foreground">
+                      <span className="text-sm font-semibold text-foreground">
                         {townData.lat}, {townData.lng}
                       </span>
                       <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
@@ -525,7 +483,7 @@ export default async function TownPage({ params }: Props) {
                     </div>
                     <div className="flex items-center gap-2 bg-card border border-border rounded-xl px-4 py-2 shadow-sm">
                       <MapPin className="h-4 w-4 text-foreground" />
-                      <span className="text-sm font-black text-foreground">{townData.admin_name}</span>
+                      <span className="text-sm font-semibold text-foreground">{townData.admin_name}</span>
                       <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                         Region
                       </span>
@@ -557,9 +515,9 @@ export default async function TownPage({ params }: Props) {
               text: `Need cream chargers late at night or on a bank holiday? Our ${townData.city} dispatch team operates around the clock, every day of the year. No waiting, no delays — order at any hour.`,
             },
           ].map((item, i) => (
-            <div key={i} className="bg-card p-6 sm:p-8 rounded-[1.5rem] sm:rounded-lg border border-border shadow-sm">
+            <div key={i} className="bg-card p-6 sm:p-8 rounded-card sm:rounded-lg border border-border shadow-sm">
               <item.icon className="h-7 w-7 sm:h-8 sm:w-8 text-foreground mb-5 sm:mb-6" />
-              <h3 className="text-lg font-black uppercase tracking-tight mb-2 italic">
+              <h3 className="text-lg font-semibold uppercase tracking-tight mb-2 ">
                 {item.title}
               </h3>
               <p className="text-sm text-muted-foreground font-medium leading-relaxed">{item.text}</p>
@@ -571,7 +529,7 @@ export default async function TownPage({ params }: Props) {
         {nearbyTowns.length > 0 && (
           <section className="mb-16 sm:mb-20">
             <div className="mb-8 sm:mb-10">
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase">
+              <h2 className="text-h2 text-foreground">
                 Also Delivering Near {townData.city}
               </h2>
               <p className="text-muted-foreground font-medium mt-2">
@@ -589,17 +547,17 @@ export default async function TownPage({ params }: Props) {
                     <div className="bg-primary/10 rounded-xl p-2.5 group-hover:bg-primary transition-colors">
                       <MapPin className="h-4 w-4 text-foreground group-hover:text-foreground transition-colors" />
                     </div>
-                    <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                       {nearby.distanceMiles} mi
                     </span>
                   </div>
-                  <h3 className="font-black text-foreground uppercase tracking-tight text-lg leading-tight mb-1">
+                  <h3 className="font-semibold text-foreground uppercase tracking-tight text-lg leading-tight mb-1">
                     {nearby.name}
                   </h3>
                   <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
                     {nearby.admin}
                   </p>
-                  <div className="flex items-center gap-1 text-foreground text-xs font-black uppercase tracking-widest">
+                  <div className="flex items-center gap-1 text-foreground text-xs font-semibold uppercase tracking-widest">
                     Order Here
                     <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -638,7 +596,7 @@ export default async function TownPage({ params }: Props) {
                 </div>
               </div>
               <div className="bg-card p-6 sm:p-8 rounded-lg sm:rounded-xl border border-border">
-                <h3 className="text-xl sm:text-2xl font-black text-foreground mb-4">
+                <h3 className="text-xl sm:text-h2 text-foreground mb-4">
                   FastGas & Cream Deluxe in {townData.city}
                 </h3>
                 <p className="text-muted-foreground mb-6">
@@ -649,13 +607,13 @@ export default async function TownPage({ params }: Props) {
                 </p>
                 <div className="flex gap-4">
                   <div className="bg-card p-4 rounded-md shadow-sm border border-border flex-1 text-center">
-                    <span className="block text-2xl font-black text-foreground">640g</span>
+                    <span className="block text-h2 text-foreground">640g</span>
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                       In Stock
                     </span>
                   </div>
                   <div className="bg-card p-4 rounded-md shadow-sm border border-border flex-1 text-center">
-                    <span className="block text-2xl font-black text-foreground">24/7</span>
+                    <span className="block text-h2 text-foreground">24/7</span>
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
                       Delivery
                     </span>
@@ -670,11 +628,11 @@ export default async function TownPage({ params }: Props) {
                         <Star
                           key={i}
                           className={`h-4 w-4 text-foreground ${
-                            i < Math.round(reviewStats.averageRating) ? 'fill-orange-500' : ''
+                            i < Math.round(reviewStats.averageRating) ? 'fill-current' : ''
                           }`}
                         />
                       ))}
-                      <span className="ml-2 text-sm font-black text-foreground">
+                      <span className="ml-2 text-sm font-semibold text-foreground">
                         {reviewStats.averageRating.toFixed(1)} / 5
                       </span>
                     </div>
@@ -684,7 +642,7 @@ export default async function TownPage({ params }: Props) {
                     </p>
                     <Link
                       href="/buy/reviews"
-                      className="text-[10px] font-black text-foreground uppercase tracking-widest mt-1 inline-block hover:underline"
+                      className="text-[10px] font-semibold text-foreground uppercase tracking-widest mt-1 inline-block hover:underline"
                     >
                       Read all reviews →
                     </Link>
@@ -698,30 +656,30 @@ export default async function TownPage({ params }: Props) {
         {/* ── REAL LOCAL REVIEWS ── */}
         {localReviews.length > 0 && (
           <section className="mb-16 sm:mb-20">
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+            <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
               Reviews From {townData.city} Customers
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {localReviews.map((review) => (
                 <div
                   key={review.publicId}
-                  className="bg-card p-6 rounded-[1.5rem] border border-border shadow-sm"
+                  className="bg-card p-6 rounded-card border border-border shadow-sm"
                 >
                   <div className="flex items-center gap-1 mb-3">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
                         className={`h-3.5 w-3.5 text-foreground ${
-                          i < review.rating ? 'fill-orange-500' : ''
+                          i < review.rating ? 'fill-current' : ''
                         }`}
                       />
                     ))}
                   </div>
-                  <p className="text-sm font-black text-foreground mb-1">{review.title}</p>
+                  <p className="text-sm font-semibold text-foreground mb-1">{review.title}</p>
                   <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-4">
                     {review.body}
                   </p>
-                  <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                     {review.displayName} — {review.location}
                   </p>
                 </div>
@@ -734,11 +692,11 @@ export default async function TownPage({ params }: Props) {
         <section className="mb-16 sm:mb-20">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-black text-foreground uppercase tracking-[0.3em]">
+            <span className="text-eyebrow uppercase">
               Most Popular
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
+          <h2 className="text-h2 text-foreground mb-2">
             What {townData.city} Customers Order Most
           </h2>
           <p className="text-muted-foreground font-medium mb-8 max-w-2xl">
@@ -764,10 +722,10 @@ export default async function TownPage({ params }: Props) {
                 </div>
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-black text-foreground uppercase tracking-tight text-sm">
+                    <p className="font-semibold text-foreground uppercase tracking-tight text-sm">
                       {brand.name}
                     </p>
-                    <p className="text-sm font-black text-foreground shrink-0">{brand.price}</p>
+                    <p className="text-sm font-semibold text-foreground shrink-0">{brand.price}</p>
                   </div>
                   <p className="text-[11px] text-muted-foreground font-medium mt-1 leading-snug">
                     {brand.bestFor}
@@ -782,9 +740,9 @@ export default async function TownPage({ params }: Props) {
         </section>
 
         {/* ── WHAT WE RECOMMEND ── */}
-        <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-[3rem] p-6 sm:p-12 md:p-16">
+        <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-card p-6 sm:p-12 md:p-16">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-8 sm:gap-12 items-center">
-            <div className="relative aspect-[4/3] rounded-[1.5rem] sm:rounded-lg overflow-hidden shadow-xl order-2 md:order-1">
+            <div className="relative aspect-[4/3] rounded-card sm:rounded-lg overflow-hidden shadow-xl order-2 md:order-1">
               <Image
                 src={recommendPhoto}
                 alt={`Buy SmartWhip in ${townData.city}`}
@@ -797,11 +755,11 @@ export default async function TownPage({ params }: Props) {
             <div className="order-1 md:order-2">
               <div className="flex items-center gap-2 mb-4">
                 <Sparkles className="h-5 w-5 text-foreground" />
-                <span className="text-[10px] font-black text-foreground uppercase tracking-[0.3em]">
+                <span className="text-eyebrow uppercase">
                   Our Recommendation
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-4">
+              <h2 className="text-h2 text-foreground mb-4">
                 What We&apos;d Order in {townData.city}
               </h2>
               <p className="text-muted-foreground font-medium leading-relaxed mb-3">
@@ -820,36 +778,36 @@ export default async function TownPage({ params }: Props) {
         <section className="mb-16 sm:mb-20">
           <div className="flex items-center gap-2 mb-2">
             <ArrowLeftRight className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-black text-foreground uppercase tracking-[0.3em]">
+            <span className="text-eyebrow uppercase">
               Compare Brands
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Which Brand Should You Buy in {townData.city}?
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse">
               <thead>
                 <tr className="text-left">
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Brand
                   </th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Sizes
                   </th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Food-Grade
                   </th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Price
                   </th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Case (6x)
                   </th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Availability
                   </th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">
                     Best For
                   </th>
                 </tr>
@@ -880,10 +838,10 @@ export default async function TownPage({ params }: Props) {
                     <td className="p-4 border-b border-border">
                       <Check className="h-4 w-4 text-foreground" />
                     </td>
-                    <td className="p-4 border-b border-border text-sm font-black text-foreground">
+                    <td className="p-4 border-b border-border text-sm font-semibold text-foreground">
                       {brand.price}
                     </td>
-                    <td className="p-4 border-b border-border text-sm font-black text-foreground">
+                    <td className="p-4 border-b border-border text-sm font-semibold text-foreground">
                       {brand.casePrice}
                     </td>
                     <td className="p-4 border-b border-border text-sm text-muted-foreground font-medium">
@@ -916,7 +874,7 @@ export default async function TownPage({ params }: Props) {
 
         {/* ── SHOP BY TYPE ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
+          <h2 className="text-h2 text-foreground mb-2">
             Shop By Type in {townData.city}
           </h2>
           <p className="text-muted-foreground font-medium mb-8 max-w-2xl">
@@ -927,7 +885,7 @@ export default async function TownPage({ params }: Props) {
               <Link
                 key={topic.label}
                 href={topic.href}
-                className="group bg-card border border-border rounded-[1.5rem] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="group bg-card border border-border rounded-card overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="relative aspect-square overflow-hidden">
                   <Image
@@ -940,7 +898,7 @@ export default async function TownPage({ params }: Props) {
                   />
                 </div>
                 <div className="p-3">
-                  <p className="text-[11px] font-black text-foreground uppercase tracking-tight leading-snug">
+                  <p className="text-[11px] font-semibold text-foreground uppercase tracking-tight leading-snug">
                     {topic.label}
                   </p>
                   <p className="text-[10px] font-bold text-foreground uppercase tracking-widest mt-1">
@@ -953,8 +911,8 @@ export default async function TownPage({ params }: Props) {
         </section>
 
         {/* ── FREQUENTLY BOUGHT TOGETHER ── */}
-        <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-[3rem] p-6 sm:p-12 md:p-16">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
+        <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-card p-6 sm:p-12 md:p-16">
+          <h2 className="text-h2 text-foreground mb-2">
             Frequently Bought Together in {townData.city}
           </h2>
           <p className="text-muted-foreground font-medium mb-8 max-w-2xl">
@@ -963,7 +921,7 @@ export default async function TownPage({ params }: Props) {
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
             <Link
               href="/buy/smartwhip"
-              className="group relative w-32 sm:w-40 aspect-square rounded-[1.5rem] overflow-hidden shadow-sm border border-border bg-card shrink-0"
+              className="group relative w-32 sm:w-40 aspect-square rounded-card overflow-hidden shadow-sm border border-border bg-card shrink-0"
             >
               <Image
                 src={bundleSinglePhoto}
@@ -974,10 +932,10 @@ export default async function TownPage({ params }: Props) {
                 className="object-cover"
               />
             </Link>
-            <span className="text-2xl font-black text-muted-foreground hidden sm:block">+</span>
+            <span className="text-h2 text-muted-foreground hidden sm:block">+</span>
             <Link
               href="/buy/smartwhip"
-              className="group relative w-32 sm:w-40 aspect-square rounded-[1.5rem] overflow-hidden shadow-sm border border-border bg-card shrink-0"
+              className="group relative w-32 sm:w-40 aspect-square rounded-card overflow-hidden shadow-sm border border-border bg-card shrink-0"
             >
               <Image
                 src={bundleCasePhoto}
@@ -992,14 +950,14 @@ export default async function TownPage({ params }: Props) {
               <p className="text-sm text-muted-foreground font-medium mb-2">
                 SmartWhip 640g Single + Case of 6 — delivered together to {townData.city}
               </p>
-              <p className="text-2xl font-black text-foreground tracking-tight">
+              <p className="text-h2 text-foreground tracking-tight">
                 £{bundleTotal} <span className="text-sm text-muted-foreground font-bold">combined</span>
               </p>
               <a
                 href={orderLinks.whatsapp || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 mt-4 bg-primary hover:bg-primary text-primary-foreground rounded-xl px-6 h-11 text-xs font-black uppercase tracking-widest transition-all"
+                className="inline-flex items-center justify-center gap-2 mt-4 bg-primary hover:bg-primary text-primary-foreground rounded-xl px-6 h-11 text-xs font-semibold uppercase tracking-widest transition-all"
               >
                 <MessageCircle className="h-4 w-4" />
                 Order via WhatsApp
@@ -1012,11 +970,11 @@ export default async function TownPage({ params }: Props) {
         <section className="mb-16 sm:mb-20">
           <div className="flex items-center gap-2 mb-2">
             <HelpCircle className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-black text-foreground uppercase tracking-[0.3em]">
+            <span className="text-eyebrow uppercase">
               Quick Answers
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Ordering In {townData.city}? SmartWhip Or FastGas?
           </h2>
           <div className="space-y-3">
@@ -1038,7 +996,7 @@ export default async function TownPage({ params }: Props) {
                 key={i}
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-semibold uppercase tracking-tight text-foreground text-sm marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -1052,13 +1010,13 @@ export default async function TownPage({ params }: Props) {
 
         {/* ── AVAILABILITY IN TOWN ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Availability In {townData.city}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-card border border-border rounded-md p-6">
               <ShieldCheck className="h-6 w-6 text-foreground mb-3" />
-              <p className="text-sm font-black text-foreground uppercase tracking-tight mb-1">
+              <p className="text-sm font-semibold text-foreground uppercase tracking-tight mb-1">
                 SmartWhip
               </p>
               <p className="text-xs text-muted-foreground font-medium">
@@ -1067,7 +1025,7 @@ export default async function TownPage({ params }: Props) {
             </div>
             <div className="bg-card border border-border rounded-md p-6">
               <Truck className="h-6 w-6 text-foreground mb-3" />
-              <p className="text-sm font-black text-foreground uppercase tracking-tight mb-1">
+              <p className="text-sm font-semibold text-foreground uppercase tracking-tight mb-1">
                 Dispatch Speed
               </p>
               <p className="text-xs text-muted-foreground font-medium">
@@ -1076,7 +1034,7 @@ export default async function TownPage({ params }: Props) {
             </div>
             <div className="bg-card border border-border rounded-md p-6">
               <MapPin className="h-6 w-6 text-foreground mb-3" />
-              <p className="text-sm font-black text-foreground uppercase tracking-tight mb-1">
+              <p className="text-sm font-semibold text-foreground uppercase tracking-tight mb-1">
                 Local Coverage
               </p>
               <p className="text-xs text-muted-foreground font-medium">
@@ -1088,34 +1046,18 @@ export default async function TownPage({ params }: Props) {
           </div>
         </section>
 
-        {/* ── EXPANDED FAQ ── */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
-            Frequently Asked Questions — {townData.city}
-          </h2>
-          <div className="space-y-3">
-            {faqs.map((faq, i) => (
-              <details
-                key={i}
-                className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
-                open={i === 0}
-              >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
-                  {faq.q}
-                  <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
-                </summary>
-                <p className="text-muted-foreground font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FaqSection
+          eyebrow="Questions"
+          heading={`Frequently asked questions — ${townData.city}`}
+          items={faqs.map((f) => ({ question: f.q, answer: f.a }))}
+          headingId="town-faq"
+          className="-mx-4 sm:-mx-6 lg:-mx-8"
+        />
 
         {/* ── NEARBY TOWN LIST (SEO LINKS) ── */}
         {nearbyTowns.length > 0 && (
-          <section className="mb-16 sm:mb-20 bg-card rounded-lg sm:rounded-[3rem] p-6 sm:p-12 md:p-16 border border-border">
-            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
+          <section className="mb-16 sm:mb-20 bg-card rounded-lg sm:rounded-card p-6 sm:p-12 md:p-16 border border-border">
+            <h2 className="text-h3 text-foreground mb-2">
               SmartWhip Delivery Across {townData.admin_name}
             </h2>
             <p className="text-muted-foreground font-medium mb-8">
@@ -1126,7 +1068,7 @@ export default async function TownPage({ params }: Props) {
                 <Link
                   key={nearby.id}
                   href={`/towns/${nearby.id}`}
-                  className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm"
+                  className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm"
                 >
                   <MapPin className="h-3.5 w-3.5 text-foreground" />
                   {nearby.name}
@@ -1140,9 +1082,9 @@ export default async function TownPage({ params }: Props) {
         )}
 
         {/* ── CTA ── */}
-        <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
+        <div className="bg-secondary rounded-lg sm:rounded-card p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Ready to order in {townData.city}?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -1154,7 +1096,7 @@ export default async function TownPage({ params }: Props) {
               href={orderLinks.whatsapp || '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-semibold uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto"
             >
               <MessageCircle className="h-5 w-5" />
               Order via WhatsApp
@@ -1163,7 +1105,7 @@ export default async function TownPage({ params }: Props) {
               href={orderLinks.telegram || '#'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-[#0088cc] hover:bg-[#0077b5] text-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-3 bg-[#0088cc] hover:bg-[#0077b5] text-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-semibold uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto"
             >
               <Send className="h-5 w-5" />
               Order via Telegram
@@ -1171,7 +1113,7 @@ export default async function TownPage({ params }: Props) {
             <Button
               asChild
               variant="outline"
-              className="border-white/20 text-foreground hover:bg-white/10 rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest w-full sm:w-auto"
+              className="border-white/20 text-foreground hover:bg-white/10 rounded-md px-10 h-14 sm:h-16 text-sm font-semibold uppercase tracking-widest w-full sm:w-auto"
             >
               <Link href="/">Browse All Towns</Link>
             </Button>
@@ -1179,18 +1121,19 @@ export default async function TownPage({ params }: Props) {
         </div>
 
         {townAddress && (
-          <div className="mt-10 sm:mt-12 flex items-start gap-4 bg-card border border-border rounded-[1.5rem] sm:rounded-lg p-6 sm:p-7">
-            <div className="bg-primary p-2.5 rounded-xl shrink-0">
-              <MapPin className="h-5 w-5 text-foreground" />
+          <div className="mt-10 sm:mt-12 flex items-start gap-4 bg-card border border-border rounded-card sm:rounded-lg p-6 sm:p-7">
+            <div className="bg-primary p-2.5 rounded-md shrink-0">
+              <MapPin className="h-5 w-5 text-primary-foreground" />
             </div>
             <div>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] mb-1.5">
+              <p className="text-eyebrow uppercase mb-1.5">
                 {townData.city} Local Dispatch Address
               </p>
               <p className="text-sm sm:text-base font-bold text-foreground">{townAddress}</p>
             </div>
           </div>
         )}
+      </div>
       </main>
 
       <Footer

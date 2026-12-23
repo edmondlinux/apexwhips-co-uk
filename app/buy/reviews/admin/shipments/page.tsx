@@ -46,7 +46,7 @@ export default async function AdminShipmentsPage({ searchParams }: AdminShipment
       <div className="mx-auto max-w-5xl">
         <Link
           href="/buy/reviews/admin"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Review administration
         </Link>
@@ -54,8 +54,8 @@ export default async function AdminShipmentsPage({ searchParams }: AdminShipment
         <header className="mt-6 rounded-lg bg-muted p-6 text-foreground sm:p-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-foreground">Private workspace</p>
-              <h1 className="mt-2 flex items-center gap-2 text-3xl font-black uppercase tracking-tight sm:text-4xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">Private workspace</p>
+              <h1 className="mt-2 flex items-center gap-2 text-3xl font-semibold uppercase tracking-tight sm:text-4xl">
                 <Truck aria-hidden="true" className="h-8 w-8 text-foreground" /> Shipment administration
               </h1>
               <p className="mt-3 max-w-2xl text-sm font-medium leading-6 text-muted-foreground">
@@ -65,7 +65,7 @@ export default async function AdminShipmentsPage({ searchParams }: AdminShipment
             <form action={logoutReviewAdmin}>
               <button
                 type="submit"
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-black uppercase tracking-widest text-foreground transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20 sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-semibold uppercase tracking-widest text-foreground transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20 sm:w-auto"
               >
                 <LogOut aria-hidden="true" className="h-4 w-4" /> Sign out
               </button>
@@ -100,7 +100,7 @@ export default async function AdminShipmentsPage({ searchParams }: AdminShipment
                 href={pageHref(page)}
                 aria-current={page === data.currentPage ? 'page' : undefined}
                 aria-label={`Admin shipment page ${page}`}
-                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-xl border text-sm font-black transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 ${
+                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-xl border text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 ${
                   page === data.currentPage
                     ? 'border-foreground bg-primary text-white'
                     : 'border-border bg-card text-foreground hover:border-foreground hover:text-foreground'

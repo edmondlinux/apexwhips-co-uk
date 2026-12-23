@@ -24,8 +24,29 @@ anything else on this list.
 | Product upright and level; label facing camera, readable | Several current shots have the branding upside-down |
 | No hands, no cars, no balloons, no party context | The site's legal position is culinary/trade use only — lifestyle framing contradicts it and creates real exposure |
 | Shoot 3:2 landscape and 4:5 portrait of every hero item | The grid uses 4:5, split panels use landscape; cropping one from the other loses resolution |
-| Minimum 3000px on the long edge, sRGB | Allows retina crops at every breakpoint |
-| Deliver as JPEG quality 90 (the build converts to WebP/AVIF) | — |
+| sRGB colour profile, JPEG quality 90 | The build converts to WebP/AVIF automatically |
+
+## Exact pixel sizes
+
+Measured from the built layouts, then doubled for retina with headroom for
+crops. **Deliver at these sizes or larger** — never smaller.
+
+| Slot type | Renders at (CSS px, desktop) | Aspect | **Deliver** |
+|---|---|---|---|
+| Hero panel (`HERO-01`) | 744 × 818, up to 1280 × 1150 on a 2560px display | 4:5 | **2600 × 3250** |
+| Split panel (`SPEC-01`, `TRADE-01`) | 744 × 480–600 | 3:2 | **3000 × 2000** |
+| Portrait tile (towns, products) | 389 × 475, max ~400 wide | 4:5 | **1600 × 2000** |
+| Square tile (range row) | ~410 × 410 | 1:1 | **1600 × 1600** |
+| Detail macro (`DETAIL-*`) | ~400 × 400 | 1:1 | **1600 × 1600** |
+
+Shoot each hero item **both** 4:5 and 3:2 rather than cropping one from the
+other — the portrait tile and the landscape split panel both use the full
+frame, so a crop loses resolution exactly where the product sits.
+
+The hero panel is near-square (0.91:1) at common desktop widths but goes taller
+on large screens. A 4:5 frame with generous headroom covers both: the layout
+pads it by 80px and uses `object-contain`, so nothing is cropped — but a tight
+frame will look cramped inside that padding.
 
 ## Shot list
 

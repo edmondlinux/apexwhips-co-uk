@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ApexWhips - Premium SmartWhips UK',
     description:
-      'Fast delivery of Smartwhip, Fastgas, and Cream Deluxe canisters. Get original 640g,2kg N2O cream chargers delivered in under 25 minutes. Best wholesale prices guaranteed.',
+      'Fast delivery of Smartwhip, FastGas, and Cream Deluxe canisters. Get original 640g,2kg N2O cream chargers delivered in under 25 minutes. Best wholesale prices guaranteed.',
     images: ['/og_image/og_image.jpeg'],
   },
 };

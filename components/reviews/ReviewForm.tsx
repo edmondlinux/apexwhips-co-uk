@@ -32,7 +32,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-md bg-secondary px-6 text-sm font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-md bg-secondary px-6 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-5 w-5 animate-spin" />
@@ -261,7 +261,7 @@ export function ReviewForm() {
         <div className="flex items-start gap-3">
           <LockKeyhole aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
           <div>
-            <h3 className="font-black uppercase tracking-tight text-foreground">Before you publish</h3>
+            <h3 className="font-semibold uppercase tracking-tight text-foreground">Before you publish</h3>
             <p className="mt-1 text-sm font-medium leading-relaxed text-foreground">
               Submit only a truthful account of your own experience. Reviews are saved in our
               database and customer wording is published as submitted. We do not rewrite reviews,

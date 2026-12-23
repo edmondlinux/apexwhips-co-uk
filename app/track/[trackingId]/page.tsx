@@ -32,7 +32,7 @@ function PageShell({ children }: { children: React.ReactNode }) {
           <Logo />
           <Link
             href="/"
-            className="rounded-md bg-secondary px-4 py-2 text-xs font-black uppercase tracking-widest text-foreground shadow-xl"
+            className="rounded-md bg-secondary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-foreground shadow-xl"
           >
             Home
           </Link>
@@ -58,7 +58,7 @@ export default async function TrackingPage({ params }: TrackingPageProps) {
           <div className="mx-auto max-w-md">
             <Link
               href="/track"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Try another tracking ID
             </Link>
@@ -66,7 +66,7 @@ export default async function TrackingPage({ params }: TrackingPageProps) {
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-md bg-destructive/15 text-destructive">
                 <PackageX aria-hidden="true" className="h-6 w-6" />
               </div>
-              <h1 className="mt-5 text-2xl font-black uppercase tracking-tight text-foreground">
+              <h1 className="mt-5 text-h2 text-foreground">
                 Shipment not found
               </h1>
               <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground">
@@ -85,16 +85,16 @@ export default async function TrackingPage({ params }: TrackingPageProps) {
         <div className="mx-auto max-w-2xl">
           <Link
             href="/track"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Track another order
           </Link>
 
           <section className="mt-6 rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-foreground">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">
               {shipmentStatusLabels[shipment.currentStatus]}
             </p>
-            <h1 className="mt-2 text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+            <h1 className="mt-2 text-h2 tracking-tight text-foreground sm:text-3xl">
               Hi {shipment.customerName}, here&apos;s your order status
             </h1>
             <p className="mt-2 text-sm font-bold text-muted-foreground">

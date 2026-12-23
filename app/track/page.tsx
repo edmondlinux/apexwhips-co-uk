@@ -19,7 +19,7 @@ export default function TrackOrderPage() {
           <Logo />
           <Link
             href="/"
-            className="rounded-md bg-secondary px-4 py-2 text-xs font-black uppercase tracking-widest text-foreground shadow-xl"
+            className="rounded-md bg-secondary px-4 py-2 text-xs font-semibold uppercase tracking-widest text-foreground shadow-xl"
           >
             Home
           </Link>
@@ -32,7 +32,7 @@ export default function TrackOrderPage() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-primary/15 text-foreground">
               <PackageSearch aria-hidden="true" className="h-6 w-6" />
             </div>
-            <h1 className="mt-5 text-3xl font-black uppercase tracking-tight text-foreground">
+            <h1 className="mt-5 text-3xl font-semibold uppercase tracking-tight text-foreground">
               Track your order
             </h1>
             <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground">

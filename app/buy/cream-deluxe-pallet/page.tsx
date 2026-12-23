@@ -116,7 +116,7 @@ export default async function CreamDeluxePalletPage() {
     description: `Full Cream Deluxe 615g pallet — ${pallet.boxes} boxes, ${pallet.canistersPerBox} canisters per box, ${pallet.totalCanisters} canisters total. TUV certified, food-grade N2O.`,
     path: '/buy/cream-deluxe-pallet',
     price: pallet.price.replace(/[^0-9.]/g, ''),
-    sku: 'CDL-615G-PALLET-504',
+    sku: 'CDL-615g-PALLET-504',
     ...(reviewStats && reviewStats.total > 0
       ? { ratingValue: reviewStats.averageRating.toString(), reviewCount: reviewStats.total.toString() }
       : {}),
@@ -154,19 +154,19 @@ export default async function CreamDeluxePalletPage() {
                         }`}
                       />
                     ))}
-                    <span className="ml-1 text-xs font-black text-foreground">
+                    <span className="ml-1 text-xs font-semibold text-foreground">
                       {reviewStats.averageRating.toFixed(1)}
                     </span>
                   </div>
                 )}
-                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
+                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-eyebrow uppercase">
                   <Boxes className="h-3.5 w-3.5" />
                   {pallet.boxes} boxes · {pallet.totalCanisters} canisters
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
-                CREAM DELUXE 615G <br />
-                <span className="text-foreground italic">PALLET</span>
+              <h1 className="text-display text-foreground mb-5 sm:mb-6">
+                Cream Deluxe 615g <br />
+                <span className="text-foreground">Pallet</span>
               </h1>
               <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
                 A full pallet of genuine Cream Deluxe 615g canisters — {pallet.boxes} boxes of{' '}
@@ -178,7 +178,7 @@ export default async function CreamDeluxePalletPage() {
                   href={LIVE_CHAT_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+                  className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-button bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
                 >
                   <MessageCircle className="h-5 w-5" />
                   Order via Live Chat
@@ -194,13 +194,13 @@ export default async function CreamDeluxePalletPage() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-foreground/50 via-foreground/0 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-foreground/5" />
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-eyebrow uppercase shadow-lg">
                   <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                   In Stock
                 </span>
-                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-eyebrow uppercase shadow-lg">
                   {pallet.price} / pallet
                 </span>
               </div>
@@ -210,7 +210,7 @@ export default async function CreamDeluxePalletPage() {
 
         {/* ── WHAT'S ON THE PALLET ── */}
         <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
             What&apos;s On The Pallet
           </h2>
           <p className="text-muted-foreground font-medium leading-relaxed max-w-3xl mb-8">
@@ -221,27 +221,27 @@ export default async function CreamDeluxePalletPage() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border text-center">
-              <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">{pallet.boxes}</div>
-              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Boxes</div>
+              <div className="text-h2 text-foreground mb-1">{pallet.boxes}</div>
+              <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Boxes</div>
             </div>
             <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border text-center">
-              <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">{pallet.canistersPerBox}</div>
-              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Per Box</div>
+              <div className="text-h2 text-foreground mb-1">{pallet.canistersPerBox}</div>
+              <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Per Box</div>
             </div>
             <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border text-center">
-              <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">{pallet.totalCanisters}</div>
-              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Canisters</div>
+              <div className="text-h2 text-foreground mb-1">{pallet.totalCanisters}</div>
+              <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Canisters</div>
             </div>
             <div className="bg-card p-4 sm:p-6 rounded-md shadow-sm border border-border text-center">
-              <div className="text-2xl sm:text-3xl font-black text-foreground mb-1 leading-none">{pallet.netWeightKg}kg</div>
-              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Net Weight</div>
+              <div className="text-h2 text-foreground mb-1">{pallet.netWeightKg}kg</div>
+              <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Net Weight</div>
             </div>
           </div>
         </section>
 
         {/* ── PRICING BREAKDOWN ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
+          <h2 className="text-h2 text-foreground mb-2">
             Why The Pallet Rate Is Lower Per Canister
           </h2>
           <p className="text-muted-foreground font-medium mb-8 max-w-2xl">
@@ -253,19 +253,19 @@ export default async function CreamDeluxePalletPage() {
             <table className="w-full min-w-[480px] border-collapse">
               <thead>
                 <tr className="text-left">
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Tier</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Volume</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Price</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Per Canister</th>
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Tier</th>
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Volume</th>
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Price</th>
+                  <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Per Canister</th>
                 </tr>
               </thead>
               <tbody>
                 {pricingSteps.map((step) => (
                   <tr key={step.tier} className="hover:bg-card transition-colors">
-                    <td className="p-4 border-b border-border font-black text-foreground uppercase tracking-tight">{step.tier}</td>
+                    <td className="p-4 border-b border-border font-semibold text-foreground uppercase tracking-tight">{step.tier}</td>
                     <td className="p-4 border-b border-border text-sm text-muted-foreground font-medium">{step.units}</td>
-                    <td className="p-4 border-b border-border text-sm font-black text-foreground">{step.price}</td>
-                    <td className="p-4 border-b border-border text-sm font-black text-foreground">{step.perCanister}</td>
+                    <td className="p-4 border-b border-border text-sm font-semibold text-foreground">{step.price}</td>
+                    <td className="p-4 border-b border-border text-sm font-semibold text-foreground">{step.perCanister}</td>
                   </tr>
                 ))}
               </tbody>
@@ -275,14 +275,14 @@ export default async function CreamDeluxePalletPage() {
 
         {/* ── WHO THIS IS FOR ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Built For Volume Buyers
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {buyers.map((b) => (
               <div key={b.title} className="bg-card border border-border rounded-[1.5rem] p-6 shadow-sm">
                 <b.icon className="h-7 w-7 text-foreground mb-4" />
-                <h3 className="font-black text-foreground uppercase tracking-tight text-base mb-2">{b.title}</h3>
+                <h3 className="text-h3 text-foreground mb-2">{b.title}</h3>
                 <p className="text-sm text-muted-foreground font-medium leading-relaxed">{b.text}</p>
               </div>
             ))}
@@ -299,7 +299,7 @@ export default async function CreamDeluxePalletPage() {
 
         {/* ── GALLERY ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             From Our Warehouse
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -319,7 +319,7 @@ export default async function CreamDeluxePalletPage() {
 
         {/* ── DELIVERY / COMPLIANCE ── */}
         <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
             Delivery &amp; Compliance
           </h2>
           <div className="space-y-4 text-muted-foreground font-medium leading-relaxed max-w-3xl">
@@ -345,7 +345,7 @@ export default async function CreamDeluxePalletPage() {
           ].map((item, i) => (
             <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
               <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-foreground">{item.label}</div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
@@ -353,7 +353,7 @@ export default async function CreamDeluxePalletPage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Cream Deluxe Pallet FAQs
           </h2>
           <div className="space-y-3">
@@ -363,7 +363,7 @@ export default async function CreamDeluxePalletPage() {
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-h3 text-foreground marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -377,20 +377,20 @@ export default async function CreamDeluxePalletPage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               <Package className="h-3.5 w-3.5" /> Cream Chargers <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/smartwhip-pallet" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/smartwhip-pallet" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip Pallet <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/wholesale" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/wholesale" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               <Store className="h-3.5 w-3.5" /> Wholesale &amp; Bulk <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/compare" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/compare" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Compare Brands <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -399,7 +399,7 @@ export default async function CreamDeluxePalletPage() {
         {/* ── CTA ── */}
         <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Ready to order a pallet?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -410,7 +410,7 @@ export default async function CreamDeluxePalletPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="mx-auto inline-flex h-14 w-full max-w-xs items-center justify-center gap-3 rounded-button bg-primary px-10 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat

@@ -151,7 +151,7 @@ export function CategoryTileGrid({
                   />
                 ) : null}
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/15 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/45 to-foreground/10"
                   aria-hidden="true"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6">

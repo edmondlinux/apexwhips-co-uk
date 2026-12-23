@@ -85,14 +85,14 @@ export default function ShopPage() {
                 </div>
               </div>
               <div className="text-right hidden md:block">
-                <span className="text-5xl font-black text-foreground/10 tracking-tight leading-none select-none">
+                <span className="text-5xl font-semibold text-foreground/10 tracking-tight leading-none select-none">
                   BEST PRICING
                 </span>
               </div>
             </div>
 
             <div className="mb-12 bg-card p-8 rounded-xl shadow-sm border border-border">
-              <h2 className="text-2xl font-black text-foreground mb-4">
+              <h2 className="text-h2 text-foreground mb-4">
                 The Best Cream Charger Brands in the UK
               </h2>
               <p className="text-muted-foreground mb-6">
@@ -103,7 +103,7 @@ export default function ShopPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 {['SmartWhip', 'Cream Deluxe', 'FastGas', 'GoldWhip'].map((brand) => (
                   <div key={brand} className="p-4 border border-border rounded-md">
-                    <span className="font-black text-foreground">{brand}</span>
+                    <span className="font-semibold text-foreground">{brand}</span>
                   </div>
                 ))}
               </div>
@@ -117,8 +117,8 @@ export default function ShopPage() {
                       <MapPin className="h-5 w-5 text-foreground" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[10px] font-black text-foreground uppercase tracking-widest mb-1">UK Postcode Area</div>
-                      <div className="text-xl font-black text-foreground tracking-tight uppercase">{postcodeMatch.label}</div>
+                      <div className="text-[10px] font-semibold text-foreground uppercase tracking-widest mb-1">UK Postcode Area</div>
+                      <div className="text-h3 text-foreground">{postcodeMatch.label}</div>
                     </div>
                     <ChevronRight className="h-5 w-5 text-foreground group-hover:translate-x-1 transition-transform shrink-0" />
                   </div>
@@ -135,8 +135,8 @@ export default function ShopPage() {
                         <MapPin className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">{place.county_unitary || place.region}</div>
-                        <div className="text-lg font-black text-foreground tracking-tight uppercase">{place.name_1}</div>
+                        <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">{place.county_unitary || place.region}</div>
+                        <div className="text-lg font-semibold text-foreground tracking-tight uppercase">{place.name_1}</div>
                       </div>
                       <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all shrink-0" />
                     </div>
@@ -161,7 +161,7 @@ export default function ShopPage() {
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
 
-                      <div className="absolute top-6 right-6 bg-card/95 backdrop-blur-sm px-4 py-2 rounded-md font-black text-xs uppercase tracking-widest shadow-xl flex items-center gap-2">
+                      <div className="absolute top-6 right-6 bg-card/95 backdrop-blur-sm px-4 py-2 rounded-md font-semibold text-xs uppercase tracking-widest shadow-xl flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
                         In Stock
                       </div>
@@ -169,11 +169,11 @@ export default function ShopPage() {
                       <div className="absolute bottom-8 left-8 right-8 text-foreground">
                         <div className="flex items-center gap-2 text-foreground mb-2">
                           <MapPin className="h-4 w-4 fill-current" />
-                          <span className="text-[10px] font-black uppercase tracking-[0.3em]">
+                          <span className="text-eyebrow uppercase">
                             {town.admin}
                           </span>
                         </div>
-                        <h3 className="text-3xl font-black italic uppercase tracking-tight leading-none mb-4">
+                        <h3 className="text-3xl font-semibold  uppercase tracking-tight leading-none mb-4">
                           {town.name}
                         </h3>
                       </div>
@@ -182,20 +182,20 @@ export default function ShopPage() {
                     <CardContent className="p-8">
                       <div className="flex flex-col gap-1 mb-6">
                         <div className="flex justify-between items-center">
-                          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                          <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
                             Single Canister
                           </span>
-                          <span className="text-xl font-black text-foreground">{PRICES.single}</span>
+                          <span className="text-h3 text-foreground">{PRICES.single}</span>
                         </div>
                         <div className="h-px bg-secondary my-2" />
                         <div className="flex justify-between items-center">
-                          <span className="text-[10px] font-black text-foreground uppercase tracking-widest">
+                          <span className="text-[10px] font-semibold text-foreground uppercase tracking-widest">
                             Case Pack
                           </span>
-                          <span className="text-xl font-black text-foreground">{PRICES.case}</span>
+                          <span className="text-h3 text-foreground">{PRICES.case}</span>
                         </div>
                       </div>
-                      <Button className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-md h-14 text-sm font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                      <Button className="w-full bg-primary hover:bg-primary text-primary-foreground rounded-md h-14 text-sm font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
                         View Products
                         <ChevronRight className="h-4 w-4" />
                       </Button>
@@ -216,7 +216,7 @@ export default function ShopPage() {
                 Prev
               </Button>
               <div className="flex items-center gap-2 px-4">
-                <span className="text-sm font-black text-foreground">Page {currentPage}</span>
+                <span className="text-sm font-semibold text-foreground">Page {currentPage}</span>
                 <span className="text-sm font-bold text-muted-foreground">of {totalPages}</span>
               </div>
               <Button

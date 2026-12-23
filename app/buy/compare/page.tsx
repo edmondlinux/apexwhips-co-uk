@@ -85,13 +85,13 @@ export default function BuyComparePage() {
         {/* ── HERO ── */}
         <div className="relative mb-14 sm:mb-16 max-w-3xl">
           <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
-          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-eyebrow uppercase mb-6">
             <ArrowLeftRight className="h-3.5 w-3.5" />
             Brand Comparison
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
-            SMARTWHIP VS FASTGAS <br />
-            <span className="text-foreground italic">VS CREAM DELUXE</span>
+          <h1 className="text-display text-foreground mb-5 sm:mb-6">
+            SmartWhip vs FastGas <br />
+            <span className="text-foreground">vs Cream Deluxe</span>
           </h1>
           <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
             All the cream charger brands we stock meet the same food-grade purity standard.
@@ -101,7 +101,7 @@ export default function BuyComparePage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+            className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-button bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat
@@ -113,17 +113,17 @@ export default function BuyComparePage() {
           <table className="w-full min-w-[560px] border-collapse">
             <thead>
               <tr className="text-left">
-                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Brand</th>
-                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Sizes Available</th>
-                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Food-Grade N2O</th>
-                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Best For</th>
+                <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Brand</th>
+                <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Sizes Available</th>
+                <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Food-Grade N2O</th>
+                <th className="p-4 text-eyebrow uppercase text-muted-foreground border-b border-border">Best For</th>
               </tr>
             </thead>
             <tbody>
               {BRANDS.map((b) => (
                 <tr key={b.name} className="hover:bg-card transition-colors">
                   <td className="p-4 border-b border-border">
-                    <Link href={b.href} className="font-black text-foreground uppercase tracking-tight hover:text-foreground transition-colors">
+                    <Link href={b.href} className="font-semibold text-foreground uppercase tracking-tight hover:text-foreground transition-colors">
                       {b.name}
                     </Link>
                   </td>
@@ -148,7 +148,7 @@ export default function BuyComparePage() {
 
         {/* ── HOW TO CHOOSE ── */}
         <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
             How To Choose
           </h2>
           <div className="space-y-4 text-muted-foreground font-medium leading-relaxed max-w-3xl">
@@ -175,7 +175,7 @@ export default function BuyComparePage() {
           ].map((item, i) => (
             <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
               <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-foreground">{item.label}</div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
@@ -183,7 +183,7 @@ export default function BuyComparePage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Comparison FAQs
           </h2>
           <div className="space-y-3">
@@ -193,7 +193,7 @@ export default function BuyComparePage() {
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-h3 text-foreground marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -207,17 +207,17 @@ export default function BuyComparePage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/fast-gas" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/fast-gas" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               FastGas <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/how-to-use-a-cream-whipper" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/how-to-use-a-cream-whipper" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               How To Use A Cream Whipper <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -226,7 +226,7 @@ export default function BuyComparePage() {
         {/* ── CTA ── */}
         <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Not sure which to pick?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -237,7 +237,7 @@ export default function BuyComparePage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="mx-auto inline-flex h-14 w-full max-w-xs items-center justify-center gap-3 rounded-button bg-primary px-10 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat

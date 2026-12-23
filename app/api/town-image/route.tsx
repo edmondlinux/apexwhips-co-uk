@@ -80,10 +80,9 @@ async function getCityOverlay(city: string): Promise<Buffer> {
   const response = new ImageResponse(
     (
       <div style={{ width: SIZE, height: SIZE, display: 'flex', position: 'relative' }}>
-        {/* Scrim so the photo edges resolve into the dark page ground
-            instead of ending on a bright rectangle. */}
-        {/* Satori does not implement `inset`; the box needs explicit
-            offsets and dimensions or it collapses to zero size. */}
+        {/* Light scrim to settle the photo's own background against the
+            near-white page ground. Satori does not implement `inset`, so the
+            box needs explicit offsets and dimensions or it collapses. */}
         <div
           style={{
             position: 'absolute',
@@ -93,7 +92,7 @@ async function getCityOverlay(city: string): Promise<Buffer> {
             height: SIZE,
             display: 'flex',
             background:
-              'linear-gradient(180deg, rgba(12,10,9,0.55) 0%, rgba(12,10,9,0.18) 28%, rgba(12,10,9,0.25) 62%, rgba(12,10,9,0.8) 100%)',
+              'linear-gradient(180deg, rgba(23,23,23,0.18) 0%, rgba(23,23,23,0.02) 35%, rgba(23,23,23,0.04) 65%, rgba(23,23,23,0.3) 100%)',
           }}
         />
         <div
@@ -106,14 +105,12 @@ async function getCityOverlay(city: string): Promise<Buffer> {
             alignItems: 'center',
             justifyContent: 'center',
             padding: '26px 24px',
-            background:
-              'linear-gradient(90deg, rgba(161,98,7,0.97) 0%, rgba(245,158,11,0.97) 50%, rgba(161,98,7,0.97) 100%)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
+            background: 'rgba(23,23,23,0.92)',
           }}
         >
           <span
             style={{
-              color: '#0c0a09',
+              color: '#ffffff',
               fontSize: fontSizeFor(text),
               fontWeight: 800,
               letterSpacing: '-0.02em',
@@ -131,7 +128,7 @@ async function getCityOverlay(city: string): Promise<Buffer> {
             right: 22,
             display: 'flex',
             padding: '6px 14px',
-            background: 'rgba(12,10,9,0.72)',
+            background: 'rgba(23,23,23,0.8)',
             borderRadius: 999,
           }}
         >

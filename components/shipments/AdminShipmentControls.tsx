@@ -65,7 +65,7 @@ function UpdateButton() {
     <button
       type="submit"
       disabled={pending}
-      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
+      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -84,10 +84,10 @@ export function AdminShipmentControls({ shipment }: { shipment: PublicShipment }
     <article className="rounded-[1.5rem] border border-border bg-card p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest text-foreground">
+          <p className="text-xs font-semibold uppercase tracking-widest text-foreground">
             {shipmentStatusLabels[shipment.currentStatus]}
           </p>
-          <h2 className="mt-1 text-lg font-black tracking-tight text-foreground">{shipment.customerName}</h2>
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-foreground">{shipment.customerName}</h2>
           <p className="text-sm font-bold text-muted-foreground">
             {shipment.product} · {shipment.destinationTown}
             {shipment.carrier ? ` · ${shipment.carrier}` : ''}
@@ -106,7 +106,7 @@ export function AdminShipmentControls({ shipment }: { shipment: PublicShipment }
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div>
-          <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">Timeline</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Timeline</h3>
           <div className="mt-4">
             <StatusTimeline history={shipment.statusHistory} />
           </div>
@@ -114,7 +114,7 @@ export function AdminShipmentControls({ shipment }: { shipment: PublicShipment }
 
         <form action={formAction} className="border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
           <input type="hidden" name="trackingId" value={shipment.trackingId} />
-          <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">Add status update</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Add status update</h3>
 
           <label htmlFor={`status-${shipment.trackingId}`} className="mt-4 block text-sm font-extrabold text-foreground">
             New status

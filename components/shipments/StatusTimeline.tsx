@@ -54,7 +54,7 @@ export function StatusTimeline({ history }: { history: PublicStatusHistoryEntry[
               <Icon aria-hidden="true" className="h-4 w-4" />
             </span>
             <div className="pt-0.5">
-              <p className={`text-sm font-black ${isLatest ? 'text-foreground' : 'text-foreground'}`}>
+              <p className={`text-sm font-semibold ${isLatest ? 'text-foreground' : 'text-foreground'}`}>
                 {shipmentStatusLabels[entry.status]}
               </p>
               <time dateTime={entry.occurredAt} className="mt-0.5 block text-xs font-bold text-muted-foreground">

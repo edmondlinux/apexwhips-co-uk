@@ -33,7 +33,7 @@ function CreateButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-xs font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -52,14 +52,14 @@ export function CreateShipmentForm({ trackingId }: { trackingId: string }) {
     <form action={formAction} className="rounded-[1.5rem] border border-border bg-card p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-black tracking-tight text-foreground">Create a shipment</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">Create a shipment</h2>
           <p className="mt-1 text-sm font-medium text-muted-foreground">
             Adds a new tracking record and starts the customer timeline at &ldquo;Created&rdquo;.
           </p>
         </div>
         <div className="rounded-xl bg-secondary px-4 py-2 text-right">
-          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Tracking ID</p>
-          <p className="font-mono text-sm font-black text-foreground">{trackingId}</p>
+          <p className="text-eyebrow uppercase text-muted-foreground">Tracking ID</p>
+          <p className="font-mono text-sm font-semibold text-foreground">{trackingId}</p>
         </div>
       </div>
       <input type="hidden" name="trackingId" value={trackingId} />

@@ -44,7 +44,7 @@ function ReplyButton({ updating }: { updating: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
+      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -62,7 +62,7 @@ function DeleteButton() {
     <button
       type="submit"
       disabled={pending}
-      className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-destructive/70 px-4 text-xs font-black uppercase tracking-widest text-foreground transition hover:bg-destructive/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-destructive/30 disabled:cursor-wait disabled:opacity-60"
+      className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-destructive/70 px-4 text-xs font-semibold uppercase tracking-widest text-foreground transition hover:bg-destructive/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-destructive/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -104,7 +104,7 @@ export function AdminReviewControls({ review }: { review: PublicReview }) {
       </form>
 
       <details className="rounded-md border border-destructive/40 bg-destructive/10 p-4">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm font-black uppercase tracking-wider text-destructive focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-destructive/30">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold uppercase tracking-wider text-destructive focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-destructive/30">
           Delete this review
         </summary>
         <form action={deleteAction} className="mt-3 border-t border-destructive/40 pt-4">

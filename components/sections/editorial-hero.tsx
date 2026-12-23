@@ -25,6 +25,8 @@ export interface EditorialHeroProps {
   imageAlt?: string;
   /** `contain` suits studio packshots on the panel; `cover` suits lifestyle shots. */
   imageFit?: 'cover' | 'contain';
+  /** Skip Next's optimiser — for images already composited by our own API route. */
+  unoptimized?: boolean;
   /** Rendered on the image panel when no image is provided. */
   placeholder?: ReactNode;
   /** Extra content below the CTAs — e.g. the town/postcode finder. */
@@ -65,6 +67,7 @@ export function EditorialHero({
   image,
   imageAlt = '',
   imageFit = 'contain',
+  unoptimized = false,
   placeholder,
   children,
   id = 'hero-heading',
@@ -119,6 +122,7 @@ export function EditorialHero({
               alt={imageAlt}
               fill
               priority
+              unoptimized={unoptimized}
               sizes={SPLIT_PANEL_IMAGE_SIZES}
               className={cn(
                 imageFit === 'contain' ? 'object-contain p-10 sm:p-16 lg:p-20' : 'object-cover',

@@ -85,13 +85,13 @@ export default function IsSmartWhipLegalPage() {
         {/* ── HERO ── */}
         <div className="relative mb-14 sm:mb-16 max-w-3xl">
           <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
-          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-eyebrow uppercase mb-6">
             <Scale className="h-3.5 w-3.5" />
             Compliance Information
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
-            IS SMARTWHIP <br />
-            <span className="text-foreground italic">LEGAL IN THE UK?</span>
+          <h1 className="text-display text-foreground mb-5 sm:mb-6">
+            Is SmartWhip <br />
+            <span className="text-foreground">Legal in The UK?</span>
           </h1>
           <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
             Short answer: yes, for legitimate culinary use — and that is the only use we sell
@@ -101,7 +101,7 @@ export default function IsSmartWhipLegalPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+            className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-button bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Ask Us via Live Chat
@@ -110,7 +110,7 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── THE LAW, EXPLAINED ── */}
         <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
             The Law, In Plain English
           </h2>
           <div className="space-y-4 text-muted-foreground font-medium leading-relaxed max-w-3xl">
@@ -138,7 +138,7 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── HOW WE STAY COMPLIANT ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             How We Stay Compliant
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -149,7 +149,7 @@ export default function IsSmartWhipLegalPage() {
             ].map((item) => (
               <div key={item.title} className="bg-card border border-border rounded-[1.5rem] p-6 sm:p-8 shadow-sm">
                 <item.icon className="h-7 w-7 text-foreground mb-4" />
-                <h3 className="font-black text-foreground uppercase tracking-tight text-base mb-2">{item.title}</h3>
+                <h3 className="text-h3 text-foreground mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground font-medium leading-relaxed">{item.text}</p>
               </div>
             ))}
@@ -158,7 +158,7 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Legal FAQs
           </h2>
           <div className="space-y-3">
@@ -168,7 +168,7 @@ export default function IsSmartWhipLegalPage() {
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-h3 text-foreground marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -187,17 +187,17 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/nitrous-oxide" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/nitrous-oxide" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Nitrous Oxide (N2O) <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/reviews" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/reviews" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Reviews <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Buying Guide <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -206,7 +206,7 @@ export default function IsSmartWhipLegalPage() {
         {/* ── CTA ── */}
         <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Have more questions?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -216,7 +216,7 @@ export default function IsSmartWhipLegalPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="mx-auto inline-flex h-14 w-full max-w-xs items-center justify-center gap-3 rounded-button bg-primary px-10 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Ask Us via Live Chat

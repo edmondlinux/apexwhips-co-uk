@@ -89,13 +89,13 @@ export default function HowToUseCreamWhipperPage() {
         {/* ── HERO ── */}
         <div className="relative mb-14 sm:mb-16 max-w-3xl">
           <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
-          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-eyebrow uppercase mb-6">
             <ChefHat className="h-3.5 w-3.5" />
             Step-By-Step Guide
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
-            HOW TO USE A <br />
-            <span className="text-foreground italic">CREAM WHIPPER</span>
+          <h1 className="text-display text-foreground mb-5 sm:mb-6">
+            How to use A <br />
+            <span className="text-foreground">Cream Whipper</span>
           </h1>
           <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
             Charging a cream whipper properly is the difference between perfect, stable
@@ -105,7 +105,7 @@ export default function HowToUseCreamWhipperPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+            className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-button bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order Chargers via Live Chat
@@ -114,17 +114,17 @@ export default function HowToUseCreamWhipperPage() {
 
         {/* ── STEPS ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Step By Step
           </h2>
           <div className="space-y-4">
             {steps.map((step, i) => (
               <div key={step.title} className="flex gap-4 sm:gap-6 bg-card border border-border rounded-[1.5rem] p-6 sm:p-8 shadow-sm">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-black text-sm shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm shrink-0">
                   {i + 1}
                 </div>
                 <div>
-                  <h3 className="font-black text-foreground uppercase tracking-tight text-base sm:text-lg mb-1.5">{step.title}</h3>
+                  <h3 className="font-semibold text-foreground uppercase tracking-tight text-base sm:text-lg mb-1.5">{step.title}</h3>
                   <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed">{step.text}</p>
                 </div>
               </div>
@@ -139,7 +139,7 @@ export default function HowToUseCreamWhipperPage() {
               <ListChecks className="h-6 w-6 text-foreground" />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+              <h2 className="text-h2 text-foreground mb-5 sm:mb-6">
                 Beyond Whipped Cream
               </h2>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-3xl mb-4">
@@ -161,7 +161,7 @@ export default function HowToUseCreamWhipperPage() {
           <div className="flex items-start gap-4 bg-card border border-border rounded-[1.5rem] p-6 sm:p-8 shadow-sm">
             <AlertTriangle className="h-6 w-6 text-foreground shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-black text-foreground uppercase tracking-tight text-base mb-2">Safety First</h3>
+              <h3 className="text-h3 text-foreground mb-2">Safety First</h3>
               <p className="text-sm text-muted-foreground font-medium leading-relaxed">
                 Only ever use food-grade chargers in a proper cream whipper — never a makeshift
                 device, and never inhale directly from a charger or whipper. Store canisters
@@ -181,7 +181,7 @@ export default function HowToUseCreamWhipperPage() {
           ].map((item, i) => (
             <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
               <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-foreground">{item.label}</div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
@@ -189,7 +189,7 @@ export default function HowToUseCreamWhipperPage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Cream Whipper FAQs
           </h2>
           <div className="space-y-3">
@@ -199,7 +199,7 @@ export default function HowToUseCreamWhipperPage() {
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-h3 text-foreground marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -213,17 +213,17 @@ export default function HowToUseCreamWhipperPage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/compare" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/compare" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Compare Brands <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Cream Chargers <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -232,7 +232,7 @@ export default function HowToUseCreamWhipperPage() {
         {/* ── CTA ── */}
         <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Need chargers to try this?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -243,7 +243,7 @@ export default function HowToUseCreamWhipperPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="mx-auto inline-flex h-14 w-full max-w-xs items-center justify-center gap-3 rounded-button bg-primary px-10 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat

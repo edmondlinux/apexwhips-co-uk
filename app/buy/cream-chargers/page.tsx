@@ -87,7 +87,7 @@ export default async function BuyCreamChargersPage() {
       'Genuine cream chargers — SmartWhip, FastGas, Cream Deluxe and GoldWhip — food-grade N2O with UK-wide same-day delivery.',
     path: '/buy/cream-chargers',
     price: PRICES.single.replace('£', ''),
-    sku: 'CC-640G-BUY',
+    sku: 'CC-640g-BUY',
     ...(reviewStats && reviewStats.total > 0
       ? { ratingValue: reviewStats.averageRating.toString(), reviewCount: reviewStats.total.toString() }
       : {}),
@@ -124,19 +124,19 @@ export default async function BuyCreamChargersPage() {
                         }`}
                       />
                     ))}
-                    <span className="ml-1 text-xs font-black text-foreground">
+                    <span className="ml-1 text-xs font-semibold text-foreground">
                       {reviewStats.averageRating.toFixed(1)}
                     </span>
                   </div>
                 )}
-                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
+                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-eyebrow uppercase">
                   <Clock className="h-3.5 w-3.5" />
                   25–45 min delivery
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
-                BUY CREAM CHARGERS <br />
-                <span className="text-foreground italic">NEAR YOU</span>
+              <h1 className="text-display text-foreground mb-5 sm:mb-6">
+                Buy cream chargers <br />
+                <span className="text-foreground">Near You</span>
               </h1>
               <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
                 Genuine SmartWhip, FastGas, Cream Deluxe and GoldWhip cream chargers, delivered
@@ -146,7 +146,7 @@ export default async function BuyCreamChargersPage() {
                 href={LIVE_CHAT_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+                className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-button bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5" />
                 Order via Live Chat
@@ -161,13 +161,13 @@ export default async function BuyCreamChargersPage() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-foreground/50 via-foreground/0 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-foreground/5" />
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-eyebrow uppercase shadow-lg">
                   <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                   In Stock
                 </span>
-                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="bg-primary text-primary-foreground px-3 py-1.5 rounded-full text-eyebrow uppercase shadow-lg">
                   From {PRICES.single}
                 </span>
               </div>
@@ -178,7 +178,7 @@ export default async function BuyCreamChargersPage() {
         {/* ── FIND YOUR TOWN ── */}
         <section className="mb-16 sm:mb-20 bg-primary/10 border border-border/40 rounded-lg sm:rounded-xl p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
+            <h2 className="text-h3 text-foreground mb-2">
               Cream Chargers Near You
             </h2>
             <p className="text-muted-foreground font-medium">
@@ -188,7 +188,7 @@ export default async function BuyCreamChargersPage() {
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary text-primary-foreground rounded-md px-6 h-12 text-sm font-black uppercase tracking-widest transition-colors shrink-0 w-full sm:w-auto"
+            className="inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-button bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MapPin className="h-4 w-4" />
             Find Your Town
@@ -197,7 +197,7 @@ export default async function BuyCreamChargersPage() {
 
         {/* ── BRANDS WE STOCK ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Brands We Stock
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -207,9 +207,9 @@ export default async function BuyCreamChargersPage() {
                 href={brand.href}
                 className="group bg-card border border-border rounded-[1.5rem] p-6 hover:border-border/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <h3 className="font-black text-foreground uppercase tracking-tight text-lg mb-2">{brand.name}</h3>
+                <h3 className="font-semibold text-foreground uppercase tracking-tight text-lg mb-2">{brand.name}</h3>
                 <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-4">{brand.text}</p>
-                <div className="flex items-center gap-1 text-foreground text-xs font-black uppercase tracking-widest">
+                <div className="flex items-center gap-1 text-foreground text-xs font-semibold uppercase tracking-widest">
                   Learn more
                   <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -227,7 +227,7 @@ export default async function BuyCreamChargersPage() {
           ].map((item, i) => (
             <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
               <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-xs font-semibold uppercase tracking-widest text-foreground">{item.label}</div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
@@ -235,7 +235,7 @@ export default async function BuyCreamChargersPage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-h2 text-foreground mb-6 sm:mb-8">
             Cream Charger FAQs
           </h2>
           <div className="space-y-3">
@@ -245,7 +245,7 @@ export default async function BuyCreamChargersPage() {
                 className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-h3 text-foreground marker:content-none sm:p-6 [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
@@ -259,23 +259,23 @@ export default async function BuyCreamChargersPage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
+          <h2 className="text-h3 text-foreground mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/nitrous-oxide" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/nitrous-oxide" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Nitrous Oxide (N2O) <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/wholesale" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/wholesale" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Wholesale &amp; Bulk <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/how-to-use-a-cream-whipper" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/how-to-use-a-cream-whipper" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               How To Use A Cream Whipper <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/reviews" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
+            <Link href="/buy/reviews" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-semibold text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Reviews <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -284,7 +284,7 @@ export default async function BuyCreamChargersPage() {
         {/* ── CTA ── */}
         <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
+          <h2 className="text-h1 text-foreground mb-5 sm:mb-6">
             Ready to order cream chargers?
           </h2>
           <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
@@ -295,7 +295,7 @@ export default async function BuyCreamChargersPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="mx-auto inline-flex h-14 w-full max-w-xs items-center justify-center gap-3 rounded-button bg-primary px-10 text-base font-medium text-primary-foreground shadow-xs transition-colors duration-200 hover:bg-primary/90 sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat
