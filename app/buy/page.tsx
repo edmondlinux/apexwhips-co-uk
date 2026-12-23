@@ -212,34 +212,34 @@ export default async function BuyHubPage() {
 
         {/* ── HERO ── */}
         <div className="relative mb-14 sm:mb-16">
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-brand-500/15 blur-[100px] rounded-full -z-10 opacity-50" />
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
               {reviewStats && reviewStats.total > 0 && (
-                <div className="flex items-center gap-1 bg-ink-850 border border-ink-700 shadow-sm rounded-full px-3 py-1.5">
+                <div className="flex items-center gap-1 bg-card border border-border shadow-sm rounded-full px-3 py-1.5">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`h-3.5 w-3.5 text-brand-500 ${
+                      className={`h-3.5 w-3.5 text-foreground ${
                         i < Math.round(reviewStats.averageRating) ? 'fill-orange-500' : ''
                       }`}
                     />
                   ))}
-                  <span className="ml-1 text-xs font-black text-ink-50">
+                  <span className="ml-1 text-xs font-black text-foreground">
                     {reviewStats.averageRating.toFixed(1)}
                   </span>
                 </div>
               )}
-              <span className="inline-flex items-center gap-1.5 bg-brand-500/10 text-brand-500 border border-brand-700/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
                 <Clock className="h-3.5 w-3.5" />
                 Same-day UK delivery
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-ink-50 tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
               BUY SMARTWHIP, FASTGAS <br />
-              <span className="text-brand-500 italic">& CREAM CHARGERS</span>
+              <span className="text-foreground italic">& CREAM CHARGERS</span>
             </h1>
-            <p className="text-base sm:text-xl text-ink-400 font-medium leading-relaxed mb-8">
+            <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
               ApexWhips supplies genuine, food-grade nitrous oxide cream chargers across the
               UK — from single canisters to wholesale pallets. Pick a guide below to
               compare sizes and pricing, then order directly via Live Chat.
@@ -248,7 +248,7 @@ export default async function BuyHubPage() {
               href={LIVE_CHAT_PATH}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-ink-900 rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
             >
               <MessageCircle className="h-5 w-5" />
               Order via Live Chat
@@ -262,16 +262,16 @@ export default async function BuyHubPage() {
             <Link
               key={guide.href}
               href={guide.href}
-              className="group bg-ink-850 border border-ink-700 rounded-lg p-8 hover:border-brand-700/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+              className="group bg-card border border-border rounded-lg p-8 hover:border-border/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="bg-brand-500/10 group-hover:bg-brand-500 rounded-md p-3 w-fit mb-6 transition-colors">
-                <guide.icon className="h-6 w-6 text-brand-500 group-hover:text-ink-50 transition-colors" />
+              <div className="bg-primary/10 group-hover:bg-primary rounded-md p-3 w-fit mb-6 transition-colors">
+                <guide.icon className="h-6 w-6 text-foreground group-hover:text-foreground transition-colors" />
               </div>
-              <h2 className="text-xl font-black uppercase tracking-tight text-ink-50 mb-2">
+              <h2 className="text-xl font-black uppercase tracking-tight text-foreground mb-2">
                 {guide.title}
               </h2>
-              <p className="text-sm text-ink-400 font-medium leading-relaxed mb-6">{guide.text}</p>
-              <div className="flex items-center gap-1 text-brand-500 text-xs font-black uppercase tracking-widest">
+              <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-6">{guide.text}</p>
+              <div className="flex items-center gap-1 text-foreground text-xs font-black uppercase tracking-widest">
                 Read the guide
                 <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -281,7 +281,7 @@ export default async function BuyHubPage() {
 
         {/* ── BUYER RESOURCES ── */}
         <div className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
             Buyer Resources
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -289,16 +289,16 @@ export default async function BuyHubPage() {
               <Link
                 key={r.href}
                 href={r.href}
-                className="group bg-ink-850 border border-ink-700 rounded-lg p-8 hover:border-brand-700/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="group bg-card border border-border rounded-lg p-8 hover:border-border/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="bg-brand-500/10 group-hover:bg-brand-500 rounded-md p-3 w-fit mb-6 transition-colors">
-                  <r.icon className="h-6 w-6 text-brand-500 group-hover:text-ink-50 transition-colors" />
+                <div className="bg-primary/10 group-hover:bg-primary rounded-md p-3 w-fit mb-6 transition-colors">
+                  <r.icon className="h-6 w-6 text-foreground group-hover:text-foreground transition-colors" />
                 </div>
-                <h2 className="text-xl font-black uppercase tracking-tight text-ink-50 mb-2">
+                <h2 className="text-xl font-black uppercase tracking-tight text-foreground mb-2">
                   {r.title}
                 </h2>
-                <p className="text-sm text-ink-400 font-medium leading-relaxed mb-6">{r.text}</p>
-                <div className="flex items-center gap-1 text-brand-500 text-xs font-black uppercase tracking-widest">
+                <p className="text-sm text-muted-foreground font-medium leading-relaxed mb-6">{r.text}</p>
+                <div className="flex items-center gap-1 text-foreground text-xs font-black uppercase tracking-widest">
                   Read more
                   <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -310,10 +310,10 @@ export default async function BuyHubPage() {
         {/* ── COMPLETE CONTENT LIBRARY ── */}
         <section className="mb-16 sm:mb-20">
           <div className="max-w-3xl mb-7 sm:mb-9">
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase">
+            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase">
               Complete Culinary Resource Library
             </h2>
-            <p className="mt-3 text-sm sm:text-base font-medium leading-relaxed text-ink-400">
+            <p className="mt-3 text-sm sm:text-base font-medium leading-relaxed text-muted-foreground">
               Explore product comparisons, professional kitchen techniques, business planning
               and responsible-use guidance. Each topic has one dedicated page to avoid
               duplicate or competing search content.
@@ -323,17 +323,17 @@ export default async function BuyHubPage() {
             {libraryGroups.map((group) => (
               <div
                 key={group.title}
-                className="rounded-lg border border-ink-700 bg-ink-850 p-6 sm:p-8"
+                className="rounded-lg border border-border bg-card p-6 sm:p-8"
               >
                 <div className="flex items-start gap-4">
-                  <div className="shrink-0 rounded-md bg-brand-500 p-3 text-ink-900">
+                  <div className="shrink-0 rounded-md bg-primary p-3 text-primary-foreground">
                     <group.icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-ink-50">
+                    <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-foreground">
                       {group.title}
                     </h3>
-                    <p className="mt-1 text-sm font-medium leading-relaxed text-ink-400">
+                    <p className="mt-1 text-sm font-medium leading-relaxed text-muted-foreground">
                       {group.text}
                     </p>
                   </div>
@@ -343,7 +343,7 @@ export default async function BuyHubPage() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-850 px-4 py-2 text-xs sm:text-sm font-bold text-ink-200 transition-colors hover:border-brand-600 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2 text-xs sm:text-sm font-bold text-foreground transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       {link.label}
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -363,31 +363,31 @@ export default async function BuyHubPage() {
             { icon: Clock, label: '24/7 Ordering', sub: 'Via Live Chat' },
             { icon: Star, label: '4.9/5 Rated', sub: 'By UK customers' },
           ].map((item, i) => (
-            <div key={i} className="bg-ink-850 border border-ink-700 rounded-md p-5 sm:p-6 text-center">
-              <item.icon className="h-6 w-6 text-brand-500 mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-ink-50">{item.label}</div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-ink-400 mt-1">{item.sub}</div>
+            <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
+              <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
+              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
         </div>
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
             Common Questions
           </h2>
           <div className="space-y-3">
             {faqs.map((faq, i) => (
               <details
                 key={i}
-                className="group bg-ink-850 rounded-md border border-ink-700 open:border-brand-700/50 open:shadow-sm transition-colors"
+                className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-ink-50 text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <ChevronRight className="h-4 w-4 text-brand-500 shrink-0 transition-transform group-open:rotate-90" />
+                  <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="text-ink-400 font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
+                <p className="text-muted-foreground font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
                   {faq.a}
                 </p>
               </details>
@@ -396,12 +396,12 @@ export default async function BuyHubPage() {
         </section>
 
         {/* ── CTA ── */}
-        <div className="bg-ink-800 rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500 blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-5 sm:mb-6">
+        <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
             Ready to order?
           </h2>
-          <p className="text-ink-400 font-medium max-w-xl mx-auto mb-8 sm:mb-10">
+          <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
             Orders are placed via Live Chat only. Tell us what you need and your delivery
             address, and we&apos;ll confirm pricing and ETA right there.
           </p>
@@ -409,7 +409,7 @@ export default async function BuyHubPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-ink-900 rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat

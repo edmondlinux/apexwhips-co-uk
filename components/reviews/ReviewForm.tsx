@@ -8,7 +8,7 @@ import { submitReview, type ReviewFormState } from '@/app/buy/reviews/actions';
 import { reviewProducts } from '@/lib/reviews/types';
 
 const fieldClassName =
-  'mt-2 min-h-12 w-full rounded-xl border border-ink-700 bg-ink-850 px-4 py-3 text-base text-ink-50 outline-none transition placeholder:text-ink-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/25';
+  'mt-2 min-h-12 w-full rounded-xl border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition placeholder:text-muted-foreground focus:border-foreground focus:ring-4 focus:ring-ring/25';
 const initialReviewFormState: ReviewFormState = {
   status: 'idle',
   message: '',
@@ -18,7 +18,7 @@ function FieldError({ errors }: { errors?: string[] }) {
   if (!errors?.length) return null;
 
   return (
-    <p className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-danger">
+    <p className="mt-2 flex items-start gap-1.5 text-sm font-semibold text-destructive">
       <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
       {errors[0]}
     </p>
@@ -32,7 +32,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-md bg-ink-800 px-6 text-sm font-black uppercase tracking-widest text-ink-50 transition hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-md bg-secondary px-6 text-sm font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-5 w-5 animate-spin" />
@@ -66,13 +66,13 @@ export function ReviewForm() {
         <input id="review-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className="text-xs font-bold uppercase tracking-wider text-ink-400">
+      <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
         All fields are required
       </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="review-name" className="text-sm font-extrabold text-ink-50">
+          <label htmlFor="review-name" className="text-sm font-extrabold text-foreground">
             Display name
           </label>
           <input
@@ -94,7 +94,7 @@ export function ReviewForm() {
         </div>
 
         <div>
-          <label htmlFor="review-location" className="text-sm font-extrabold text-ink-50">
+          <label htmlFor="review-location" className="text-sm font-extrabold text-foreground">
             Town or city
           </label>
           <input
@@ -110,14 +110,14 @@ export function ReviewForm() {
             aria-invalid={Boolean(state.fieldErrors?.location)}
             className={fieldClassName}
           />
-          <p id="review-location-help" className="mt-2 text-xs font-medium text-ink-400">
+          <p id="review-location-help" className="mt-2 text-xs font-medium text-muted-foreground">
             Please do not enter your full address.
           </p>
           <FieldError errors={state.fieldErrors?.location} />
         </div>
 
         <div>
-          <label htmlFor="review-product" className="text-sm font-extrabold text-ink-50">
+          <label htmlFor="review-product" className="text-sm font-extrabold text-foreground">
             Product ordered
           </label>
           <select
@@ -141,7 +141,7 @@ export function ReviewForm() {
         </div>
 
         <div>
-          <label htmlFor="review-rating" className="text-sm font-extrabold text-ink-50">
+          <label htmlFor="review-rating" className="text-sm font-extrabold text-foreground">
             Overall rating
           </label>
           <select
@@ -165,7 +165,7 @@ export function ReviewForm() {
         </div>
 
         <div>
-          <label htmlFor="review-delivery-rating" className="text-sm font-extrabold text-ink-50">
+          <label htmlFor="review-delivery-rating" className="text-sm font-extrabold text-foreground">
             Delivery rating
           </label>
           <select
@@ -189,7 +189,7 @@ export function ReviewForm() {
         </div>
 
         <fieldset>
-          <legend className="text-sm font-extrabold text-ink-50">
+          <legend className="text-sm font-extrabold text-foreground">
             Would you recommend us?
           </legend>
           <div className="mt-2 grid grid-cols-2 gap-3">
@@ -199,7 +199,7 @@ export function ReviewForm() {
             ].map(([value, label]) => (
               <label
                 key={value}
-                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-ink-700 px-4 font-bold text-ink-200 transition hover:border-brand-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-500/25"
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border px-4 font-bold text-foreground transition hover:border-foreground has-[:checked]:border-foreground has-[:checked]:bg-primary/10 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/25"
               >
                 <input
                   type="radio"
@@ -218,7 +218,7 @@ export function ReviewForm() {
       </div>
 
       <div>
-        <label htmlFor="review-title" className="text-sm font-extrabold text-ink-50">
+        <label htmlFor="review-title" className="text-sm font-extrabold text-foreground">
           Review title
         </label>
         <input
@@ -236,7 +236,7 @@ export function ReviewForm() {
       </div>
 
       <div>
-        <label htmlFor="review-body" className="text-sm font-extrabold text-ink-50">
+        <label htmlFor="review-body" className="text-sm font-extrabold text-foreground">
           Your experience
         </label>
         <textarea
@@ -251,24 +251,24 @@ export function ReviewForm() {
           aria-invalid={Boolean(state.fieldErrors?.body)}
           className={`${fieldClassName} resize-y`}
         />
-        <p id="review-body-help" className="mt-2 text-xs font-medium text-ink-400">
+        <p id="review-body-help" className="mt-2 text-xs font-medium text-muted-foreground">
           Do not include phone numbers, addresses, payment details, or other sensitive information.
         </p>
         <FieldError errors={state.fieldErrors?.body} />
       </div>
 
-      <div className="rounded-md border border-brand-700/50 bg-brand-500/10 p-5 sm:p-6">
+      <div className="rounded-md border border-border/50 bg-primary/10 p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <LockKeyhole aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
+          <LockKeyhole aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
           <div>
-            <h3 className="font-black uppercase tracking-tight text-ink-50">Before you publish</h3>
-            <p className="mt-1 text-sm font-medium leading-relaxed text-ink-200">
+            <h3 className="font-black uppercase tracking-tight text-foreground">Before you publish</h3>
+            <p className="mt-1 text-sm font-medium leading-relaxed text-foreground">
               Submit only a truthful account of your own experience. Reviews are saved in our
               database and customer wording is published as submitted. We do not rewrite reviews,
               but an administrator may remove content that breaks the moderation policy, including
               offensive material, personal information, spam, or content that is not a customer
               review. If you need an order problem resolved, please use{' '}
-              <Link href="/live-chat" className="font-extrabold text-brand-600 underline underline-offset-2">
+              <Link href="/live-chat" className="font-extrabold text-foreground underline underline-offset-2">
                 Live Chat
               </Link>{' '}
               before posting.
@@ -277,7 +277,7 @@ export function ReviewForm() {
         </div>
 
         <div className="mt-5 space-y-4">
-          <label className="flex cursor-pointer items-start gap-3 text-sm font-semibold leading-relaxed text-ink-100">
+          <label className="flex cursor-pointer items-start gap-3 text-sm font-semibold leading-relaxed text-foreground">
             <input
               type="checkbox"
               name="experienceTruth"
@@ -289,7 +289,7 @@ export function ReviewForm() {
           </label>
           <FieldError errors={state.fieldErrors?.experienceTruth} />
 
-          <label className="flex cursor-pointer items-start gap-3 text-sm font-semibold leading-relaxed text-ink-100">
+          <label className="flex cursor-pointer items-start gap-3 text-sm font-semibold leading-relaxed text-foreground">
             <input
               type="checkbox"
               name="publicationConsent"
@@ -311,7 +311,7 @@ export function ReviewForm() {
           className={`flex items-start gap-3 rounded-md border p-4 text-sm font-bold ${
             state.status === 'success'
               ? 'border-success/40 bg-success/10 text-success'
-              : 'border-danger/40 bg-danger/10 text-danger'
+              : 'border-destructive/40 bg-destructive/10 text-destructive'
           }`}
         >
           {state.status === 'success' ? (

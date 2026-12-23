@@ -12,7 +12,7 @@ import type { PublicReview } from '@/lib/reviews/types';
 
 const initialState: AdminActionState = { status: 'idle', message: '' };
 const inputClassName =
-  'mt-2 w-full rounded-xl border border-ink-700 bg-ink-850 px-4 py-3 text-base text-ink-50 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/25';
+  'mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition focus:border-foreground focus:ring-4 focus:ring-ring/25';
 
 function ActionMessage({ state }: { state: AdminActionState }) {
   if (state.status === 'idle') return null;
@@ -25,7 +25,7 @@ function ActionMessage({ state }: { state: AdminActionState }) {
       className={`mt-3 flex items-start gap-2 rounded-xl border p-3 text-sm font-bold ${
         success
           ? 'border-success/40 bg-success/10 text-success'
-          : 'border-danger/40 bg-danger/10 text-danger'
+          : 'border-destructive/40 bg-destructive/10 text-destructive'
       }`}
     >
       {success ? (
@@ -44,7 +44,7 @@ function ReplyButton({ updating }: { updating: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-xs font-black uppercase tracking-widest text-ink-50 transition hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:cursor-wait disabled:opacity-60"
+      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -62,7 +62,7 @@ function DeleteButton() {
     <button
       type="submit"
       disabled={pending}
-      className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-danger/70 px-4 text-xs font-black uppercase tracking-widest text-ink-50 transition hover:bg-danger/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-danger/30 disabled:cursor-wait disabled:opacity-60"
+      className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-destructive/70 px-4 text-xs font-black uppercase tracking-widest text-foreground transition hover:bg-destructive/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-destructive/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -79,10 +79,10 @@ export function AdminReviewControls({ review }: { review: PublicReview }) {
   const [deleteState, deleteAction] = useActionState(deleteReview, initialState);
 
   return (
-    <div className="mt-6 space-y-5 border-t border-ink-700 pt-6">
+    <div className="mt-6 space-y-5 border-t border-border pt-6">
       <form action={replyAction}>
         <input type="hidden" name="publicId" value={review.publicId} />
-        <label htmlFor={`reply-${review.publicId}`} className="text-sm font-extrabold text-ink-50">
+        <label htmlFor={`reply-${review.publicId}`} className="text-sm font-extrabold text-foreground">
           Public ApexWhips reply
         </label>
         <textarea
@@ -96,23 +96,23 @@ export function AdminReviewControls({ review }: { review: PublicReview }) {
           placeholder="Write a clear, professional response that will appear below this review."
           className={`${inputClassName} resize-y`}
         />
-        <p className="mt-2 text-xs font-medium text-ink-400">
+        <p className="mt-2 text-xs font-medium text-muted-foreground">
           This is displayed publicly and labelled “ApexWhips response”.
         </p>
         <ReplyButton updating={Boolean(review.adminReply)} />
         <ActionMessage state={replyState} />
       </form>
 
-      <details className="rounded-md border border-danger/40 bg-danger/10 p-4">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm font-black uppercase tracking-wider text-danger focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-danger/30">
+      <details className="rounded-md border border-destructive/40 bg-destructive/10 p-4">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-black uppercase tracking-wider text-destructive focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-destructive/30">
           Delete this review
         </summary>
-        <form action={deleteAction} className="mt-3 border-t border-danger/40 pt-4">
+        <form action={deleteAction} className="mt-3 border-t border-destructive/40 pt-4">
           <input type="hidden" name="publicId" value={review.publicId} />
-          <p className="text-sm font-bold leading-6 text-danger">
+          <p className="text-sm font-bold leading-6 text-destructive">
             This cannot be undone. The review will be removed, while a content hash, reason, and timestamp remain in the moderation log.
           </p>
-          <label htmlFor={`reason-${review.publicId}`} className="mt-4 block text-sm font-extrabold text-ink-50">
+          <label htmlFor={`reason-${review.publicId}`} className="mt-4 block text-sm font-extrabold text-foreground">
             Moderation reason
           </label>
           <select
@@ -129,7 +129,7 @@ export function AdminReviewControls({ review }: { review: PublicReview }) {
             <option value="unlawful-or-unsafe">Unlawful or unsafe content</option>
             <option value="not-a-customer-review">Not a customer review</option>
           </select>
-          <label htmlFor={`confirm-${review.publicId}`} className="mt-4 block text-sm font-extrabold text-ink-50">
+          <label htmlFor={`confirm-${review.publicId}`} className="mt-4 block text-sm font-extrabold text-foreground">
             Type DELETE to confirm
           </label>
           <input

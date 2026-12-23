@@ -21,7 +21,7 @@ const STATUS_ICONS: Record<ShipmentStatus, typeof Package> = {
 export function StatusTimeline({ history }: { history: PublicStatusHistoryEntry[] }) {
   if (!history.length) {
     return (
-      <div className="rounded-md border border-ink-700 bg-ink-850 p-6 text-center text-sm font-bold text-ink-400">
+      <div className="rounded-md border border-border bg-card p-6 text-center text-sm font-bold text-muted-foreground">
         No status updates yet.
       </div>
     );
@@ -39,29 +39,29 @@ export function StatusTimeline({ history }: { history: PublicStatusHistoryEntry[
             {!isLast && (
               <span
                 aria-hidden="true"
-                className="absolute left-[15px] top-9 h-[calc(100%-2.25rem)] w-0.5 bg-ink-700"
+                className="absolute left-[15px] top-9 h-[calc(100%-2.25rem)] w-0.5 bg-muted"
               />
             )}
             <span
               className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 ${
                 isLatest
                   ? entry.status === 'cancelled' || entry.status === 'onhold'
-                    ? 'border-brand-500 bg-brand-500/10 text-brand-400'
-                    : 'border-brand-500 bg-brand-500/10 text-brand-600'
-                  : 'border-ink-700 bg-ink-850 text-ink-400'
+                    ? 'border-foreground bg-primary/10 text-foreground'
+                    : 'border-foreground bg-primary/10 text-foreground'
+                  : 'border-border bg-card text-muted-foreground'
               }`}
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
             </span>
             <div className="pt-0.5">
-              <p className={`text-sm font-black ${isLatest ? 'text-ink-50' : 'text-ink-200'}`}>
+              <p className={`text-sm font-black ${isLatest ? 'text-foreground' : 'text-foreground'}`}>
                 {shipmentStatusLabels[entry.status]}
               </p>
-              <time dateTime={entry.occurredAt} className="mt-0.5 block text-xs font-bold text-ink-400">
+              <time dateTime={entry.occurredAt} className="mt-0.5 block text-xs font-bold text-muted-foreground">
                 <LocalDateTime iso={entry.occurredAt} variant="datetime" />
               </time>
               {entry.note && (
-                <p className="mt-1.5 text-sm font-medium leading-6 text-ink-300">{entry.note}</p>
+                <p className="mt-1.5 text-sm font-medium leading-6 text-muted-foreground">{entry.note}</p>
               )}
             </div>
           </li>

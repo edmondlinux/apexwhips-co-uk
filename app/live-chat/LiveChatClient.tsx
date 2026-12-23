@@ -32,31 +32,31 @@ export default function LiveChatClient() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-ink-900 flex items-center justify-center px-6 py-16">
+    <div className="min-h-screen bg-background flex items-center justify-center px-6 py-16">
       <div className="max-w-lg w-full text-center">
         <Link href="/" className="inline-flex items-center gap-2 mb-10 group">
-          <div className="bg-ink-800 p-2 rounded-xl group-hover:bg-brand-500 transition-colors duration-300">
-            <ArrowLeft className="h-5 w-5 text-ink-400 group-hover:text-ink-50" />
+          <div className="bg-secondary p-2 rounded-xl group-hover:bg-primary transition-colors duration-300">
+            <ArrowLeft className="h-5 w-5 text-muted-foreground group-hover:text-foreground" />
           </div>
-          <span className="text-sm font-black text-ink-400 uppercase tracking-widest">
+          <span className="text-sm font-black text-muted-foreground uppercase tracking-widest">
             Back to ApexWhips
           </span>
         </Link>
 
-        <div className="bg-brand-500 w-16 h-16 rounded-md flex items-center justify-center mx-auto mb-8 shadow-xl">
-          <MessageCircle className="h-8 w-8 text-ink-50" />
+        <div className="bg-primary w-16 h-16 rounded-md flex items-center justify-center mx-auto mb-8 shadow-xl">
+          <MessageCircle className="h-8 w-8 text-foreground" />
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-4">
+        <h1 className="text-3xl md:text-4xl font-display font-extrabold text-foreground tracking-tight uppercase mb-4">
           Order via Live Chat
         </h1>
-        <p className="text-ink-400 font-medium leading-relaxed">
+        <p className="text-muted-foreground font-medium leading-relaxed">
           All orders are placed directly through live chat. Use the chat window in the
           corner of this page to message our dispatch team &mdash; tell us what you&apos;d
           like to order and your delivery address, and we&apos;ll confirm your order and
           ETA right there in the chat.
         </p>
-        <p className="text-ink-400 font-bold uppercase tracking-widest text-[10px] mt-8">
+        <p className="text-muted-foreground font-bold uppercase tracking-widest text-[10px] mt-8">
           Don&apos;t see the chat window? Give it a few seconds to load, or refresh this page.
         </p>
       </div>

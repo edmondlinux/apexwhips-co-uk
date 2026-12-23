@@ -84,16 +84,16 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── HERO ── */}
         <div className="relative mb-14 sm:mb-16 max-w-3xl">
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-brand-500/15 blur-[100px] rounded-full -z-10 opacity-50" />
-          <div className="inline-flex items-center gap-1.5 bg-brand-500/10 text-brand-500 border border-brand-700/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest mb-6">
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
+          <div className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest mb-6">
             <Scale className="h-3.5 w-3.5" />
             Compliance Information
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-ink-50 tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
             IS SMARTWHIP <br />
-            <span className="text-brand-500 italic">LEGAL IN THE UK?</span>
+            <span className="text-foreground italic">LEGAL IN THE UK?</span>
           </h1>
-          <p className="text-base sm:text-xl text-ink-400 font-medium leading-relaxed mb-8">
+          <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
             Short answer: yes, for legitimate culinary use — and that is the only use we sell
             for. Here is what the law actually says, and how we make sure of it.
           </p>
@@ -101,7 +101,7 @@ export default function IsSmartWhipLegalPage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-ink-900 rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Ask Us via Live Chat
@@ -109,11 +109,11 @@ export default function IsSmartWhipLegalPage() {
         </div>
 
         {/* ── THE LAW, EXPLAINED ── */}
-        <section className="mb-16 sm:mb-20 bg-ink-850 border border-ink-700 rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-5 sm:mb-6">
+        <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
             The Law, In Plain English
           </h2>
-          <div className="space-y-4 text-ink-300 font-medium leading-relaxed max-w-3xl">
+          <div className="space-y-4 text-muted-foreground font-medium leading-relaxed max-w-3xl">
             <p>
               Since 8 November 2023, nitrous oxide has been classed as a Class C controlled
               drug in the UK. It is illegal to possess nitrous oxide with intent to wrongfully
@@ -138,7 +138,7 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── HOW WE STAY COMPLIANT ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
             How We Stay Compliant
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -147,10 +147,10 @@ export default function IsSmartWhipLegalPage() {
               { icon: ShieldCheck, title: '18+, Culinary Use Only', text: 'We sell exclusively for legitimate culinary and catering use, to adults.' },
               { icon: FileCheck, title: 'Food-Grade Stock Only', text: 'Every canister is TUV certified, food-grade N2O (E942) — nothing else.' },
             ].map((item) => (
-              <div key={item.title} className="bg-ink-850 border border-ink-700 rounded-[1.5rem] p-6 sm:p-8 shadow-sm">
-                <item.icon className="h-7 w-7 text-brand-500 mb-4" />
-                <h3 className="font-black text-ink-50 uppercase tracking-tight text-base mb-2">{item.title}</h3>
-                <p className="text-sm text-ink-400 font-medium leading-relaxed">{item.text}</p>
+              <div key={item.title} className="bg-card border border-border rounded-[1.5rem] p-6 sm:p-8 shadow-sm">
+                <item.icon className="h-7 w-7 text-foreground mb-4" />
+                <h3 className="font-black text-foreground uppercase tracking-tight text-base mb-2">{item.title}</h3>
+                <p className="text-sm text-muted-foreground font-medium leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
@@ -158,27 +158,27 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
             Legal FAQs
           </h2>
           <div className="space-y-3">
             {faqs.map((faq, i) => (
               <details
                 key={i}
-                className="group bg-ink-850 rounded-md border border-ink-700 open:border-brand-700/50 open:shadow-sm transition-colors"
+                className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-ink-50 text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <ChevronRight className="h-4 w-4 text-brand-500 shrink-0 transition-transform group-open:rotate-90" />
+                  <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="text-ink-400 font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
+                <p className="text-muted-foreground font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
                   {faq.a}
                 </p>
               </details>
             ))}
           </div>
-          <p className="text-xs text-ink-400 font-medium mt-6 max-w-3xl">
+          <p className="text-xs text-muted-foreground font-medium mt-6 max-w-3xl">
             This page is provided for general information only and does not constitute legal
             advice. For guidance on a specific situation, consult a qualified solicitor or
             refer to official UK Government guidance on nitrous oxide.
@@ -187,36 +187,36 @@ export default function IsSmartWhipLegalPage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6">
+          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/nitrous-oxide" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/nitrous-oxide" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Nitrous Oxide (N2O) <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/reviews" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/reviews" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Reviews <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Buying Guide <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </section>
 
         {/* ── CTA ── */}
-        <div className="bg-ink-800 rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500 blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-5 sm:mb-6">
+        <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
             Have more questions?
           </h2>
-          <p className="text-ink-400 font-medium max-w-xl mx-auto mb-8 sm:mb-10">
+          <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
             Our team is available 24/7 via Live Chat for any compliance or ordering questions.
           </p>
           <a
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-ink-900 rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Ask Us via Live Chat

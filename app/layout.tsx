@@ -5,7 +5,7 @@ import { ScrollReveal } from '@/components/common/ScrollReveal';
 import { JIVO_SCRIPT_SRC } from '@/lib/jivo';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Inter } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import Script from 'next/script';
 
 const baseUrl = process.env.BASE_URL || 'https://www.apexwhips.co.uk';
@@ -74,24 +74,24 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Display: tight industrial grotesque. Body: Inter for long-form SEO copy.
-const archivo = Archivo({
+// Geist carries both display and body in the ported design system; swapping
+// --font-display in globals.css restyles every heading at once.
+const geistSans = Geist({
   subsets: ['latin'],
-  variable: '--font-archivo',
-  weight: ['600', '700', '800', '900'],
+  variable: '--font-geist-sans',
   display: 'swap',
 });
 
-const inter = Inter({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-geist-mono',
   display: 'swap',
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${inter.variable}`}>
-      <body className="min-h-[100dvh] bg-ink-900 text-ink-50 antialiased">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="min-h-[100dvh] bg-background text-foreground antialiased">
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-SVEFLWNMY3"
           strategy="afterInteractive"
@@ -107,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script src={JIVO_SCRIPT_SRC} strategy="afterInteractive" />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-brand-500 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-ink-900"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-button focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-primary-foreground"
         >
           Skip to content
         </a>

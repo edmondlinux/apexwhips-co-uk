@@ -63,12 +63,12 @@ export function BottomSheet() {
       )}
     >
       {/* pb-28 clears the floating nav pill that sits above this sheet. */}
-      <div className="rounded-t-2xl border-t border-ink-700 bg-ink-850 p-5 pb-28 shadow-[0_-16px_50px_rgb(0,0,0,0.6)] sm:p-6 sm:pb-28">
+      <div className="rounded-t-2xl border-t border-border bg-card p-5 pb-28 shadow-[0_-16px_50px_rgb(0,0,0,0.6)] sm:p-6 sm:pb-28">
         <div className="shell">
           <div className="mb-4 flex items-start justify-between gap-4">
             <div className="flex-1">
-              <h2 className="display-3 mb-1 text-ink-50">Find your town</h2>
-              <p className="text-sm text-ink-400">
+              <h2 className="text-h3 mb-1 text-foreground">Find your town</h2>
+              <p className="text-sm text-muted-foreground">
                 Search your town or UK postcode to see local delivery times.
               </p>
             </div>
@@ -76,7 +76,7 @@ export function BottomSheet() {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Dismiss town finder"
-              className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-400 transition-colors duration-150 hover:bg-ink-700 hover:text-ink-50"
+              className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -84,7 +84,7 @@ export function BottomSheet() {
 
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
             />
             <input
@@ -98,19 +98,19 @@ export function BottomSheet() {
           </div>
 
           {search && (
-            <div className="mt-4 max-h-[40vh] overflow-y-auto rounded-md border border-ink-700 bg-ink-900">
+            <div className="mt-4 max-h-[40vh] overflow-y-auto rounded-md border border-border bg-background">
               {postcodeMatch && (
                 <Link
                   href={`/towns/${postcodeMatch.slug}`}
-                  className="flex min-h-[56px] items-center gap-3 border-b border-ink-800 px-4 py-3 transition-colors duration-150 hover:bg-ink-800"
+                  className="flex min-h-[56px] items-center gap-3 border-b border-border px-4 py-3 transition-colors duration-150 hover:bg-secondary"
                   onClick={() => setIsOpen(false)}
                 >
-                  <MapPin className="h-4 w-4 shrink-0 text-brand-500" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 shrink-0 text-foreground" aria-hidden="true" />
                   <span>
-                    <span className="block text-sm font-semibold text-ink-50">
+                    <span className="block text-sm font-semibold text-foreground">
                       {postcodeMatch.label}
                     </span>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-brand-500">
+                    <span className="block text-[10px] font-bold uppercase tracking-widest text-foreground">
                       UK postcode area
                     </span>
                   </span>
@@ -121,7 +121,7 @@ export function BottomSheet() {
                 <Link
                   key={town.id}
                   href={`/towns/${town.id}`}
-                  className="flex min-h-[52px] items-center border-b border-ink-800 px-4 py-3 text-sm font-medium text-ink-200 transition-colors duration-150 last:border-b-0 hover:bg-ink-800 hover:text-brand-500"
+                  className="flex min-h-[52px] items-center border-b border-border px-4 py-3 text-sm font-medium text-foreground transition-colors duration-150 last:border-b-0 hover:bg-secondary hover:text-foreground"
                   onClick={() => setIsOpen(false)}
                 >
                   {town.name}
@@ -132,15 +132,15 @@ export function BottomSheet() {
                 <Link
                   key={place.code}
                   href={`/towns/${placeToSlug(place)}`}
-                  className="flex min-h-[56px] items-center gap-3 border-b border-ink-800 px-4 py-3 transition-colors duration-150 last:border-b-0 hover:bg-ink-800"
+                  className="flex min-h-[56px] items-center gap-3 border-b border-border px-4 py-3 transition-colors duration-150 last:border-b-0 hover:bg-secondary"
                   onClick={() => setIsOpen(false)}
                 >
-                  <MapPin className="h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <span>
-                    <span className="block text-sm font-medium text-ink-100">
+                    <span className="block text-sm font-medium text-foreground">
                       {place.name_1}
                     </span>
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-ink-500">
+                    <span className="block text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                       {place.county_unitary || place.region}
                     </span>
                   </span>
@@ -148,7 +148,7 @@ export function BottomSheet() {
               ))}
 
               {hasNoResults && (
-                <p className="px-4 py-4 text-center text-sm text-ink-400">
+                <p className="px-4 py-4 text-center text-sm text-muted-foreground">
                   No towns found matching &quot;{search}&quot;
                 </p>
               )}

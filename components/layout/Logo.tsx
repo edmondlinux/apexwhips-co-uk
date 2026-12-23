@@ -1,53 +1,50 @@
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 interface LogoProps {
   href?: string;
   className?: string;
-  /** Hides the wordmark, leaving only the apex mark (tight headers, mobile). */
+  /** Hides the wordmark, leaving only the apex mark. */
   markOnly?: boolean;
+  /** Use on dark `inverse` bands. */
+  inverse?: boolean;
 }
 
 /**
- * ApexWhips mark — an apex (peak) chevron cut from a cylinder silhouette,
- * rendered in brand amber on the dark canvas.
+ * ApexWhips wordmark — set in the display family with a small apex chevron.
+ *
+ * Deliberately typographic rather than a badge-in-a-box: the design system is
+ * restrained and photography-led, so a loud logo lockup would fight it.
  */
-export function Logo({ href = '/', className = '', markOnly = false }: LogoProps) {
+export function Logo({ href = '/', className = '', markOnly = false, inverse = false }: LogoProps) {
   return (
     <Link
       href={href}
       aria-label="ApexWhips — home"
-      className={`group inline-flex items-center gap-3 cursor-pointer ${className}`}
+      className={cn(
+        'group inline-flex min-h-11 items-center gap-2',
+        inverse ? 'text-background' : 'text-foreground',
+        className,
+      )}
     >
-      <span className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-brand-700/60 bg-ink-850 transition-colors duration-200 group-hover:border-brand-500">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="h-5 w-5 text-brand-500 transition-transform duration-300 group-hover:-translate-y-0.5"
-        >
-          {/* Stacked apex chevrons — peak + motion. Deliberately not an
-              enclosed triangle, which reads as a hazard sign. */}
-          <path
-            d="M4 13.5 12 5l8 8.5"
-            stroke="currentColor"
-            strokeWidth="2.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7 19.5 12 14l5 5.5"
-            stroke="currentColor"
-            strokeWidth="2.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.45"
-          />
-        </svg>
-      </span>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+        className="h-[18px] w-[18px] shrink-0 transition-transform duration-250 ease-standard group-hover:-translate-y-0.5 motion-reduce:transition-none"
+      >
+        <path
+          d="M3 17 12 5l9 12"
+          stroke="currentColor"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
 
       {!markOnly && (
-        <span className="font-display text-xl font-extrabold uppercase leading-none tracking-[-0.04em] text-ink-50">
-          Apex<span className="text-brand-500">Whips</span>
+        <span className="text-[1.0625rem] font-semibold leading-none tracking-[-0.02em]">
+          ApexWhips
         </span>
       )}
     </Link>

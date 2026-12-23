@@ -135,7 +135,7 @@ function PaymentForm() {
 
   const cardNumberBorderClass =
     cardError
-      ? 'border-danger/60 focus:ring-danger/40 focus:border-danger/60'
+      ? 'border-destructive/60 focus:ring-destructive/40 focus:border-destructive/60'
       : cardType === 'visa'
       ? 'border-success/50 focus:ring-success/40 focus:border-success/50'
       : 'border-white/10 focus:ring-success/50 focus:border-success/50';
@@ -145,21 +145,21 @@ function PaymentForm() {
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-md p-8 text-center shadow-2xl">
-            <div className="w-20 h-20 rounded-full bg-brand-500/20 border-2 border-brand-400 flex items-center justify-center mx-auto mb-6">
-              <svg className="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-20 h-20 rounded-full bg-primary/20 border-2 border-foreground flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-ink-50 mb-3">Payment Pending</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-3">Payment Pending</h2>
             <p className="text-slate-300 text-base leading-relaxed mb-6">
-              Your payment is currently <span className="text-brand-400 font-semibold">pending review</span>. Our team will contact you shortly with confirmation once it has been verified.
+              Your payment is currently <span className="text-foreground font-semibold">pending review</span>. Our team will contact you shortly with confirmation once it has been verified.
             </p>
             <div className="bg-white/5 rounded-xl p-4 border border-white/10">
               <p className="text-xs text-slate-400 mb-1">Payment Reference</p>
               <p className="text-sm font-mono text-slate-200 break-all">{paymentId}</p>
             </div>
             <div className="mt-6 flex items-center justify-center gap-2 text-slate-400 text-sm">
-              <div className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               Awaiting confirmation...
             </div>
           </div>
@@ -176,7 +176,7 @@ function PaymentForm() {
             <div className="w-1.5 h-1.5 rounded-full bg-success" />
             Secure Payment
           </div>
-          <h1 className="text-3xl font-bold text-ink-50 mb-2">Complete Payment</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Complete Payment</h1>
           <p className="text-slate-400 text-sm">Enter your card and billing details below</p>
         </div>
 
@@ -188,7 +188,7 @@ function PaymentForm() {
                 <rect x="1" y="4" width="22" height="16" rx="2" ry="2" strokeWidth="1.5"/>
                 <line x1="1" y1="10" x2="23" y2="10" strokeWidth="1.5"/>
               </svg>
-              <h2 className="text-sm font-semibold text-ink-50">Card Details</h2>
+              <h2 className="text-sm font-semibold text-foreground">Card Details</h2>
               <div className="ml-auto flex items-center gap-2">
                 <div className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 border transition-all duration-200 ${
                   cardType === 'visa'
@@ -223,7 +223,7 @@ function PaymentForm() {
                   onChange={handleChange}
                   placeholder="John Smith"
                   required
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                 />
               </div>
 
@@ -238,7 +238,7 @@ function PaymentForm() {
                     placeholder="0000 0000 0000 0000"
                     required
                     inputMode="numeric"
-                    className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 transition pr-14 ${cardNumberBorderClass}`}
+                    className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 transition pr-14 ${cardNumberBorderClass}`}
                   />
                   <div className="absolute right-4 top-1/2 -translate-y-1/2">
                     {cardType === 'visa' && (
@@ -269,7 +269,7 @@ function PaymentForm() {
                   </div>
                 </div>
                 {cardError && (
-                  <div className="mt-2 flex items-start gap-2 text-danger text-xs">
+                  <div className="mt-2 flex items-start gap-2 text-destructive text-xs">
                     <svg className="w-3.5 h-3.5 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -294,7 +294,7 @@ function PaymentForm() {
                     value={form.expiryMonth}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-ink-50 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition appearance-none cursor-pointer"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition appearance-none cursor-pointer"
                   >
                     <option value="" className="bg-slate-800">MM</option>
                     {months.map((m) => (
@@ -309,7 +309,7 @@ function PaymentForm() {
                     value={form.expiryYear}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-ink-50 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition appearance-none cursor-pointer"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition appearance-none cursor-pointer"
                   >
                     <option value="" className="bg-slate-800">YYYY</option>
                     {years.map((y) => (
@@ -327,7 +327,7 @@ function PaymentForm() {
                     placeholder="•••"
                     required
                     inputMode="numeric"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-ink-50 placeholder-slate-500 text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-foreground placeholder-slate-500 text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                   />
                 </div>
               </div>
@@ -341,7 +341,7 @@ function PaymentForm() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <h2 className="text-sm font-semibold text-ink-50">Billing Information</h2>
+              <h2 className="text-sm font-semibold text-foreground">Billing Information</h2>
             </div>
 
             <div className="space-y-4">
@@ -355,7 +355,7 @@ function PaymentForm() {
                     onChange={handleChange}
                     placeholder="john@example.com"
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                   />
                 </div>
                 <div>
@@ -366,7 +366,7 @@ function PaymentForm() {
                     value={form.billingPhone}
                     onChange={handleChange}
                     placeholder="+44 7700 000000"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                   />
                 </div>
               </div>
@@ -380,7 +380,7 @@ function PaymentForm() {
                   onChange={handleChange}
                   placeholder="123 High Street"
                   required
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                 />
               </div>
 
@@ -394,7 +394,7 @@ function PaymentForm() {
                     onChange={handleChange}
                     placeholder="London"
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                   />
                 </div>
                 <div>
@@ -405,7 +405,7 @@ function PaymentForm() {
                     value={form.billingState}
                     onChange={handleChange}
                     placeholder="Greater London"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                   />
                 </div>
               </div>
@@ -420,7 +420,7 @@ function PaymentForm() {
                     onChange={handleChange}
                     placeholder="SW1A 1AA"
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition"
                   />
                 </div>
                 <div>
@@ -430,7 +430,7 @@ function PaymentForm() {
                     value={form.billingCountry}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-ink-50 text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition appearance-none cursor-pointer"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-success/50 focus:border-success/50 transition appearance-none cursor-pointer"
                   >
                     <option value="" className="bg-slate-800">Select...</option>
                     {countries.map((c) => (
@@ -443,7 +443,7 @@ function PaymentForm() {
           </div>
 
           {error && (
-            <div className="bg-danger/10 border border-danger/30 rounded-xl px-4 py-3 text-danger text-sm flex items-center gap-2">
+            <div className="bg-destructive/10 border border-destructive/30 rounded-xl px-4 py-3 text-destructive text-sm flex items-center gap-2">
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -454,7 +454,7 @@ function PaymentForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-success hover:bg-success disabled:opacity-50 disabled:cursor-not-allowed text-ink-50 font-semibold py-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-lg/20"
+            className="w-full bg-success hover:bg-success disabled:opacity-50 disabled:cursor-not-allowed text-foreground font-semibold py-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-lg/20"
           >
             {loading ? (
               <>

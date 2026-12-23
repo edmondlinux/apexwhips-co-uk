@@ -93,3 +93,28 @@ npm run db:shipments:setup # set up shipment collections
   way.
 - Town imagery is seeded by town id, so each page keeps a stable, distinct
   photo across rebuilds.
+
+## Design system provenance
+
+The visual system is ported from the **Saleor Storefront**
+(<https://github.com/saleor/storefront>), which is licensed
+**FSL-1.1-ALv2** — source-available, not OSI open-source. Commercial use is
+permitted; building a competing commerce platform is not. It converts to
+Apache 2.0 two years after each release.
+
+What was taken: the design tokens (`app/globals.css`), the section kit
+(`components/sections/*`), and the button/arrow-link primitives. These carry
+Saleor's structure and documentation. What was **not** taken: its GraphQL data
+layer, checkout and multi-channel routing — ApexWhips has no cart.
+
+Two things changed in the port:
+
+- **Tailwind 3 → 4.** Saleor stores colours as bare OKLCH channels
+  (`L C H`) and wraps them `oklch(var(--t) / <alpha-value>)`, because Tailwind 3
+  could not otherwise apply opacity modifiers. Tailwind 4 uses `color-mix()`, so
+  these are finished colours and `bg-foreground/40` still works.
+- **`cn()` is extended.** The semantic type scale (`text-display`, `text-h1`, …)
+  is a font-size scale, but `text-*` is ambiguous and tailwind-merge classifies
+  it as a colour. Left alone, `cn('text-display', 'text-foreground')` silently
+  drops the size and headings render at body size. `lib/utils.ts` registers them
+  under `font-size` to fix the conflict resolution.

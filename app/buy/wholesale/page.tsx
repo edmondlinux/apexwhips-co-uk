@@ -105,35 +105,35 @@ export default async function BuyWholesalePage() {
 
         {/* ── HERO ── */}
         <div className="relative mb-14 sm:mb-16">
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-brand-500/15 blur-[100px] rounded-full -z-10 opacity-50" />
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/15 blur-[100px] rounded-full -z-10 opacity-50" />
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
                 {reviewStats && reviewStats.total > 0 && (
-                  <div className="flex items-center gap-1 bg-ink-850 border border-ink-700 shadow-sm rounded-full px-3 py-1.5">
+                  <div className="flex items-center gap-1 bg-card border border-border shadow-sm rounded-full px-3 py-1.5">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`h-3.5 w-3.5 text-brand-500 ${
+                        className={`h-3.5 w-3.5 text-foreground ${
                           i < Math.round(reviewStats.averageRating) ? 'fill-orange-500' : ''
                         }`}
                       />
                     ))}
-                    <span className="ml-1 text-xs font-black text-ink-50">
+                    <span className="ml-1 text-xs font-black text-foreground">
                       {reviewStats.averageRating.toFixed(1)}
                     </span>
                   </div>
                 )}
-                <span className="inline-flex items-center gap-1.5 bg-brand-500/10 text-brand-500 border border-brand-700/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
+                <span className="inline-flex items-center gap-1.5 bg-primary/10 text-foreground border border-border/40 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-widest">
                   <Boxes className="h-3.5 w-3.5" />
                   Case & Pallet Quantities
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-ink-50 tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight leading-[0.95] sm:leading-[0.9] mb-5 sm:mb-6">
                 WHOLESALE & BULK <br />
-                <span className="text-brand-500 italic">CREAM CHARGERS</span>
+                <span className="text-foreground italic">CREAM CHARGERS</span>
               </h1>
-              <p className="text-base sm:text-xl text-ink-400 font-medium leading-relaxed mb-8">
+              <p className="text-base sm:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
                 Real pallet pricing: SmartWhip from £4,000, Cream Deluxe from £3,800 — 504
                 canisters per pallet, under £8 each. Case and pallet pricing on FastGas and
                 GoldWhip available on request, all the same TUV-certified stock.
@@ -142,13 +142,13 @@ export default async function BuyWholesalePage() {
                 href={LIVE_CHAT_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-ink-900 rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-8 h-14 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 shadow-xl w-full sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5" />
                 Get a Wholesale Quote
               </a>
             </div>
-            <div className="product-media relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
+            <div className="relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
               <Image
                 src="/IMG_1867.jpeg"
                 alt="Wholesale pallet of cream charger canisters"
@@ -157,9 +157,9 @@ export default async function BuyWholesalePage() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-ink-950/50 via-ink-950/0 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-foreground/50 via-foreground/0 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5">
-                <span className="inline-flex items-center gap-1.5 bg-ink-850/95 backdrop-blur-sm text-ink-50 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
+                <span className="inline-flex items-center gap-1.5 bg-card/95 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
                   <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                   Business Pricing Available
                 </span>
@@ -170,15 +170,15 @@ export default async function BuyWholesalePage() {
 
         {/* ── WHO THIS IS FOR ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
             Built For Your Business
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {buyers.map((b) => (
-              <div key={b.title} className="bg-ink-850 border border-ink-700 rounded-[1.5rem] p-6 shadow-sm">
-                <b.icon className="h-7 w-7 text-brand-500 mb-4" />
-                <h3 className="font-black text-ink-50 uppercase tracking-tight text-base mb-2">{b.title}</h3>
-                <p className="text-sm text-ink-400 font-medium leading-relaxed">{b.text}</p>
+              <div key={b.title} className="bg-card border border-border rounded-[1.5rem] p-6 shadow-sm">
+                <b.icon className="h-7 w-7 text-foreground mb-4" />
+                <h3 className="font-black text-foreground uppercase tracking-tight text-base mb-2">{b.title}</h3>
+                <p className="text-sm text-muted-foreground font-medium leading-relaxed">{b.text}</p>
               </div>
             ))}
           </div>
@@ -186,10 +186,10 @@ export default async function BuyWholesalePage() {
 
         {/* ── PALLET PRICING ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-2">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-2">
             Pallet Pricing
           </h2>
-          <p className="text-ink-400 font-medium mb-8 max-w-2xl">
+          <p className="text-muted-foreground font-medium mb-8 max-w-2xl">
             Real pallet pricing — no "message us to find out." Each pallet is built from the same
             6-canister box sold as a case elsewhere on this site, just at freight-amortised volume.
           </p>
@@ -197,57 +197,57 @@ export default async function BuyWholesalePage() {
             <table className="w-full min-w-[520px] border-collapse">
               <thead>
                 <tr className="text-left">
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-ink-400 border-b border-ink-700">Brand</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-ink-400 border-b border-ink-700">Size</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-ink-400 border-b border-ink-700">Boxes</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-ink-400 border-b border-ink-700">Canisters</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-ink-400 border-b border-ink-700">Pallet Price</th>
-                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-ink-400 border-b border-ink-700">Per Canister</th>
+                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Brand</th>
+                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Size</th>
+                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Boxes</th>
+                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Canisters</th>
+                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Pallet Price</th>
+                  <th className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border">Per Canister</th>
                 </tr>
               </thead>
               <tbody>
                 {palletBrands.map((brand) => (
-                  <tr key={brand.name} className="hover:bg-ink-850 transition-colors">
-                    <td className="p-4 border-b border-ink-700 font-black text-ink-50 uppercase tracking-tight">
-                      <Link href={brand.pallet ? `/buy/${brand.name === 'SmartWhip' ? 'smartwhip' : 'cream-deluxe'}-pallet` : brand.href} className="hover:text-brand-500 transition-colors">
+                  <tr key={brand.name} className="hover:bg-card transition-colors">
+                    <td className="p-4 border-b border-border font-black text-foreground uppercase tracking-tight">
+                      <Link href={brand.pallet ? `/buy/${brand.name === 'SmartWhip' ? 'smartwhip' : 'cream-deluxe'}-pallet` : brand.href} className="hover:text-foreground transition-colors">
                         {brand.name}
                       </Link>
                     </td>
-                    <td className="p-4 border-b border-ink-700 text-sm text-ink-300 font-medium">{brand.pallet?.sizeGrams}g</td>
-                    <td className="p-4 border-b border-ink-700 text-sm text-ink-300 font-medium">{brand.pallet?.boxes}</td>
-                    <td className="p-4 border-b border-ink-700 text-sm text-ink-300 font-medium">{brand.pallet?.totalCanisters}</td>
-                    <td className="p-4 border-b border-ink-700 text-sm font-black text-ink-50">{brand.pallet?.price}</td>
-                    <td className="p-4 border-b border-ink-700 text-sm font-black text-brand-500">{brand.pallet?.pricePerCanister}</td>
+                    <td className="p-4 border-b border-border text-sm text-muted-foreground font-medium">{brand.pallet?.sizeGrams}g</td>
+                    <td className="p-4 border-b border-border text-sm text-muted-foreground font-medium">{brand.pallet?.boxes}</td>
+                    <td className="p-4 border-b border-border text-sm text-muted-foreground font-medium">{brand.pallet?.totalCanisters}</td>
+                    <td className="p-4 border-b border-border text-sm font-black text-foreground">{brand.pallet?.price}</td>
+                    <td className="p-4 border-b border-border text-sm font-black text-foreground">{brand.pallet?.pricePerCanister}</td>
                   </tr>
                 ))}
-                <tr className="hover:bg-ink-850 transition-colors">
-                  <td className="p-4 border-b border-ink-700 font-black text-ink-50 uppercase tracking-tight">FastGas / GoldWhip</td>
-                  <td className="p-4 border-b border-ink-700 text-sm text-ink-300 font-medium" colSpan={4}>
+                <tr className="hover:bg-card transition-colors">
+                  <td className="p-4 border-b border-border font-black text-foreground uppercase tracking-tight">FastGas / GoldWhip</td>
+                  <td className="p-4 border-b border-border text-sm text-muted-foreground font-medium" colSpan={4}>
                     Pallet quantities available — current stock dependent, request a quote via Live Chat.
                   </td>
-                  <td className="p-4 border-b border-ink-700 text-sm font-black text-ink-50">Ask</td>
+                  <td className="p-4 border-b border-border text-sm font-black text-foreground">Ask</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-ink-400 font-medium mt-6">
+          <p className="text-sm text-muted-foreground font-medium mt-6">
             Full breakdown of what&apos;s on each pallet:{' '}
-            <Link href="/buy/smartwhip-pallet" className="text-brand-500 font-bold hover:underline">
+            <Link href="/buy/smartwhip-pallet" className="text-foreground font-bold hover:underline">
               SmartWhip Pallet
             </Link>{' '}
             ·{' '}
-            <Link href="/buy/cream-deluxe-pallet" className="text-brand-500 font-bold hover:underline">
+            <Link href="/buy/cream-deluxe-pallet" className="text-foreground font-bold hover:underline">
               Cream Deluxe Pallet
             </Link>
           </p>
         </section>
 
         {/* ── HOW IT WORKS ── */}
-        <section className="mb-16 sm:mb-20 bg-ink-850 border border-ink-700 rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-5 sm:mb-6">
+        <section className="mb-16 sm:mb-20 bg-card border border-border rounded-lg sm:rounded-xl p-6 sm:p-10 md:p-14">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
             How Wholesale Ordering Works
           </h2>
-          <div className="space-y-4 text-ink-300 font-medium leading-relaxed max-w-3xl">
+          <div className="space-y-4 text-muted-foreground font-medium leading-relaxed max-w-3xl">
             <p>
               There is no separate account or sign-up process. Open Live Chat, tell our team
               you are ordering for a business, and share the brand (SmartWhip, FastGas or
@@ -269,31 +269,31 @@ export default async function BuyWholesalePage() {
             { icon: ShieldCheck, label: 'TUV Certified', sub: 'Same stock, any order size' },
             { icon: Clock, label: '24/7 Ordering', sub: 'Via Live Chat' },
           ].map((item, i) => (
-            <div key={i} className="bg-ink-850 border border-ink-700 rounded-md p-5 sm:p-6 text-center">
-              <item.icon className="h-6 w-6 text-brand-500 mx-auto mb-3" />
-              <div className="text-xs font-black uppercase tracking-widest text-ink-50">{item.label}</div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-ink-400 mt-1">{item.sub}</div>
+            <div key={i} className="bg-card border border-border rounded-md p-5 sm:p-6 text-center">
+              <item.icon className="h-6 w-6 text-foreground mx-auto mb-3" />
+              <div className="text-xs font-black uppercase tracking-widest text-foreground">{item.label}</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">{item.sub}</div>
             </div>
           ))}
         </div>
 
         {/* ── FAQ ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6 sm:mb-8">
             Wholesale FAQs
           </h2>
           <div className="space-y-3">
             {faqs.map((faq, i) => (
               <details
                 key={i}
-                className="group bg-ink-850 rounded-md border border-ink-700 open:border-brand-700/50 open:shadow-sm transition-colors"
+                className="group bg-card rounded-md border border-border open:border-border/50 open:shadow-sm transition-colors"
                 open={i === 0}
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-ink-50 text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-black uppercase tracking-tight text-foreground text-sm sm:text-base marker:content-none [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <ChevronRight className="h-4 w-4 text-brand-500 shrink-0 transition-transform group-open:rotate-90" />
+                  <ChevronRight className="h-4 w-4 text-foreground shrink-0 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="text-ink-400 font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
+                <p className="text-muted-foreground font-medium leading-relaxed text-sm px-5 sm:px-6 pb-5 sm:pb-6">
                   {faq.a}
                 </p>
               </details>
@@ -303,38 +303,38 @@ export default async function BuyWholesalePage() {
 
         {/* ── RELATED GUIDES ── */}
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-6">
+          <h2 className="text-xl sm:text-2xl font-display font-extrabold text-foreground tracking-tight uppercase mb-6">
             Related Guides
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/buy/smartwhip-pallet" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/smartwhip-pallet" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip Pallet <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/cream-deluxe-pallet" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/cream-deluxe-pallet" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Cream Deluxe Pallet <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/smartwhip" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               SmartWhip <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/fast-gas" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/fast-gas" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               FastGas <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/cream-chargers" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Cream Chargers <ChevronRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/buy/delivery" className="flex items-center gap-2 bg-ink-850 border border-ink-700 rounded-md px-5 py-3 text-sm font-black text-ink-200 hover:border-brand-600 hover:text-brand-500 transition-colors shadow-sm">
+            <Link href="/buy/delivery" className="flex items-center gap-2 bg-card border border-border rounded-md px-5 py-3 text-sm font-black text-foreground hover:border-foreground hover:text-foreground transition-colors shadow-sm">
               Delivery Info <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </section>
 
         {/* ── CTA ── */}
-        <div className="bg-ink-800 rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500 blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-ink-50 tracking-tight uppercase mb-5 sm:mb-6">
+        <div className="bg-secondary rounded-lg sm:rounded-[3rem] p-8 sm:p-12 md:p-20 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary blur-[150px] rounded-full opacity-20 -mr-48 -mt-48" />
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-display font-extrabold text-foreground tracking-tight uppercase mb-5 sm:mb-6">
             Ready for a wholesale quote?
           </h2>
-          <p className="text-ink-400 font-medium max-w-xl mx-auto mb-8 sm:mb-10">
+          <p className="text-muted-foreground font-medium max-w-xl mx-auto mb-8 sm:mb-10">
             Orders are placed via Live Chat only. Tell us your business type, brand and
             quantity, and we&apos;ll confirm pricing and dispatch time right there.
           </p>
@@ -342,7 +342,7 @@ export default async function BuyWholesalePage() {
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-brand-500 hover:bg-brand-400 text-ink-900 rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
+            className="inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary text-primary-foreground rounded-md px-10 h-14 sm:h-16 text-sm font-black uppercase tracking-widest transition-all hover:scale-[1.02] w-full sm:w-auto max-w-xs mx-auto"
           >
             <MessageCircle className="h-5 w-5" />
             Order via Live Chat

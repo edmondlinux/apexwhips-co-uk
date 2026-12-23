@@ -57,7 +57,7 @@ function FooterLinkColumn({
 }) {
   return (
     <div>
-      <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.3em] text-ink-500">
+      <p className="mb-5 text-eyebrow uppercase text-inverse-muted">
         {title}
       </p>
       <ul className="space-y-1">
@@ -65,7 +65,7 @@ function FooterLinkColumn({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="-mx-2 flex min-h-[44px] items-center rounded-md px-2 text-sm font-medium text-ink-400 transition-colors duration-150 hover:bg-ink-850 hover:text-brand-500"
+              className="-mx-2 flex min-h-11 items-center rounded-md px-2 text-sm text-inverse-subtle transition-colors duration-150 hover:text-background"
             >
               {link.label}
             </Link>
@@ -81,23 +81,23 @@ export function Footer({ variant = 'compact', townName, nearbyLocations }: Foote
 
   return (
     <footer
-      className={`border-t border-ink-800 bg-ink-950 text-ink-50 ${
+      className={`border-t border-border bg-foreground text-inverse ${
         isFull ? 'pt-20 pb-10' : 'pt-16 pb-8'
       }`}
     >
-      <div className="shell">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 border-b border-ink-800 pb-12 md:grid-cols-4">
+      <div className="container-content">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 border-b border-border-inverse pb-12 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <Logo className="mb-5" />
-            <p className="max-w-xs text-sm leading-relaxed text-ink-400">
+            <Logo className="mb-5" inverse />
+            <p className="max-w-xs text-sm leading-relaxed text-inverse-subtle">
               The UK&apos;s trade supplier of SmartWhip, FastGas and Cream Deluxe — food-grade
               N<sub>2</sub>O for professional kitchens, dispatched nationwide.
             </p>
 
             <ul className="mt-6 space-y-2.5">
               {ASSURANCES.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-2.5 text-xs text-ink-400">
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden="true" />
+                <li key={label} className="flex items-center gap-2.5 text-xs text-inverse-subtle">
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-background" aria-hidden="true" />
                   {label}
                 </li>
               ))}
@@ -110,9 +110,9 @@ export function Footer({ variant = 'compact', townName, nearbyLocations }: Foote
         </div>
 
         {nearbyLocations && nearbyLocations.length > 0 && (
-          <div className="border-b border-ink-800 py-8">
-            <p className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-ink-500">
-              <MapPin className="h-3 w-3 text-brand-500" aria-hidden="true" />
+          <div className="border-b border-border-inverse py-8">
+            <p className="mb-4 flex items-center gap-2 text-eyebrow uppercase text-inverse-muted">
+              <MapPin className="h-3 w-3 text-background" aria-hidden="true" />
               Also serving near {townName}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export function Footer({ variant = 'compact', townName, nearbyLocations }: Foote
                 <Link
                   key={loc.href}
                   href={loc.href}
-                  className="chip transition-colors duration-150 hover:border-brand-700 hover:text-brand-400"
+                  className="inline-flex min-h-11 items-center rounded-full border border-border-inverse px-3 text-xs text-inverse-subtle transition-colors duration-150 hover:border-background hover:text-background"
                 >
                   {loc.name}
                 </Link>
@@ -130,8 +130,8 @@ export function Footer({ variant = 'compact', townName, nearbyLocations }: Foote
         )}
 
         {/* Legal position stated plainly — this is a controlled product in the UK. */}
-        <div className="border-b border-ink-800 py-8">
-          <p className="max-w-3xl text-xs leading-relaxed text-ink-500">
+        <div className="border-b border-border-inverse py-8">
+          <p className="max-w-3xl text-xs leading-relaxed text-inverse-muted">
             ApexWhips supplies nitrous oxide canisters for lawful culinary and catering use
             only, such as charging professional cream whippers. We do not sell to anyone under
             18, and we do not supply for inhalation or any recreational purpose. Misuse of
@@ -140,10 +140,10 @@ export function Footer({ variant = 'compact', townName, nearbyLocations }: Foote
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 pt-8 text-center sm:flex-row sm:text-left">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink-500">
+          <p className="text-eyebrow uppercase text-inverse-muted">
             © {new Date().getFullYear()} ApexWhips{townName ? ` — ${townName}` : ' UK'}
           </p>
-          <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-ink-500">
+          <p className="text-eyebrow uppercase text-inverse-muted">
             Order via live chat — no account needed
           </p>
         </div>

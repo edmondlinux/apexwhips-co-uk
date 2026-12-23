@@ -6,18 +6,18 @@ export default function NotFound() {
     <div className="flex items-center justify-center min-h-[100dvh]">
       <div className="max-w-md space-y-8 p-4 text-center">
         <div className="flex justify-center">
-          <CircleIcon className="size-12 text-brand-500" />
+          <CircleIcon className="size-12 text-foreground" />
         </div>
-        <h1 className="text-4xl font-bold text-ink-50 tracking-tight">
+        <h1 className="text-4xl font-bold text-foreground tracking-tight">
           Page Not Found
         </h1>
-        <p className="text-base text-ink-400">
+        <p className="text-base text-muted-foreground">
           The page you are looking for might have been removed, had its name
           changed, or is temporarily unavailable.
         </p>
         <Link
           href="/"
-          className="max-w-48 mx-auto flex justify-center py-2 px-4 border border-ink-600 rounded-full shadow-sm text-sm font-medium text-ink-200 bg-ink-850 hover:bg-ink-850 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500"
+          className="max-w-48 mx-auto flex justify-center py-2 px-4 border border-input rounded-full shadow-sm text-sm font-medium text-foreground bg-card hover:bg-card focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring"
         >
           Back to Home
         </Link>

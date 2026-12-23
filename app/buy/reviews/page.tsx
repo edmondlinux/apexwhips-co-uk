@@ -82,8 +82,8 @@ function RatingStars({ rating, label }: { rating: number; label: string }) {
           key={star}
           aria-hidden="true"
           className={`h-4 w-4 ${star <= Math.round(rating)
-              ? 'fill-orange-500 text-brand-500'
-              : 'fill-gray-100 text-ink-200'
+              ? 'fill-orange-500 text-foreground'
+              : 'fill-gray-100 text-foreground'
             }`}
         />
       ))}
@@ -108,57 +108,57 @@ function ReviewCard({ review }: { review: PublicReview }) {
     : null;
 
   return (
-    <article className="flex h-full flex-col rounded-[1.5rem] border border-ink-700 bg-ink-850 p-6 shadow-sm sm:p-7">
+    <article className="flex h-full flex-col rounded-[1.5rem] border border-border bg-card p-6 shadow-sm sm:p-7">
       <div className="flex items-start justify-between gap-4">
         <RatingStars rating={review.rating} label="Overall rating" />
-        <span className="whitespace-nowrap text-xs font-bold text-ink-400">{date}</span>
+        <span className="whitespace-nowrap text-xs font-bold text-muted-foreground">{date}</span>
       </div>
 
-      <h3 className="mt-5 text-lg font-black leading-snug tracking-tight text-ink-50">
+      <h3 className="mt-5 text-lg font-black leading-snug tracking-tight text-foreground">
         {review.title}
       </h3>
-      <p className="mt-3 grow whitespace-pre-line text-sm font-medium leading-7 text-ink-300">
+      <p className="mt-3 grow whitespace-pre-line text-sm font-medium leading-7 text-muted-foreground">
         “{review.body}”
       </p>
 
       {review.adminReply && (
-        <div className="mt-6 rounded-md border border-brand-700/50 bg-brand-500/10 p-4">
+        <div className="mt-6 rounded-md border border-border/50 bg-primary/10 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-400">
+            <h4 className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-foreground">
               <MessageSquareReply aria-hidden="true" className="h-4 w-4" />
               ApexWhips response
             </h4>
             <time
               dateTime={review.adminReply.repliedAt}
-              className="text-[10px] font-bold text-brand-600/70"
+              className="text-[10px] font-bold text-foreground/70"
             >
               {replyDate}
             </time>
           </div>
-          <p className="mt-3 whitespace-pre-line text-sm font-semibold leading-6 text-ink-200">
+          <p className="mt-3 whitespace-pre-line text-sm font-semibold leading-6 text-foreground">
             {review.adminReply.body}
           </p>
         </div>
       )}
 
-      <div className="mt-6 border-t border-ink-700 pt-5">
+      <div className="mt-6 border-t border-border pt-5">
         <div className="flex items-start gap-3">
-          <CircleUserRound aria-hidden="true" className="h-9 w-9 shrink-0 text-ink-300" />
+          <CircleUserRound aria-hidden="true" className="h-9 w-9 shrink-0 text-muted-foreground" />
           <div className="min-w-0 grow">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="font-black text-ink-50">{review.displayName}</p>
+              <p className="font-black text-foreground">{review.displayName}</p>
               {review.integrity === 'verified' ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-success">
                   <BadgeCheck aria-hidden="true" className="h-3 w-3" />
                   Verified customer
                 </span>
               ) : (
-                <span className="rounded-full bg-ink-800 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-ink-300">
+                <span className="rounded-full bg-secondary px-2 py-1 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
                   Customer submitted
                 </span>
               )}
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-ink-400">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-muted-foreground">
               <span className="inline-flex items-center gap-1">
                 <MapPin aria-hidden="true" className="h-3 w-3" />
                 {review.location}
@@ -226,25 +226,25 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
           ]}
         />
 
-        <section className="relative mb-12 overflow-hidden rounded-lg bg-ink-950 px-6 py-10 text-ink-50 sm:mb-16 sm:px-10 sm:py-14 lg:px-14">
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-500/20 blur-[100px]" />
+        <section className="relative mb-12 overflow-hidden rounded-lg bg-muted px-6 py-10 text-foreground sm:mb-16 sm:px-10 sm:py-14 lg:px-14">
+          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-[100px]" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-black uppercase tracking-widest text-brand-300">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-black uppercase tracking-widest text-foreground">
                 <Database aria-hidden="true" className="h-4 w-4" />
                 Live customer record
               </div>
               <h1 className="max-w-3xl text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl md:text-6xl">
-                Real words. <span className="text-brand-500 italic">Real deliveries.</span>
+                Real words. <span className="text-foreground italic">Real deliveries.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base font-medium leading-relaxed text-ink-300 sm:text-lg">
+              <p className="mt-6 max-w-2xl text-base font-medium leading-relaxed text-muted-foreground sm:text-lg">
                 Read the good, the average, and the things we need to improve. Every score below is
                 calculated from reviews stored in our customer review database.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#leave-a-review"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-500 px-6 text-sm font-black uppercase tracking-widest text-ink-900 transition hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40"
+                  className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
                 >
                   Leave a review
                 </a>
@@ -252,7 +252,7 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
                   href={LIVE_CHAT_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-black uppercase tracking-widest text-ink-50 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-black uppercase tracking-widest text-foreground transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
                 >
                   <MessageCircle aria-hidden="true" className="h-4 w-4" />
                   Resolve an issue
@@ -268,7 +268,7 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
                     <RatingStars rating={stats.averageRating} label="Average overall rating" />
                   </div>
                 </div>
-                <p className="text-right text-xs font-bold uppercase tracking-widest text-ink-400">
+                <p className="text-right text-xs font-bold uppercase tracking-widest text-muted-foreground">
                   {stats.total} customer {stats.total === 1 ? 'review' : 'reviews'}
                 </p>
               </div>
@@ -278,15 +278,15 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
                   const count = stats.distribution[rating as 1 | 2 | 3 | 4 | 5];
                   const percentage = stats.total ? (count / stats.total) * 100 : 0;
                   return (
-                    <div key={rating} className="grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3 text-xs font-bold text-ink-300">
+                    <div key={rating} className="grid grid-cols-[2.5rem_1fr_1.5rem] items-center gap-3 text-xs font-bold text-muted-foreground">
                       <span>{rating} star</span>
                       <div className="h-2 overflow-hidden rounded-full bg-white/10">
                         <div
-                          className="h-full rounded-full bg-brand-500"
+                          className="h-full rounded-full bg-primary"
                           style={{ width: `${percentage}%` }}
                         />
                       </div>
-                      <span className="text-right text-ink-400">{count}</span>
+                      <span className="text-right text-muted-foreground">{count}</span>
                     </div>
                   );
                 })}
@@ -295,13 +295,13 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
               <div className="mt-7 grid grid-cols-2 gap-3 border-t border-white/10 pt-6">
                 <div>
                   <div className="text-2xl font-black">{stats.averageDeliveryRating.toFixed(1)}</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-ink-400">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                     Delivery score
                   </div>
                 </div>
                 <div>
                   <div className="text-2xl font-black">{stats.recommendationRate}%</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-ink-400">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                     Would recommend
                   </div>
                 </div>
@@ -310,15 +310,15 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
           </div>
         </section>
 
-        <aside className="mb-12 rounded-[1.5rem] border border-brand-700/50 bg-brand-500/10 p-5 sm:mb-16 sm:p-7">
+        <aside className="mb-12 rounded-[1.5rem] border border-border/50 bg-primary/10 p-5 sm:mb-16 sm:p-7">
           <div className="flex items-start gap-4">
-            <Database aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-brand-500" />
+            <Database aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-foreground" />
             <div>
-              <h2 className="font-black uppercase tracking-tight text-ink-50">Our review record policy</h2>
-              <p className="mt-2 max-w-4xl text-sm font-medium leading-7 text-ink-200">
+              <h2 className="font-black uppercase tracking-tight text-foreground">Our review record policy</h2>
+              <p className="mt-2 max-w-4xl text-sm font-medium leading-7 text-foreground">
                 Reviews are saved in a database and customer wording is published as submitted—we
                 do not rewrite it. An administrator may only be able to reply to a review, We can not edit,remove or delete reviews. An unresolved order issue is best handled through{' '}
-                <Link href="/live-chat" className="font-extrabold text-brand-600 underline underline-offset-2">
+                <Link href="/live-chat" className="font-extrabold text-foreground underline underline-offset-2">
                   Live Chat
                 </Link>{' '}
                 before you publish.
@@ -330,22 +330,22 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
         <section id="customer-reviews" className="scroll-mt-28">
           <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-500">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-foreground">
                 Stored customer feedback
               </p>
-              <h2 className="mt-2 text-3xl font-black uppercase tracking-tight text-ink-50 sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
                 Customer reviews
               </h2>
             </div>
             {stats.total > 0 && (
-              <p className="text-sm font-bold text-ink-400">
+              <p className="text-sm font-bold text-muted-foreground">
                 Page {data.currentPage} of {data.totalPages}
               </p>
             )}
           </div>
 
           {reviewsUnavailable ? (
-            <div className="rounded-md border border-danger/40 bg-danger/10 p-6 text-sm font-bold text-danger">
+            <div className="rounded-md border border-destructive/40 bg-destructive/10 p-6 text-sm font-bold text-destructive">
               Customer reviews are temporarily unavailable. Please try again shortly.
             </div>
           ) : data.reviews.length > 0 ? (
@@ -355,8 +355,8 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
               ))}
             </div>
           ) : (
-            <div className="rounded-md border border-ink-700 bg-ink-850 p-8 text-center">
-              <p className="font-bold text-ink-200">No reviews have been published yet.</p>
+            <div className="rounded-md border border-border bg-card p-8 text-center">
+              <p className="font-bold text-foreground">No reviews have been published yet.</p>
             </div>
           )}
 
@@ -365,7 +365,7 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
               {data.currentPage > 1 && (
                 <Link
                   href={pageHref(data.currentPage - 1)}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-ink-700 px-4 text-sm font-black text-ink-200 transition hover:border-brand-600 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-border px-4 text-sm font-black text-foreground transition hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
                 >
                   <ChevronLeft aria-hidden="true" className="h-4 w-4" />
                   Previous
@@ -377,9 +377,9 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
                   href={pageHref(page)}
                   aria-current={page === data.currentPage ? 'page' : undefined}
                   aria-label={`Review page ${page}`}
-                  className={`inline-flex h-11 min-w-11 items-center justify-center rounded-xl border text-sm font-black transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25 ${page === data.currentPage
-                      ? 'border-ink-700 bg-ink-800 text-white'
-                      : 'border-ink-700 text-ink-200 hover:border-brand-600 hover:text-brand-600'
+                  className={`inline-flex h-11 min-w-11 items-center justify-center rounded-xl border text-sm font-black transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 ${page === data.currentPage
+                      ? 'border-border bg-secondary text-white'
+                      : 'border-border text-foreground hover:border-foreground hover:text-foreground'
                     }`}
                 >
                   {page}
@@ -388,7 +388,7 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
               {data.currentPage < data.totalPages && (
                 <Link
                   href={pageHref(data.currentPage + 1)}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-ink-700 px-4 text-sm font-black text-ink-200 transition hover:border-brand-600 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-border px-4 text-sm font-black text-foreground transition hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
                 >
                   Next
                   <ChevronRight aria-hidden="true" className="h-4 w-4" />
@@ -401,55 +401,55 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
         <section id="leave-a-review" className="scroll-mt-28 py-16 sm:py-20">
           <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-500">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-foreground">
                 Your experience matters
               </p>
-              <h2 className="mt-2 text-3xl font-black uppercase leading-none tracking-tight text-ink-50 sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-black uppercase leading-none tracking-tight text-foreground sm:text-4xl">
                 Leave an honest review
               </h2>
-              <p className="mt-5 text-sm font-medium leading-7 text-ink-300 sm:text-base">
+              <p className="mt-5 text-sm font-medium leading-7 text-muted-foreground sm:text-base">
                 Tell future customers what the order and delivery were really like. Balanced
                 feedback helps people make informed choices and shows us where the service needs
                 work.
               </p>
               <div className="mt-7 space-y-4">
                 <div className="flex items-start gap-3">
-                  <BadgeCheck aria-hidden="true" className="mt-0.5 h-5 w-5 text-brand-500" />
-                  <p className="text-sm font-semibold leading-6 text-ink-200">Use your own first-hand experience.</p>
+                  <BadgeCheck aria-hidden="true" className="mt-0.5 h-5 w-5 text-foreground" />
+                  <p className="text-sm font-semibold leading-6 text-foreground">Use your own first-hand experience.</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <ThumbsUp aria-hidden="true" className="mt-0.5 h-5 w-5 text-brand-500" />
-                  <p className="text-sm font-semibold leading-6 text-ink-200">Positive and critical reviews are equally welcome.</p>
+                  <ThumbsUp aria-hidden="true" className="mt-0.5 h-5 w-5 text-foreground" />
+                  <p className="text-sm font-semibold leading-6 text-foreground">Positive and critical reviews are equally welcome.</p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MessageCircle aria-hidden="true" className="mt-0.5 h-5 w-5 text-brand-500" />
-                  <p className="text-sm font-semibold leading-6 text-ink-200">Use Live Chat when you need a response or resolution.</p>
+                  <MessageCircle aria-hidden="true" className="mt-0.5 h-5 w-5 text-foreground" />
+                  <p className="text-sm font-semibold leading-6 text-foreground">Use Live Chat when you need a response or resolution.</p>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-lg border border-ink-700 bg-ink-850 p-5 shadow-xl sm:p-8">
+            <div className="rounded-lg border border-border bg-card p-5 shadow-xl sm:p-8">
               <ReviewForm />
             </div>
           </div>
         </section>
 
         <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl font-black uppercase italic tracking-tight text-ink-50 sm:text-3xl">
+          <h2 className="text-2xl font-black uppercase italic tracking-tight text-foreground sm:text-3xl">
             Common questions
           </h2>
           <div className="mt-7 space-y-3">
             {faqs.map((faq, index) => (
               <details
                 key={faq.q}
-                className="group rounded-md border border-ink-700 bg-ink-850 open:border-brand-700/50 open:shadow-sm"
+                className="group rounded-md border border-border bg-card open:border-border/50 open:shadow-sm"
                 open={index === 0}
               >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 p-5 text-sm font-black uppercase tracking-tight text-ink-50 marker:content-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25 sm:p-6 sm:text-base [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 p-5 text-sm font-black uppercase tracking-tight text-foreground marker:content-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25 sm:p-6 sm:text-base [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-500 transition-transform group-open:rotate-90" />
+                  <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-foreground transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="px-5 pb-5 text-sm font-medium leading-7 text-ink-300 sm:px-6 sm:pb-6">
+                <p className="px-5 pb-5 text-sm font-medium leading-7 text-muted-foreground sm:px-6 sm:pb-6">
                   {faq.a}
                 </p>
               </details>
@@ -457,12 +457,12 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
           </div>
         </section>
 
-        <div className="relative overflow-hidden rounded-lg bg-ink-800 p-8 text-center sm:rounded-[3rem] sm:p-12 md:p-16">
-          <div className="absolute right-0 top-0 -mr-48 -mt-48 h-96 w-96 rounded-full bg-brand-500 opacity-20 blur-[150px]" />
-          <h2 className="relative text-2xl font-black uppercase italic tracking-tight text-ink-50 sm:text-3xl md:text-4xl">
+        <div className="relative overflow-hidden rounded-lg bg-secondary p-8 text-center sm:rounded-[3rem] sm:p-12 md:p-16">
+          <div className="absolute right-0 top-0 -mr-48 -mt-48 h-96 w-96 rounded-full bg-primary opacity-20 blur-[150px]" />
+          <h2 className="relative text-2xl font-black uppercase italic tracking-tight text-foreground sm:text-3xl md:text-4xl">
             Need help with an order?
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl font-medium leading-7 text-ink-400">
+          <p className="relative mx-auto mt-4 max-w-xl font-medium leading-7 text-muted-foreground">
             Reviews cannot resolve delivery or product issues. Speak to the team directly so we can
             look into what happened.
           </p>
@@ -470,7 +470,7 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
             href={LIVE_CHAT_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative mt-8 inline-flex min-h-14 w-full max-w-xs items-center justify-center gap-3 rounded-md bg-brand-500 px-8 text-sm font-black uppercase tracking-widest text-ink-900 transition hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40 sm:w-auto"
+            className="relative mt-8 inline-flex min-h-14 w-full max-w-xs items-center justify-center gap-3 rounded-md bg-primary px-8 text-sm font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 sm:w-auto"
           >
             <MessageCircle aria-hidden="true" className="h-5 w-5" />
             Open Live Chat
@@ -480,7 +480,7 @@ export default async function BuyReviewsPage({ searchParams }: ReviewsPageProps)
         <div className="mt-6 text-center">
           <Link
             href="/buy/reviews/admin"
-            className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-ink-400 transition hover:text-ink-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25"
+            className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/25"
           >
             Review admin sign in
           </Link>

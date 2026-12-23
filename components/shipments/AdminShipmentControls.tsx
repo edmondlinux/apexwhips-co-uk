@@ -18,17 +18,17 @@ import { LocalDateTime } from '@/components/shipments/LocalDateTime';
 
 const initialState: ShipmentActionState = { status: 'idle', message: '' };
 const inputClassName =
-  'mt-2 w-full rounded-xl border border-ink-700 bg-ink-850 px-4 py-3 text-base text-ink-50 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/25';
+  'mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-base text-foreground outline-none transition focus:border-foreground focus:ring-4 focus:ring-ring/25';
 
 function AutomationStatus({ shipment }: { shipment: PublicShipment }) {
   const eligible = AUTO_HOLD_ELIGIBLE_STATUSES.includes(shipment.currentStatus);
 
   if (!eligible) {
-    return <span className="text-ink-400">Automation cancelled by manual update</span>;
+    return <span className="text-muted-foreground">Automation cancelled by manual update</span>;
   }
 
   if (!shipment.autoTransitionAt && !shipment.autoHoldAt) {
-    return <span className="text-ink-400">No automation configured — stays &ldquo;Created&rdquo; until updated manually</span>;
+    return <span className="text-muted-foreground">No automation configured — stays &ldquo;Created&rdquo; until updated manually</span>;
   }
 
   if (shipment.autoTransitionAt && !shipment.autoTransitionTriggered) {
@@ -45,7 +45,7 @@ function AutomationStatus({ shipment }: { shipment: PublicShipment }) {
   }
 
   if (shipment.autoHoldTriggered) {
-    return <span className="text-brand-500">Auto-hold already triggered</span>;
+    return <span className="text-foreground">Auto-hold already triggered</span>;
   }
 
   if (shipment.autoHoldAt) {
@@ -56,7 +56,7 @@ function AutomationStatus({ shipment }: { shipment: PublicShipment }) {
     );
   }
 
-  return <span className="text-ink-400">Automation complete</span>;
+  return <span className="text-muted-foreground">Automation complete</span>;
 }
 
 function UpdateButton() {
@@ -65,7 +65,7 @@ function UpdateButton() {
     <button
       type="submit"
       disabled={pending}
-      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-xs font-black uppercase tracking-widest text-ink-50 transition hover:bg-brand-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:cursor-wait disabled:opacity-60"
+      className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-black uppercase tracking-widest text-primary-foreground transition hover:bg-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 disabled:cursor-wait disabled:opacity-60"
     >
       {pending ? (
         <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -81,42 +81,42 @@ export function AdminShipmentControls({ shipment }: { shipment: PublicShipment }
   const [state, formAction] = useActionState(addShipmentStatusUpdateAction, initialState);
 
   return (
-    <article className="rounded-[1.5rem] border border-ink-700 bg-ink-850 p-5 shadow-sm sm:p-7">
+    <article className="rounded-[1.5rem] border border-border bg-card p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest text-brand-500">
+          <p className="text-xs font-black uppercase tracking-widest text-foreground">
             {shipmentStatusLabels[shipment.currentStatus]}
           </p>
-          <h2 className="mt-1 text-lg font-black tracking-tight text-ink-50">{shipment.customerName}</h2>
-          <p className="text-sm font-bold text-ink-400">
+          <h2 className="mt-1 text-lg font-black tracking-tight text-foreground">{shipment.customerName}</h2>
+          <p className="text-sm font-bold text-muted-foreground">
             {shipment.product} · {shipment.destinationTown}
             {shipment.carrier ? ` · ${shipment.carrier}` : ''}
           </p>
-          <p className="mt-0.5 text-xs font-bold text-ink-400">{shipment.customerEmail}</p>
-          <p className="mt-2 text-xs font-bold text-ink-400">
+          <p className="mt-0.5 text-xs font-bold text-muted-foreground">{shipment.customerEmail}</p>
+          <p className="mt-2 text-xs font-bold text-muted-foreground">
             ETA {shipment.etaMinutes} {shipment.etaMinutes === 1 ? 'min' : 'mins'}
             {' · '}
             <AutomationStatus shipment={shipment} />
           </p>
         </div>
-        <span className="break-all rounded-lg bg-ink-800 px-3 py-1.5 font-mono text-xs font-bold text-ink-300">
+        <span className="break-all rounded-lg bg-secondary px-3 py-1.5 font-mono text-xs font-bold text-muted-foreground">
           {shipment.trackingId}
         </span>
       </div>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div>
-          <h3 className="text-sm font-black uppercase tracking-wider text-ink-400">Timeline</h3>
+          <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">Timeline</h3>
           <div className="mt-4">
             <StatusTimeline history={shipment.statusHistory} />
           </div>
         </div>
 
-        <form action={formAction} className="border-t border-ink-700 pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+        <form action={formAction} className="border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
           <input type="hidden" name="trackingId" value={shipment.trackingId} />
-          <h3 className="text-sm font-black uppercase tracking-wider text-ink-400">Add status update</h3>
+          <h3 className="text-sm font-black uppercase tracking-wider text-muted-foreground">Add status update</h3>
 
-          <label htmlFor={`status-${shipment.trackingId}`} className="mt-4 block text-sm font-extrabold text-ink-50">
+          <label htmlFor={`status-${shipment.trackingId}`} className="mt-4 block text-sm font-extrabold text-foreground">
             New status
           </label>
           <select
@@ -133,7 +133,7 @@ export function AdminShipmentControls({ shipment }: { shipment: PublicShipment }
             ))}
           </select>
 
-          <label htmlFor={`note-${shipment.trackingId}`} className="mt-4 block text-sm font-extrabold text-ink-50">
+          <label htmlFor={`note-${shipment.trackingId}`} className="mt-4 block text-sm font-extrabold text-foreground">
             Customer-facing note
           </label>
           <textarea
@@ -156,7 +156,7 @@ export function AdminShipmentControls({ shipment }: { shipment: PublicShipment }
               className={`mt-3 flex items-start gap-2 rounded-xl border p-3 text-sm font-bold ${
                 state.status === 'success'
                   ? 'border-success/40 bg-success/10 text-success'
-                  : 'border-danger/40 bg-danger/10 text-danger'
+                  : 'border-destructive/40 bg-destructive/10 text-destructive'
               }`}
             >
               {state.status === 'success' ? (

@@ -1,494 +1,393 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* ===========================================================================
-   ApexWhips — "Midnight Trade" design system
-   Dark-first, warm near-black ground, amber accent, industrial grotesque.
-   Palette family from design-system/apexwhips/MASTER.md (stone + amber),
-   inverted to dark-first and tuned for contrast on a near-black canvas.
-   =========================================================================== */
+/**
+ * ============================================================================
+ * ApexWhips — design tokens
+ * ============================================================================
+ *
+ * Ported from the Saleor Storefront design system (github.com/saleor/storefront,
+ * FSL-1.1-ALv2) and translated from Tailwind 3 config to Tailwind 4 `@theme`.
+ *
+ * Two differences from the source worth knowing:
+ *
+ *  1. Saleor stores colours as BARE OKLCH channels (`L C H`) and wraps them as
+ *     `oklch(var(--t) / <alpha-value>)` in its Tailwind config, because
+ *     Tailwind 3 could not otherwise apply `/40` opacity modifiers. Tailwind 4
+ *     applies opacity with `color-mix()`, so that workaround is unnecessary —
+ *     these are finished colours and `bg-foreground/40` still works.
+ *
+ *  2. Type metadata (weight/tracking/leading) moves from the config's
+ *     `fontSize` tuples onto `--text-*--line-height` style companion vars.
+ *
+ * Palette: cool neutral. Crisp near-white page, soft grey panels, near-black
+ * CTAs, with dark "inverse" bands for contrast. Photography carries the colour.
+ */
 
 @theme {
-  /* --- Ink scale: warm near-black through bone -------------------------- */
-  --color-ink-950: #070605;
-  --color-ink-900: #0c0a09;
-  --color-ink-850: #141110;
-  --color-ink-800: #1c1917;
-  --color-ink-700: #292524;
-  --color-ink-600: #44403c;
-  /* ink-500 carries small secondary text (captions, sub-labels, placeholders).
-     The stone-600 value it started from measured 2.6:1 on the near-black
-     ground — below the 4.5:1 floor — so it is lifted to clear it (~5.7:1). */
-  --color-ink-500: #8a837d;
-  --color-ink-400: #a8a29e;
-  --color-ink-300: #d6d3d1;
-  --color-ink-100: #ededeb;
-  --color-ink-50: #fafaf9;
+  /* --- Surfaces --------------------------------------------------------- */
+  --color-background: oklch(0.99 0 0);
+  --color-card: oklch(1 0 0);
+  --color-popover: oklch(1 0 0);
+  --color-secondary: oklch(0.965 0 0);
+  --color-muted: oklch(0.95 0 0);
+  --color-accent: oklch(0.95 0 0);
 
-  /* --- Brand amber ------------------------------------------------------
-     brand-500 on ink-900 ≈ 10.4:1. Amber fill always takes ink-900 text. */
-  --color-brand-300: #fcd34d;
-  --color-brand-400: #fbbf24;
-  --color-brand-500: #f59e0b;
-  --color-brand-600: #d97706;
-  --color-brand-700: #a16207;
+  /* --- Foregrounds ------------------------------------------------------ */
+  --color-foreground: oklch(0.12 0 0);
+  --color-card-foreground: oklch(0.12 0 0);
+  --color-popover-foreground: oklch(0.12 0 0);
+  --color-secondary-foreground: oklch(0.12 0 0);
+  --color-muted-foreground: oklch(0.45 0 0);
+  --color-accent-foreground: oklch(0.12 0 0);
 
-  /* --- Status ----------------------------------------------------------- */
-  --color-success: #34d399;
-  --color-warning: #fbbf24;
-  --color-danger: #f87171;
+  /* --- Primary: near-black. Restraint is the point — the photography and
+         the bronze badge carry any warmth, not the buttons. ------------- */
+  --color-primary: oklch(0.12 0 0);
+  --color-primary-foreground: oklch(0.98 0 0);
 
-  /* --- Semantic roles (shadcn primitives read these) -------------------- */
-  --color-background: var(--color-ink-900);
-  --color-foreground: var(--color-ink-50);
-  --color-card: var(--color-ink-850);
-  --color-card-foreground: var(--color-ink-50);
-  --color-popover: var(--color-ink-800);
-  --color-popover-foreground: var(--color-ink-50);
-  --color-primary: var(--color-brand-500);
-  --color-primary-foreground: var(--color-ink-900);
-  --color-secondary: var(--color-ink-800);
-  --color-secondary-foreground: var(--color-ink-50);
-  --color-muted: var(--color-ink-800);
-  --color-muted-foreground: var(--color-ink-400);
-  --color-accent: var(--color-ink-700);
-  --color-accent-foreground: var(--color-ink-50);
-  --color-destructive: var(--color-danger);
-  --color-destructive-foreground: var(--color-ink-900);
-  --color-border: var(--color-ink-700);
-  --color-input: var(--color-ink-700);
-  --color-ring: var(--color-brand-500);
+  /* --- Semantic --------------------------------------------------------- */
+  --color-destructive: oklch(0.55 0.2 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-success: oklch(0.55 0.15 145);
+  --color-success-foreground: oklch(0.98 0 0);
+  /* Bronze — bestseller / in-stock merchandising marks. */
+  --color-bestseller: oklch(0.56 0.084 68);
 
-  /* --- Typography ------------------------------------------------------- */
-  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  /* --- Interactive ------------------------------------------------------ */
+  --color-border: oklch(0.915 0 0);
+  --color-input: oklch(0.915 0 0);
+  --color-ring: oklch(0.12 0 0);
 
-  /* --- Radius: industrial, tighter than the old pill-heavy look ---------- */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 26px;
+  /* --- Inverse surfaces: text colours for dark bands
+         (`bg-foreground text-inverse`). --------------------------------- */
+  --color-inverse: oklch(0.82 0 0);
+  --color-inverse-subtle: oklch(0.65 0 0);
+  --color-inverse-muted: oklch(0.55 0 0);
+  --color-border-inverse: oklch(0.28 0 0);
 
-  /* --- Spacing scale (density 5/10 — standard) --------------------------- */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
+  /* --- Fonts ------------------------------------------------------------ */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-geist-sans), system-ui, sans-serif;
 
-  /* --- Elevation: on dark, light comes from rim-light not drop shadow ---- */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.5);
-  --shadow-xl: 0 28px 70px rgb(0 0 0 / 0.6);
-  --shadow-glow: 0 0 0 1px rgb(245 158 11 / 0.25), 0 12px 40px rgb(245 158 11 / 0.12);
+  /* --- Semantic type scale ---------------------------------------------
+     Fluid rem + clamp, so it honours the user's browser font size and
+     scales without breakpoint jumps. Use `text-h1`, never
+     `text-4xl font-bold tracking-tight md:text-5xl`. */
+  --text-display: clamp(2.75rem, 1.9rem + 4.2vw, 4.5rem); /* 44 → 72px */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
 
-  /* --- Motion (dial 4/10 — standard) ------------------------------------ */
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur-base: 240ms;
-  --dur-slow: 420ms;
+  --text-h1: clamp(2rem, 1.5rem + 2.4vw, 3rem); /* 32 → 48px */
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem); /* 24 → 36px */
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.5rem); /* 18 → 24px */
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.005em;
+  --text-h3--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); /* 17 → 20px */
+  --text-lead--line-height: 1.55;
+
+  --text-eyebrow: 0.75rem; /* 12px fixed — overlines, brand labels */
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.1em;
+  --text-eyebrow--font-weight: 600;
+
+  /* --- Shape ------------------------------------------------------------
+     Split out so the whole UI can be re-shaped from one place: set
+     --radius-button to 9999px for pill buttons site-wide, or --radius-card
+     to 0 for hard-edged tiles. No component edits needed. */
+  --radius-sm: calc(0.5rem - 4px);
+  --radius-md: calc(0.5rem - 2px);
+  --radius-lg: 0.5rem;
+  --radius-xl: calc(0.5rem + 4px);
+  --radius-button: calc(0.5rem - 2px);
+  --radius-card: calc(0.5rem + 4px);
+
+  /* --- Page widths (drive max-w-content, max-w-wide, …) ----------------- */
+  --container-prose: 48rem; /* ~75ch reading measure — long-form SEO copy, FAQ */
+  --container-content: 80rem; /* 1280px — default body width */
+  --container-wide: 96rem; /* 1536px — immersive / editorial layouts */
+  --container-super-wide: 160rem; /* full-bleed feel; caps ultrawide */
+
+  /* --- Section rhythm (py-section-md, gap-section-lg, …) ----------------
+     Replaces ad-hoc `py-16 md:py-24 lg:py-28` on every band. */
+  --spacing-section-sm: clamp(2.5rem, 1.7rem + 3vw, 4rem); /* 40 → 64px */
+  --spacing-section-md: clamp(4rem, 2.6rem + 5vw, 7rem); /* 64 → 112px */
+  --spacing-section-lg: clamp(5rem, 3rem + 7vw, 9rem); /* 80 → 144px */
+
+  /* --- Elevation -------------------------------------------------------- */
+  --shadow-card: 0 1px 2px 0 oklch(0.12 0 0 / 0.05);
+  --shadow-elevated: 0 4px 16px -2px oklch(0.12 0 0 / 0.1);
+  --shadow-overlay: 0 12px 40px -4px oklch(0.12 0 0 / 0.18);
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Tailwind v4 defaults bare borders to currentColor; pin to our dark rim. */
+/* Non-namespaced tokens: referenced from CSS and arbitrary values. */
+:root {
+  --container-full: 100%;
+  --container-nav: var(--container-content);
+  --header-height: 4rem;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+}
+
 @layer base {
   *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-ink-700);
+  *::before,
+  *::after {
+    border-color: var(--color-border);
   }
-}
 
-@layer base {
   html {
-    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-ink-900);
-    color: var(--color-ink-50);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Display type: tight industrial grotesque. */
-  h1,
-  h2,
-  h3,
-  h4 {
+  /* Display headings take the display family explicitly, so swapping
+     --font-display to a serif restyles every heading at once. */
+  .text-display,
+  .text-h1,
+  .text-h2,
+  .text-h3 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.04;
-    text-wrap: balance;
   }
 
-  p {
-    text-wrap: pretty;
-  }
-
-  /* Visible, high-contrast focus on every interactive element. */
   :focus-visible {
-    outline: 2px solid var(--color-brand-500);
+    outline: 2px solid var(--color-ring);
     outline-offset: 2px;
-    border-radius: 4px;
   }
 
   ::selection {
-    background: var(--color-brand-500);
-    color: var(--color-ink-900);
-  }
-
-  /* Dark, branded scrollbar so the chrome matches the canvas. */
-  * {
-    scrollbar-color: var(--color-ink-600) transparent;
-  }
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-ink-700);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-600);
+    background: var(--color-foreground);
+    color: var(--color-background);
   }
 }
 
-/* ===========================================================================
-   Component layer — the repeated Midnight Trade patterns.
-   =========================================================================== */
-@layer components {
-  /* --- Eyebrow / kicker label ------------------------------------------- */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-brand-500);
+/* ============================================================================
+ * Canonical page-width containers.
+ * Bundles centring + responsive gutters + a width token so the
+ * `mx-auto max-w-7xl px-4 sm:px-6 lg:px-8` incantation lives in ONE place.
+ * ==========================================================================*/
+@utility container-prose {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-prose);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
   }
-
-  /* --- Display headings -------------------------------------------------- */
-  .display-1 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.5rem, 7vw, 5.25rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
-  }
-
-  .display-2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.875rem, 4.5vw, 3.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-  }
-
-  .display-3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.375rem, 2.6vw, 2rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-
-  /* --- Surfaces ---------------------------------------------------------- */
-  /* Rim-light card: on dark, a 1px lighter edge reads as elevation. */
-  .surface {
-    background: linear-gradient(
-      180deg,
-      var(--color-ink-850) 0%,
-      var(--color-ink-900) 100%
-    );
-    border: 1px solid var(--color-ink-700);
-    border-radius: var(--radius-lg);
-  }
-
-  .surface-raised {
-    background: var(--color-ink-800);
-    border: 1px solid var(--color-ink-700);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
-  }
-
-  /* Interactive card: lifts and warms its rim toward the brand on hover. */
-  .card-interactive {
-    transition:
-      border-color var(--dur-base) var(--ease-out-soft),
-      transform var(--dur-base) var(--ease-out-soft),
-      box-shadow var(--dur-base) var(--ease-out-soft);
-  }
-  .card-interactive:hover {
-    border-color: var(--color-brand-700);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  /* --- Buttons ----------------------------------------------------------- */
-  /* All button heights ≥ 44px to satisfy the touch-target rule. */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0 1.5rem;
-    border-radius: var(--radius-md);
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      background-color var(--dur-fast) var(--ease-out-soft),
-      color var(--dur-fast) var(--ease-out-soft),
-      border-color var(--dur-fast) var(--ease-out-soft),
-      transform var(--dur-fast) var(--ease-out-soft),
-      box-shadow var(--dur-fast) var(--ease-out-soft);
-  }
-
-  .btn-accent {
-    background: var(--color-brand-500);
-    color: var(--color-ink-900);
-    border: 1px solid var(--color-brand-500);
-  }
-  .btn-accent:hover {
-    background: var(--color-brand-400);
-    border-color: var(--color-brand-400);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-glow);
-  }
-  .btn-accent:active {
-    transform: translateY(0);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--color-ink-50);
-    border: 1px solid var(--color-ink-600);
-  }
-  .btn-ghost:hover {
-    border-color: var(--color-brand-500);
-    color: var(--color-brand-500);
-    transform: translateY(-1px);
-  }
-
-  .btn-solid {
-    background: var(--color-ink-50);
-    color: var(--color-ink-900);
-    border: 1px solid var(--color-ink-50);
-  }
-  .btn-solid:hover {
-    background: var(--color-ink-300);
-    border-color: var(--color-ink-300);
-    transform: translateY(-1px);
-  }
-
-  /* --- Badge / chip ------------------------------------------------------ */
-  /* nowrap stops short labels breaking mid-chip at narrow widths. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-ink-700);
-    background: var(--color-ink-850);
-    color: var(--color-ink-300);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .chip-accent {
-    border-color: color-mix(in srgb, var(--color-brand-500) 40%, transparent);
-    background: color-mix(in srgb, var(--color-brand-500) 12%, transparent);
-    color: var(--color-brand-400);
-  }
-
-  /* --- Inputs ------------------------------------------------------------ */
-  .field {
-    width: 100%;
-    min-height: 48px;
-    padding: 0 1rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-ink-700);
-    background: var(--color-ink-850);
-    color: var(--color-ink-50);
-    font-size: 1rem; /* 16px: stops iOS zoom-on-focus */
-    transition:
-      border-color var(--dur-fast) var(--ease-out-soft),
-      background-color var(--dur-fast) var(--ease-out-soft);
-  }
-  .field::placeholder {
-    color: var(--color-ink-500);
-  }
-  .field:hover {
-    border-color: var(--color-ink-600);
-  }
-  .field:focus {
-    outline: none;
-    border-color: var(--color-brand-500);
-    background: var(--color-ink-800);
-  }
-
-  /* --- Hairline divider -------------------------------------------------- */
-  .hairline {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-ink-700) 20%,
-      var(--color-ink-700) 80%,
-      transparent
-    );
-  }
-
-  /* --- Page shell -------------------------------------------------------- */
-  .shell {
-    width: 100%;
-    max-width: 80rem;
-    margin-inline: auto;
-    padding-inline: 1rem;
-  }
-  @media (min-width: 640px) {
-    .shell {
-      padding-inline: 1.5rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .shell {
-      padding-inline: 2rem;
-    }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
   }
 }
 
-/* ===========================================================================
-   Utilities
-   =========================================================================== */
+@utility container-content {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-content);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility container-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-wide);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility container-super-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-super-wide);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility container-full {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-full);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility container-nav {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-nav);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Merchandising badge — explicit class so the colour survives the global
+   border reset. */
+@utility badge-bestseller {
+  color: var(--color-bestseller);
+  border-color: var(--color-bestseller);
+}
+
+/* ============================================================================
+ * Shorthand utilities used across the page templates.
+ * These sit ON TOP of the ported token system — each one is just the token
+ * combination it replaces, named once so ~20 page files don't each spell it out.
+ * ==========================================================================*/
+
+/** Canonical body width. Alias of container-content. */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-content);
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/** Card surface. */
+@utility surface {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+/** Raised surface — popovers, sheets, dialogs. */
+@utility surface-raised {
+  background-color: var(--color-popover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-elevated);
+}
+
+/** Hover lift for linked cards. */
+@utility card-interactive {
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+/** Small uppercase overline. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/** Pill badge. `nowrap` stops short labels breaking mid-chip. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/** Text input. 16px font stops iOS zooming on focus. */
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-input);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 1rem;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+/** Hairline divider. */
+@utility hairline {
+  height: 1px;
+  background: var(--color-border);
+}
+
 @layer utilities {
-  /* Amber text gradient for display accents. */
-  .text-gradient-brand {
-    background: linear-gradient(
-      100deg,
-      var(--color-brand-300),
-      var(--color-brand-500) 55%,
-      var(--color-brand-700)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Warm ambient glow behind hero product shots. */
-  .glow-brand {
-    position: relative;
-  }
-  .glow-brand::before {
-    content: "";
-    position: absolute;
-    inset: -20%;
-    z-index: -1;
-    background: radial-gradient(
-      circle at 50% 50%,
-      rgb(245 158 11 / 0.18),
-      transparent 65%
-    );
-    pointer-events: none;
-  }
-
-  /* Product media treatment.
-     The source catalogue is phone photography with mixed, often bright
-     backgrounds. Pulling saturation/brightness down and warming the
-     contrast lets every shot sit on the near-black canvas as one set,
-     instead of a patchwork of blue and white rectangles. */
-  .product-media img {
-    filter: saturate(0.82) brightness(0.86) contrast(1.12);
-    transition: filter var(--dur-slow) var(--ease-out-soft);
-  }
-  .product-media:hover img {
-    filter: saturate(0.95) brightness(0.96) contrast(1.06);
-  }
-  /* Studio shots are already lit on a black field — darkening them just
-     makes them muddy, so they opt out of the correction and the vignette. */
-  .product-media--studio {
-    /* Matches the photo's own black field so no seam shows at the edge. */
-    background: #000;
-  }
-  .product-media--studio img {
-    filter: none;
-  }
-  .product-media--studio::after {
-    display: none;
-  }
-
-  /* Vignette so the photo edge dissolves into the surface rather than
-     ending on a hard bright line. */
-  .product-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(180deg, rgb(12 10 9 / 0.35) 0%, transparent 35%),
-      radial-gradient(120% 100% at 50% 0%, transparent 45%, rgb(12 10 9 / 0.55) 100%);
-  }
-
-  /* Fine grid texture — industrial backdrop, very low contrast. */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  /* Scroll reveal — paired with the observer in ScrollReveal.tsx.
-     Final state is the default; only .reveal (set by JS) hides it, so
-     content stays visible when JS is unavailable. */
+  /* Scroll reveal, paired with ScrollReveal.tsx. The hiding class is added at
+     runtime, so content stays visible without JS or under reduced motion. */
   .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition:
-      opacity var(--dur-slow) var(--ease-out-soft),
-      transform var(--dur-slow) var(--ease-out-soft);
+      opacity var(--duration-slow) var(--ease-standard),
+      transform var(--duration-slow) var(--ease-standard);
   }
   .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
 
-  /* Respect the viewport's safe areas on notched devices. */
   .pb-safe {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 }
 
-/* ===========================================================================
-   Reduced motion — kill non-essential movement, keep final states.
-   =========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
   *,
   *::before,
   *::after {
@@ -497,14 +396,8 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
   .reveal {
     opacity: 1;
-    transform: none;
-  }
-
-  .btn:hover,
-  .card-interactive:hover {
     transform: none;
   }
 }

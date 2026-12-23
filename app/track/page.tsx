@@ -13,29 +13,29 @@ export const metadata: Metadata = {
 
 export default function TrackOrderPage() {
   return (
-    <div className="min-h-screen bg-ink-900 selection:bg-brand-500/15 selection:text-brand-300">
-      <header className="sticky top-0 z-50 border-b border-ink-700 bg-ink-850/80 backdrop-blur-md">
+    <div className="min-h-screen bg-background selection:bg-primary/15 selection:text-foreground">
+      <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
           <Logo />
           <Link
             href="/"
-            className="rounded-md bg-ink-800 px-4 py-2 text-xs font-black uppercase tracking-widest text-ink-50 shadow-xl"
+            className="rounded-md bg-secondary px-4 py-2 text-xs font-black uppercase tracking-widest text-foreground shadow-xl"
           >
             Home
           </Link>
         </div>
       </header>
 
-      <main className="min-h-dvh bg-ink-850 px-4 py-12 sm:px-6 sm:py-20">
+      <main className="min-h-dvh bg-card px-4 py-12 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-md">
-          <section className="rounded-lg border border-ink-700 bg-ink-850 p-6 shadow-sm sm:p-8">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-brand-500/15 text-brand-600">
+          <section className="rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-primary/15 text-foreground">
               <PackageSearch aria-hidden="true" className="h-6 w-6" />
             </div>
-            <h1 className="mt-5 text-3xl font-black uppercase tracking-tight text-ink-50">
+            <h1 className="mt-5 text-3xl font-black uppercase tracking-tight text-foreground">
               Track your order
             </h1>
-            <p className="mt-3 text-sm font-medium leading-6 text-ink-300">
+            <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground">
               Enter the tracking ID you were given to see live delivery status updates.
             </p>
             <TrackingLookupForm />
