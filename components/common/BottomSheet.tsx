@@ -57,13 +57,24 @@ export function BottomSheet() {
     <div
       role="region"
       aria-label="Find your town"
+      // Once dismissed the sheet stays mounted so the slide-down can animate,
+      // so it must be fully neutralised when closed:
+      //   opacity-0       - a translated-off-screen panel still paints its
+      //                     box-shadow back INTO the viewport. With the old
+      //                     `0 -16px 50px rgba(0,0,0,.6)` that left a ~41px
+      //                     dark band pinned to the bottom of every page.
+      //   pointer-events  - stops the off-screen panel swallowing clicks.
+      //   inert           - takes its input and links out of the tab order
+      //                     and the accessibility tree.
+      aria-hidden={!isOpen}
+      inert={!isOpen}
       className={cn(
-        'fixed inset-x-0 bottom-0 z-40 transform transition-transform duration-300 ease-out',
-        isOpen ? 'translate-y-0' : 'translate-y-full'
+        'fixed inset-x-0 bottom-0 z-40 transform transition-[transform,opacity] duration-300 ease-out',
+        isOpen ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'
       )}
     >
       {/* pb-28 clears the floating nav pill that sits above this sheet. */}
-      <div className="rounded-t-2xl border-t border-border bg-card p-5 pb-28 shadow-[0_-16px_50px_rgb(0,0,0,0.6)] sm:p-6 sm:pb-28">
+      <div className="rounded-t-2xl border-t border-border bg-card p-5 pb-28 shadow-overlay sm:p-6 sm:pb-28">
         <div className="shell">
           <div className="mb-4 flex items-start justify-between gap-4">
             <div className="flex-1">
