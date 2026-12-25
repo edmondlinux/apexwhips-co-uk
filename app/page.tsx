@@ -17,6 +17,7 @@ import { getAllTowns, getTownRecommendations } from '@/services/town.service';
 import { pickTaggedPhoto, photoUrl } from '@/lib/photo-catalog';
 import { PRICES, TOWNS_PER_PAGE_HOME } from '@/constants';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
+import { imageUrl } from '@/lib/image-url';
 import type { Town } from '@/types';
 import { isUKPostcode, postcodeToSlug, placeToSlug } from '@/lib/postcode';
 import { useUKPlacesSearch } from '@/hooks/useUKPlacesSearch';
@@ -186,7 +187,7 @@ export default function HomePage() {
           eyebrow="UK-wide dispatch"
           heading="Cream chargers, delivered the same day."
           subheading="ApexWhips supplies genuine SmartWhip, FastGas and Cream Deluxe cylinders to professional kitchens across the UK — single canisters through to wholesale pallets."
-          image="/images/hero-01-cylinders.jpg"
+          image={imageUrl('hero-01-cylinders.jpg')}
           imageAlt="A pair of FastGas 640g food-grade nitrous oxide cylinders"
           // The frame is already padded onto black, so contain shows the whole
           // product and its padding disappears into the black panel. cover
@@ -285,7 +286,7 @@ export default function HomePage() {
             'SmartWhip is the industry standard for high-capacity cream chargers — far less packaging waste, and far fewer changeovers in the middle of service.',
             'Every cylinder we supply holds 99.9% pure, food-grade nitrous oxide, is TÜV certified, and fits all standard pressure regulators.',
           ]}
-          image="/images/spec-01-kitchen-prep.jpg"
+          image={imageUrl('spec-01-kitchen-prep.jpg')}
           imageAlt="A professional kitchen worktop with a whisk, eggs and a mixing bowl"
           imagePosition="right"
           cta={{ label: 'Compare brands', href: '/buy/compare' }}

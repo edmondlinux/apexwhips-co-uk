@@ -118,3 +118,54 @@ Two things changed in the port:
   it as a colour. Left alone, `cn('text-display', 'text-foreground')` silently
   drops the size and headings render at body size. `lib/utils.ts` registers them
   under `font-size` to fix the conflict resolution.
+
+## Images
+
+Images are built locally and pushed to a Cloudflare R2 bucket. They are
+deliberately **not** served from the Vercel deployment: binaries bloat the
+repo and the deploy, and R2 has no egress fee.
+
+```bash
+npm run images:fetch   # re-download originals into assets-src/ (gitignored)
+npm run images:build   # crop/resize to spec -> public/images/
+npm run images:push    # upload public/images/ to R2
+npm run images         # build + push
+```
+
+`scripts/images/manifest.mjs` is the single source of truth: each entry
+declares a source, a crop and its output sizes, which come from
+`docs/photography-brief.md`. The build fingerprints source bytes + output spec,
+so changing a crop rebuilds only what it affects. Nothing in `public/images/`
+should ever be hand-edited — the build owns that directory.
+
+Credits are generated into `docs/image-credits.md`; every third-party image's
+licence is recorded there.
+
+### Pointing the site at the bucket
+
+`lib/image-url.ts` resolves a built file name to a URL:
+
+```ts
+imageUrl('hero-01-cylinders.jpg')
+// NEXT_PUBLIC_IMAGE_BASE_URL set -> https://cdn.apexwhips.co.uk/images/hero-01-cylinders.jpg
+// unset                          -> /images/hero-01-cylinders.jpg
+```
+
+Leaving the variable unset serves the copies in `public/images/`, so local dev
+and previews need no bucket and no credentials. `next.config.ts` derives its
+`images.remotePatterns` entry from the same variable, so `next/image` will
+optimise bucket-served files without a second place to update.
+
+### R2 setup
+
+1. Create a bucket, then an R2 API token with **Object Read & Write** on it.
+2. Give the bucket a public hostname — either `r2.dev` for testing or a custom
+   domain such as `cdn.apexwhips.co.uk`, which is what production should use.
+3. Put the credentials in `.env` (see `.env.example`). They are build-time
+   only: `npm run images:push` reads them, the running site never does, so they
+   do not belong in Vercel's runtime environment.
+4. Set `NEXT_PUBLIC_IMAGE_BASE_URL` to the public hostname **in Vercel**, since
+   that one is read at build time by the site itself.
+
+`npm run images:push -- --dry-run` lists what would upload without touching
+the bucket or needing credentials.
