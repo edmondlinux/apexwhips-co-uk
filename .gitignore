@@ -46,3 +46,6 @@ postgres_data/
 # Search Console exports (analytics data, not source)
 /apexwhips.com-Performance-on-Search-*/
 /seoReport/
+
+# Image build originals — large, refetched via scripts/images/fetch-sources.mjs
+/assets-src/

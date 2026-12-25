@@ -29,6 +29,8 @@ export interface EditorialHeroProps {
   unoptimized?: boolean;
   /** Rendered on the image panel when no image is provided. */
   placeholder?: ReactNode;
+  /** Overrides the panel background — e.g. black behind a shot lit on black. */
+  panelClassName?: string;
   /** Extra content below the CTAs — e.g. the town/postcode finder. */
   children?: ReactNode;
   /** Unique heading id for `aria-labelledby`. */
@@ -69,6 +71,7 @@ export function EditorialHero({
   imageFit = 'contain',
   unoptimized = false,
   placeholder,
+  panelClassName,
   children,
   id = 'hero-heading',
   className,
@@ -115,7 +118,12 @@ export function EditorialHero({
           </div>
         </div>
 
-        <div className="relative order-1 min-h-[52vh] overflow-hidden bg-secondary lg:order-2 lg:min-h-[80vh]">
+        <div
+          className={cn(
+            'relative order-1 min-h-[52vh] overflow-hidden bg-secondary lg:order-2 lg:min-h-[80vh]',
+            panelClassName,
+          )}
+        >
           {image ? (
             <Image
               src={image}

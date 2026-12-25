@@ -11,7 +11,6 @@ import { CategoryTileGrid, type CategoryTile } from '@/components/sections/categ
 import { ImageWithText } from '@/components/sections/image-with-text';
 import { MulticolumnSection } from '@/components/sections/multicolumn-section';
 import { FaqSection } from '@/components/sections/faq-section';
-import { ImagePlaceholder } from '@/components/sections/image-placeholder';
 import { buttonClassName } from '@/components/ui/button';
 
 import { getAllTowns, getTownRecommendations } from '@/services/town.service';
@@ -187,13 +186,13 @@ export default function HomePage() {
           eyebrow="UK-wide dispatch"
           heading="Cream chargers, delivered the same day."
           subheading="ApexWhips supplies genuine SmartWhip, FastGas and Cream Deluxe cylinders to professional kitchens across the UK — single canisters through to wholesale pallets."
-          image={null}
-          placeholder={
-            <ImagePlaceholder
-              slot="HERO-01"
-              note="Full-bleed cylinder hero, shot on a seamless light-grey sweep."
-            />
-          }
+          image="/images/hero-01-cylinders.jpg"
+          imageAlt="A pair of FastGas 640g food-grade nitrous oxide cylinders"
+          // The frame is already padded onto black, so contain shows the whole
+          // product and its padding disappears into the black panel. cover
+          // would crop the cylinders hard at narrow widths.
+          imageFit="contain"
+          panelClassName="bg-black"
           primaryCta={{ label: 'Order via live chat', href: LIVE_CHAT_PATH, external: true }}
           secondaryCta={{ label: 'Browse the range', href: '/buy' }}
         >
@@ -286,13 +285,8 @@ export default function HomePage() {
             'SmartWhip is the industry standard for high-capacity cream chargers — far less packaging waste, and far fewer changeovers in the middle of service.',
             'Every cylinder we supply holds 99.9% pure, food-grade nitrous oxide, is TÜV certified, and fits all standard pressure regulators.',
           ]}
-          image={null}
-          placeholder={
-            <ImagePlaceholder
-              slot="SPEC-01"
-              note="Cylinder in use on a cream whipper, in a working kitchen."
-            />
-          }
+          image="/images/spec-01-kitchen-prep.jpg"
+          imageAlt="A professional kitchen worktop with a whisk, eggs and a mixing bowl"
           imagePosition="right"
           cta={{ label: 'Compare brands', href: '/buy/compare' }}
           id="home-spec"
