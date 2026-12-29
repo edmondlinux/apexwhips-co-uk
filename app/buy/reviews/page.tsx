@@ -19,6 +19,7 @@ import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyBreadcrumbJsonLd, buildBuyFaqJsonLd } from '@/lib/buy-seo';
 import { getReviewsPage } from '@/lib/reviews/repository';
 import type { PublicReview, ReviewsPageData } from '@/lib/reviews/types';
+import { OG_IMAGE } from '@/constants';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Real ApexWhips Customer Reviews',
     description: 'Read genuine customer experiences and share your own ApexWhips review.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 

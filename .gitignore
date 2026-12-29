@@ -49,3 +49,7 @@ postgres_data/
 
 # Image build originals — large, refetched via scripts/images/fetch-sources.mjs
 /assets-src/
+
+# Image build output — every byte is reproducible from its source via
+# `npm run images:build`, and the served copies live in Cloudflare R2.
+/public/images/

@@ -12,8 +12,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "images:fetch": "node scripts/images/fetch-sources.mjs",
-    "images:build": "node scripts/build-images.mjs",
-    "images:push": "node scripts/push-images.mjs",
+    "images:build": "tsx scripts/build-images.mjs",
+    "images:push": "node --env-file-if-exists=.env scripts/push-images.mjs",
     "images": "npm run images:build && npm run images:push"
   },
   "dependencies": {

@@ -1,47 +1,64 @@
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
-import fs from 'fs';
+import fs from 'fs/promises';
 import path from 'path';
+import { imageUrl, photoImageUrl, imagesAreRemote } from '@/lib/image-url';
+import { PHOTO_CATALOG } from '@/lib/photo-catalog';
 
 export const runtime = 'nodejs';
 
 const SIZE = 1000;
 
-// Satori (next/og's ImageResponse) can't decode WebP — these are
-// pre-converted JPEG versions of smartwhip-6pcs.webp / Smartwhip-silver.png.webp.
+// Satori (next/og's ImageResponse) can't decode WebP, and sharp composites
+// over these, so the build emits both base plates as plain JPEG.
 const BASE_IMAGES = {
-  default: 'smartwhip-6pcs.jpg',
-  single: 'smartwhip-silver.jpg',
+  default: 'town-base-default.jpg',
+  single: 'town-base-single.jpg',
 } as const;
 
 type BaseKey = keyof typeof BASE_IMAGES;
 
-const PRODUCT_PHOTOS_ROOT = path.join(process.cwd(), 'public', 'product-photos');
+/** Allowlist of catalogue photos — `photo` arrives on a public query string. */
+const CATALOG_FILES = new Set(PHOTO_CATALOG.map((entry) => entry.file));
 
 const bufferCache = new Map<string, Buffer>();
 
-function readBuffer(absolutePath: string): Buffer {
-  const cached = bufferCache.get(absolutePath);
+/**
+ * Loads a built image by the URL the site would request for it. With images
+ * on R2 that is a fetch against the bucket's public hostname; locally it is a
+ * read out of `public/`. Either way the bytes are memoised, so a cold start
+ * pays for each distinct photo once and every later request composites from
+ * memory.
+ */
+async function loadImage(url: string): Promise<Buffer | null> {
+  const cached = bufferCache.get(url);
   if (cached) return cached;
-  const buffer = fs.readFileSync(absolutePath);
-  bufferCache.set(absolutePath, buffer);
-  return buffer;
-}
 
-function baseImageBuffer(key: BaseKey): Buffer {
-  return readBuffer(path.join(process.cwd(), 'public', BASE_IMAGES[key]));
-}
-
-/** Reads a real catalog photo by its relative path under product-photos/, with
- *  path-traversal protection since `photo` comes from a public query string. */
-function productPhotoBuffer(relativePath: string): Buffer | null {
-  const resolved = path.resolve(PRODUCT_PHOTOS_ROOT, relativePath);
-  if (!resolved.startsWith(PRODUCT_PHOTOS_ROOT + path.sep)) return null;
+  let buffer: Buffer;
   try {
-    return readBuffer(resolved);
+    if (imagesAreRemote) {
+      const response = await fetch(url, { cache: 'force-cache' });
+      if (!response.ok) return null;
+      buffer = Buffer.from(await response.arrayBuffer());
+    } else {
+      buffer = await fs.readFile(path.join(process.cwd(), 'public', url.replace(/^\/+/, '')));
+    }
   } catch {
     return null;
   }
+
+  bufferCache.set(url, buffer);
+  return buffer;
+}
+
+function baseImageBuffer(key: BaseKey): Promise<Buffer | null> {
+  return loadImage(imageUrl(BASE_IMAGES[key]));
+}
+
+/** Loads a catalogue photo, rejecting anything not actually in the catalogue. */
+function productPhotoBuffer(relativePath: string): Promise<Buffer | null> {
+  if (!CATALOG_FILES.has(relativePath)) return Promise.resolve(null);
+  return loadImage(photoImageUrl(relativePath));
 }
 
 function sanitizeBase(raw: string | null): BaseKey {
@@ -161,7 +178,14 @@ export async function GET(request: Request) {
   const photoParam = searchParams.get('photo');
 
   const photoBuffer =
-    (photoParam && productPhotoBuffer(photoParam)) || baseImageBuffer(sanitizeBase(searchParams.get('base')));
+    (photoParam ? await productPhotoBuffer(photoParam) : null) ??
+    (await baseImageBuffer(sanitizeBase(searchParams.get('base'))));
+
+  if (!photoBuffer) {
+    // Only reachable if the bucket is unreachable or the base plate was never
+    // pushed; a 502 beats compositing onto nothing and caching the result.
+    return new Response('Base image unavailable', { status: 502 });
+  }
 
   const overlay = await getCityOverlay(city);
 

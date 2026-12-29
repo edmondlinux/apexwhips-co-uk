@@ -7,6 +7,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import Script from 'next/script';
+import { LOGO_IMAGE, OG_IMAGE } from '@/constants';
 
 const baseUrl = process.env.BASE_URL || 'https://www.apexwhips.co.uk';
 
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     url: baseUrl,
     images: [
       {
-        url: '/og_image/og_image.jpeg',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: 'ApexWhips Logo',
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     title: 'ApexWhips - Premium SmartWhips UK',
     description:
       'Fast delivery of Smartwhip, FastGas, and Cream Deluxe canisters. Get original 640g,2kg N2O cream chargers delivered in under 25 minutes. Best wholesale prices guaranteed.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -120,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'Organization',
               name: 'ApexWhips',
               url: baseUrl,
-              logo: `${baseUrl}/logo/logo.jpeg`,
+              logo: LOGO_IMAGE,
               description: 'Premium SmartWhip and Cream Charger supplier in the UK.',
               address: {
                 '@type': 'PostalAddress',

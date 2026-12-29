@@ -12,6 +12,7 @@ import {
 import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd } from '@/lib/buy-seo';
+import { OG_IMAGE } from '@/constants';
 
 export const metadata: Metadata = {
   title: 'How To Use A Cream Whipper With SmartWhip | Step-By-Step Guide',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'How To Use A Cream Whipper With SmartWhip | Step-By-Step Guide',
     description: 'How to charge a cream whipper with SmartWhip, FastGas or Cream Deluxe — step-by-step instructions and safety tips.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 

@@ -18,6 +18,8 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd } from '@/lib/buy-seo';
 import { BRANDS } from '@/lib/brands';
+import { OG_IMAGE } from '@/constants';
+import { imageUrl } from '@/lib/image-url';
 
 const palletBrands = BRANDS.filter((b) => b.pallet);
 
@@ -42,7 +44,7 @@ export const metadata: Metadata = {
     title: 'Wholesale Cream Chargers & SmartWhip UK | Pallet Pricing From £3,800',
     description:
       'Real pallet pricing on SmartWhip and Cream Deluxe, plus case pricing on FastGas and GoldWhip, for cafes, restaurants, caterers and resellers.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -150,7 +152,7 @@ export default async function BuyWholesalePage() {
             </div>
             <div className="relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
               <Image
-                src="/IMG_1867.jpeg"
+                src={imageUrl('buy-hero-canister.jpg')}
                 alt="Wholesale pallet of cream charger canisters"
                 fill
                 priority

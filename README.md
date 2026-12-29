@@ -121,49 +121,95 @@ Two things changed in the port:
 
 ## Images
 
-Images are built locally and pushed to a Cloudflare R2 bucket. They are
-deliberately **not** served from the Vercel deployment: binaries bloat the
-repo and the deploy, and R2 has no egress fee.
+Every image the site serves is built locally and pushed to a Cloudflare R2
+bucket. They are deliberately **not** served from the Vercel deployment:
+binaries bloat the deploy, and R2 has no egress fee.
 
 ```bash
 npm run images:fetch   # re-download originals into assets-src/ (gitignored)
-npm run images:build   # crop/resize to spec -> public/images/
+npm run images:build   # build everything -> public/images/
 npm run images:push    # upload public/images/ to R2
 npm run images         # build + push
 ```
 
-`scripts/images/manifest.mjs` is the single source of truth: each entry
-declares a source, a crop and its output sizes, which come from
-`docs/photography-brief.md`. The build fingerprints source bytes + output spec,
-so changing a crop rebuilds only what it affects. Nothing in `public/images/`
-should ever be hand-edited — the build owns that directory.
+The build writes a tree whose shape **is** the R2 key layout, and the push
+uses each file's relative path as the object key. There is no second place
+where keys are assembled, so the URLs the site requests and the objects in the
+bucket cannot drift apart:
+
+```
+public/images/site/hero-01-cylinders.jpg   ->  site/hero-01-cylinders.jpg
+public/images/photos/mosa/foo.jpg          ->  photos/mosa/foo.jpg
+```
+
+Two kinds of image go in:
+
+- **`site/`** — the hand-declared entries in `scripts/images/manifest.mjs`:
+  heroes, section art, the OG card, the logo, and the base plates
+  `/api/town-image` composites over. Each declares a source, a crop and its
+  output sizes, which come from `docs/photography-brief.md`.
+- **`photos/`** — the product-photo catalogue, rebuilt to a common ceiling.
+  `lib/photo-catalog.ts` is the single source of truth for which photos the
+  site may use, so the build reads it rather than walking the directory;
+  photos deliberately excluded there stay off the CDN.
+
+Every output gets a `.jpg` and a `.webp`. The build fingerprints source bytes
+plus output spec, so changing a crop rebuilds only what it affects, and the
+push compares ETags so an unchanged file is never re-uploaded. `public/images/`
+is gitignored and build-owned — never hand-edit it, and run `images:build`
+after a fresh clone.
 
 Credits are generated into `docs/image-credits.md`; every third-party image's
 licence is recorded there.
 
 ### Pointing the site at the bucket
 
-`lib/image-url.ts` resolves a built file name to a URL:
+`lib/image-url.ts` is the only place a URL is resolved:
 
 ```ts
 imageUrl('hero-01-cylinders.jpg')
-// NEXT_PUBLIC_IMAGE_BASE_URL set -> https://cdn.apexwhips.co.uk/images/hero-01-cylinders.jpg
-// unset                          -> /images/hero-01-cylinders.jpg
+// set   -> https://images.apexwhips.co.uk/site/hero-01-cylinders.jpg
+// unset -> /images/site/hero-01-cylinders.jpg
+
+photoImageUrl('mosa/mosa-cream-chargers-box-in-carton.jpg')
+// set   -> https://images.apexwhips.co.uk/photos/mosa/...
+// unset -> /product-photos/mosa/...
 ```
 
-Leaving the variable unset serves the copies in `public/images/`, so local dev
-and previews need no bucket and no credentials. `next.config.ts` derives its
-`images.remotePatterns` entry from the same variable, so `next/image` will
-optimise bucket-served files without a second place to update.
+Leaving `NEXT_PUBLIC_IMAGE_BASE_URL` unset serves local copies, so development
+needs no bucket and no credentials. The catalogue's local fallback points at
+the committed originals in `public/product-photos/` rather than the build
+output, so a fresh clone renders product photos before anything is built.
 
-### R2 setup
+`next.config.ts` derives its `images.remotePatterns` entry from the same
+variable, so `next/image` optimises bucket-served files with no second place
+to update. `absoluteImageUrl()` backs the `OG_IMAGE` and `LOGO_IMAGE`
+constants, which metadata and JSON-LD use because crawlers require absolute
+URLs.
 
-1. Create a bucket, then an R2 API token with **Object Read & Write** on it.
-2. Give the bucket a public hostname — either `r2.dev` for testing or a custom
-   domain such as `cdn.apexwhips.co.uk`, which is what production should use.
+`/api/town-image` fetches its base plate and catalogue photo over HTTP from
+the bucket (and memoises the bytes per worker) rather than reading from disk,
+so it works with the originals absent from the deploy. The `photo` query
+parameter is checked against the catalogue rather than sanitised as a path.
+
+### Current setup
+
+| | |
+|---|---|
+| Bucket | `apexwhips-co-uk-images` (Western Europe) |
+| Public origin | `https://images.apexwhips.co.uk` |
+| Fallback origin | the bucket's `r2.dev` URL, in `.env` as `R2_PUBLIC_DEV_URL` |
+| Token | `apexwhips-co-uk-images push` — Object Read & Write, this bucket only |
+
+### Setting this up again
+
+1. Create a bucket, then an R2 API token with **Object Read & Write** scoped
+   to it.
+2. Give the bucket a public hostname — a custom domain such as
+   `images.<site>` for production, with `r2.dev` as a fallback.
 3. Put the credentials in `.env` (see `.env.example`). They are build-time
-   only: `npm run images:push` reads them, the running site never does, so they
-   do not belong in Vercel's runtime environment.
+   only: `npm run images:push` reads them, the running site never does, so
+   they do not belong in Vercel's runtime environment.
 4. Set `NEXT_PUBLIC_IMAGE_BASE_URL` to the public hostname **in Vercel**, since
    that one is read at build time by the site itself.
 

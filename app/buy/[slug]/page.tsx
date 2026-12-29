@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SeoContentPage } from '@/components/buy/SeoContentPage';
 import { BUY_CONTENT_PAGES, getBuyContentPage } from '@/lib/buy-content-pages';
+import { OG_IMAGE } from '@/constants';
 
 export const dynamicParams = false;
 
@@ -35,7 +36,7 @@ export async function generateMetadata({
       url: `/buy/${page.slug}`,
       images: [
         {
-          url: '/og_image/og_image.jpeg',
+          url: OG_IMAGE,
           width: 1200,
           height: 630,
           alt: `${page.heading} ${page.accent}`,
@@ -46,7 +47,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: page.title,
       description: page.description,
-      images: ['/og_image/og_image.jpeg'],
+      images: [OG_IMAGE],
     },
   };
 }

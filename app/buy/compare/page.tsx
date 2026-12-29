@@ -14,7 +14,7 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd } from '@/lib/buy-seo';
 import { BRANDS } from '@/lib/brands';
-import { PRICES } from '@/constants';
+import { PRICES, OG_IMAGE } from '@/constants';
 
 export const metadata: Metadata = {
   title: 'SmartWhip vs FastGas vs Cream Deluxe vs GoldWhip — Compared',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'SmartWhip vs FastGas vs Cream Deluxe vs GoldWhip — Compared',
     description: 'SmartWhip, FastGas, Cream Deluxe and GoldWhip compared side by side — sizes, pricing and which to choose.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 

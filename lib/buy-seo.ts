@@ -1,3 +1,5 @@
+import { OG_IMAGE } from '@/constants';
+
 const BASE_URL = process.env.BASE_URL || 'https://www.apexwhips.co.uk';
 
 export interface BuyFaq {
@@ -54,7 +56,7 @@ export function buildBuyProductJsonLd(input: BuyProductSchemaInput) {
     '@type': 'Product',
     name: input.name,
     description: input.description,
-    image: `${BASE_URL}/og_image/og_image.jpeg`,
+    image: OG_IMAGE,
     brand: {
       '@type': 'Brand',
       name: 'ApexWhips',

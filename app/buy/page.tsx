@@ -19,6 +19,7 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd } from '@/lib/buy-seo';
 import { getReviewStatsSummary } from '@/lib/reviews/repository';
+import { OG_IMAGE } from '@/constants';
 
 const BASE_URL = process.env.BASE_URL || 'https://www.apexwhips.co.uk';
 
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     title: 'Buy SmartWhip, FastGas & Cream Chargers UK | ApexWhips',
     description:
       'Genuine SmartWhip, FastGas, Cream Deluxe and wholesale cream chargers with UK-wide same-day delivery.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 

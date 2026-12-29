@@ -9,6 +9,8 @@
  * caption.
  */
 
+import { photoImageUrl } from './image-url';
+
 export type CatalogBrand =
   | 'smartwhip'
   | 'cream-deluxe'
@@ -263,7 +265,13 @@ export function pickTaggedPhotos(seed: string, queries: PhotoQuery[], fallback?:
   return queries.map((query, i) => pickTaggedPhoto(`${seed}:${i}`, query, fallback));
 }
 
-/** Builds the public URL for a catalog-relative file path. */
+/**
+ * Builds the public URL for a catalog-relative file path.
+ *
+ * Delegates to lib/image-url so the catalogue follows the same local/R2
+ * switch as every other image: the bucket's `photos/` prefix when
+ * NEXT_PUBLIC_IMAGE_BASE_URL is set, the committed originals otherwise.
+ */
 export function photoUrl(file: string): string {
-  return `/product-photos/${file}`;
+  return photoImageUrl(file);
 }

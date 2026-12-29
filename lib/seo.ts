@@ -1,4 +1,5 @@
 import type { TownDetail } from '@/types';
+import { OG_IMAGE } from '@/constants';
 
 const BASE_URL = process.env.BASE_URL || 'https://www.apexwhips.co.uk';
 
@@ -31,7 +32,7 @@ export function buildTownProductJsonLd(
     '@type': 'Product',
     name: `SmartWhip 640g- ${townData.city} Delivery`,
     description: `Do you need Smartwhip fast? Look no further order now for just £30, Under 30 mins delivery in ${townData.city}.`,
-    image: `${BASE_URL}/og_image/og_image.jpeg`,
+    image: OG_IMAGE,
     brand: {
       '@type': 'Brand',
       name: 'Smartwhip',
@@ -167,11 +168,11 @@ export function buildTownMetadata(townData: TownDetail, townSlug: string) {
     openGraph: {
       title: `Buy Smartwhip in ${cityName} | Fast Delivery | Order via WhatsApp or Telegram`,
       description: `Do you need Smartwhip fast? Look no further — order from ApexWhips for just £30 and have it delivered in under 30 mins in ${cityName}.`,
-      images: ['/og_image/og_image.jpeg'],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image' as const,
-      images: ['/og_image/og_image.jpeg'],
+      images: [OG_IMAGE],
     },
   };
 }

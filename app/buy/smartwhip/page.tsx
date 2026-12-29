@@ -14,8 +14,9 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd, buildBuyProductJsonLd } from '@/lib/buy-seo';
 import { getReviewStatsSummary } from '@/lib/reviews/repository';
-import { PRICES } from '@/constants';
+import { PRICES, OG_IMAGE } from '@/constants';
 import { BRANDS } from '@/lib/brands';
+import { imageUrl } from '@/lib/image-url';
 
 const smartwhipPallet = BRANDS.find((b) => b.name === 'SmartWhip')!.pallet!;
 
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     title: 'Buy SmartWhip UK — 640g & 2kg Canisters | Same-Day Delivery',
     description:
       'Buy genuine SmartWhip 640g and 2kg canisters in the UK. TUV-certified food-grade N2O with same-day delivery.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -153,7 +154,7 @@ export default async function BuySmartWhipPage() {
             </div>
             <div className="relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
               <Image
-                src="/IMG_1867.jpeg"
+                src={imageUrl('buy-hero-canister.jpg')}
                 alt="SmartWhip 640g nitrous oxide canister"
                 fill
                 priority

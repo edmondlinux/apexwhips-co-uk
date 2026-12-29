@@ -13,7 +13,8 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd } from '@/lib/buy-seo';
 import { getReviewStatsSummary } from '@/lib/reviews/repository';
-import { PRICES } from '@/constants';
+import { PRICES, OG_IMAGE } from '@/constants';
+import { imageUrl } from '@/lib/image-url';
 
 export const metadata: Metadata = {
   title: 'Food-Grade Nitrous Oxide (N2O) UK | Culinary Cream Chargers',
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Food-Grade Nitrous Oxide (N2O) UK | Culinary Cream Chargers',
     description:
       'Food-grade nitrous oxide (N2O) cream chargers for professional culinary use, sold in compliance with UK regulations.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -132,7 +133,7 @@ export default async function BuyNitrousOxidePage() {
             </div>
             <div className="relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
               <Image
-                src="/IMG_1867.jpeg"
+                src={imageUrl('buy-hero-canister.jpg')}
                 alt="Food-grade nitrous oxide canister for culinary use"
                 fill
                 priority

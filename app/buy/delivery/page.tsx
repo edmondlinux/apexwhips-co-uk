@@ -15,6 +15,7 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd } from '@/lib/buy-seo';
 import { getReviewStatsSummary } from '@/lib/reviews/repository';
+import { OG_IMAGE } from '@/constants';
 
 export const metadata: Metadata = {
   title: 'Same-Day Cream Charger Delivery UK | 24/7',
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Same-Day Cream Charger Delivery UK | 24/7',
     description: 'Same-day SmartWhip, FastGas and Cream Deluxe delivery across the UK, 24/7.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 

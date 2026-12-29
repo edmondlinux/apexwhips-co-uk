@@ -11,6 +11,7 @@ import {
 import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd } from '@/lib/buy-seo';
+import { OG_IMAGE } from '@/constants';
 
 export const metadata: Metadata = {
   title: 'Is SmartWhip Legal in the UK? | Nitrous Oxide Law Explained',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Is SmartWhip Legal in the UK? | Nitrous Oxide Law Explained',
     description: 'A clear explanation of UK nitrous oxide law, the legitimate culinary exemption, and how ApexWhips stays compliant.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 

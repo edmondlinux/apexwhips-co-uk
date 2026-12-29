@@ -14,7 +14,8 @@ import { Breadcrumbs } from '@/components/buy/Breadcrumbs';
 import { LIVE_CHAT_PATH } from '@/lib/jivo';
 import { buildBuyFaqJsonLd, buildBuyBreadcrumbJsonLd, buildBuyProductJsonLd } from '@/lib/buy-seo';
 import { getReviewStatsSummary } from '@/lib/reviews/repository';
-import { PRICES } from '@/constants';
+import { PRICES, OG_IMAGE } from '@/constants';
+import { imageUrl } from '@/lib/image-url';
 
 export const metadata: Metadata = {
   title: 'Buy Cream Chargers UK — Genuine N2O Chargers Near You',
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Buy Cream Chargers UK — Genuine N2O Chargers Near You',
     description:
       'Buy genuine cream chargers in the UK — SmartWhip, FastGas, Cream Deluxe and GoldWhip, delivered same-day.',
-    images: ['/og_image/og_image.jpeg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -154,7 +155,7 @@ export default async function BuyCreamChargersPage() {
             </div>
             <div className="relative aspect-[4/3] lg:aspect-square rounded-lg sm:rounded-xl overflow-hidden shadow-2xl/60">
               <Image
-                src="/IMG_1867.jpeg"
+                src={imageUrl('buy-hero-canister.jpg')}
                 alt="Genuine cream chargers for professional cream whippers"
                 fill
                 priority
